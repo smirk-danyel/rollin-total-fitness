@@ -1,0 +1,87 @@
+{% extends "admin/base_site.html" %} {% block content %}
+<div class="rtf-dashboard">
+  <!-- Dashboard heading -->
+  <div class="rtf-dashboard-heading">
+    <div>
+      <span class="rtf-eyebrow">ROLLIN TOTAL FITNESS</span>
+      <h1>Overview</h1>
+      <p>Welcome to your store management dashboard.</p>
+    </div>
+
+    <a href="{% url 'home' %}" class="rtf-store-link"> View Store </a>
+  </div>
+
+  <!-- Statistics -->
+  <div class="rtf-stats-grid">
+    <a href="{% url 'admin:store_product_changelist' %}" class="rtf-stat-card">
+      <span class="rtf-stat-icon">P</span>
+      <span class="rtf-stat-label">Total Products</span>
+      <strong>{{ dashboard_stats.total_products|default:0 }}</strong>
+      <span class="rtf-stat-footer">Manage products →</span>
+    </a>
+
+    <a href="{% url 'admin:store_order_changelist' %}" class="rtf-stat-card">
+      <span class="rtf-stat-icon">O</span>
+      <span class="rtf-stat-label">Total Orders</span>
+      <strong>{{ dashboard_stats.total_orders|default:0 }}</strong>
+      <span class="rtf-stat-footer">Manage orders →</span>
+    </a>
+
+    <a href="{% url 'admin:store_customer_changelist' %}" class="rtf-stat-card">
+      <span class="rtf-stat-icon">C</span>
+      <span class="rtf-stat-label">Total Customers</span>
+      <strong>{{ dashboard_stats.total_customers|default:0 }}</strong>
+      <span class="rtf-stat-footer">Manage customers →</span>
+    </a>
+
+    <a href="{% url 'admin:store_category_changelist' %}" class="rtf-stat-card">
+      <span class="rtf-stat-icon">#</span>
+      <span class="rtf-stat-label">Total Categories</span>
+      <strong>{{ dashboard_stats.total_categories|default:0 }}</strong>
+      <span class="rtf-stat-footer">Manage categories →</span>
+    </a>
+  </div>
+
+  <!-- Sales analytics -->
+  <section class="rtf-dashboard-panel">
+    <div class="rtf-panel-heading">
+      <div>
+        <h2>Sales Analytics</h2>
+        <p>Store performance overview</p>
+      </div>
+      <span class="rtf-coming-soon">Coming soon</span>
+    </div>
+
+    <div class="rtf-analytics-placeholder">
+      <div class="rtf-placeholder-icon">↗</div>
+      <h3>Sales analytics will appear here</h3>
+      <p>
+        Once checkout and payment tracking are implemented, you'll be able to
+        monitor revenue and sales performance.
+      </p>
+    </div>
+  </section>
+
+  <!-- Quick management -->
+  <section class="rtf-dashboard-panel">
+    <div class="rtf-panel-heading">
+      <div>
+        <h2>Quick Management</h2>
+        <p>Access your store operations</p>
+      </div>
+    </div>
+
+    <div class="rtf-quick-links">
+      <a href="{% url 'admin:store_product_add' %}"> + Add New Product </a>
+
+      <a href="{% url 'admin:store_category_add' %}"> + Add New Category </a>
+
+      <a href="{% url 'admin:store_order_changelist' %}"> View Orders → </a>
+
+      <a href="{% url 'admin:store_customer_changelist' %}">
+        View Customers →
+      </a>
+    </div>
+  </section>
+</div>
+{% endblock %}

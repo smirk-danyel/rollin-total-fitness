@@ -1,0 +1,103 @@
+{% extends 'base.html' %} {% block content %}
+<!-- Header-->
+<header class="bg-dark py-5">
+  <div class="container px-4 px-lg-5 my-5">
+    <div class="text-center text-white">
+      <h1 class="display-4 fw-bolder">
+        VITAMIN & SUPPLEMENTS STORE IN ELDORET
+      </h1>
+      <p class="lead fw-normal text-white-50 mb-0">
+        Shop the best gym supplements in Kenya
+      </p>
+    </div>
+  </div>
+</header>
+<!-- Section-->
+
+<!-- Products Section -->
+<section class="py-5">
+  <div class="container px-4 px-lg-5 mt-5">
+    <div
+      class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center"
+    >
+      {% for product in products %}
+
+      <div class="col mb-5 product-col">
+        <div class="card h-100 product-card position-relative">
+          <!-- Sale Badge -->
+          {% if product.is_sale and product.sale_price > 0 %}
+          <span class="badge bg-danger position-absolute top-0 end-0 m-2">
+            SALE
+          </span>
+          {% endif %}
+
+          <!-- Product Image -->
+          {% if product.image %}
+          <img
+            class="card-img-top product-image"
+            src="{{ product.image.url }}"
+            alt="{{ product.name }}"
+          />
+          {% else %}
+          <img
+            class="card-img-top product-image"
+            src="https://dummyimage.com/450x300/dee2e6/6c757d.jpg"
+            alt="Product image unavailable"
+          />
+          {% endif %}
+
+          <!-- Product Details -->
+          <div class="card-body p-4">
+            <div class="text-center">
+              <h5 class="fw-bolder product-title">{{ product.name }}</h5>
+
+              <p>{{ product.description }}</p>
+
+              <!-- Product Pricing -->
+              {% if product.is_sale and product.sale_price > 0 %}
+
+              <span class="text-muted text-decoration-line-through">
+                KSh {{ product.price|floatformat:2 }}
+              </span>
+
+              <span class="fw-bold product-price text-danger">
+                KSh {{ product.sale_price|floatformat:2 }}
+              </span>
+
+              {% else %}
+
+              <span class="fw-bold product-price">
+                KSh {{ product.price|floatformat:2 }}
+              </span>
+
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Product Actions -->
+          <div class="card-footer p-4 pt-0 border-top-0">
+            <div class="text-center">
+              <a
+                href="{% url 'product' product.id %}"
+                class="btn btn-outline-dark mt-auto"
+              >
+                View Product
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {% empty %}
+
+      <div class="col-12 text-center">
+        <h4>No products available yet.</h4>
+        <p>Our products will be available soon.</p>
+      </div>
+
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% endblock %}
