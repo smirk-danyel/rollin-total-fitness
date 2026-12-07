@@ -9,8 +9,160 @@
   </div>
 </header>
 <br />
+<div class="container">
+  {% if cart_products %} {% for product in cart_products %}
+  <div class="card product-card">
+    <div class="row g-0">
+      <!-- Product Image -->
+      <div class="col-md-5">
+        {% if product.image %}
+        <img
+          src="{{ product.image.url }}"
+          class="img-fluid rounded-start"
+          alt="{{ product.name }}"
+          style="width: 100%; height: 350px; object-fit: contain"
+        />
+        {% endif %}
+      </div>
+
+      <!-- Product Information -->
+      <div class="col-md-7">
+        <div class="card-body p-4">
+          <h2 class="card-title">{{ product.name }}</h2>
+
+          <p class="card-text">{{ product.description }}</p>
+
+          <!-- Product Pricing -->
+          {% if product.is_sale and product.sale_price > 0 %}
+
+          <p class="mb-2">
+            <del class="text-muted">
+              KSh {{ product.price|floatformat:2 }}
+            </del>
+          </p>
+
+          <h3 class="text-danger fw-bold">
+            KSh {{ product.sale_price|floatformat:2 }}
+          </h3>
+
+          <span class="badge bg-danger"> SALE </span>
+
+          {% else %}
+
+          <h3 class="fw-bold">KSh {{ product.price|floatformat:2 }}</h3>
+          <br />ID: {{ product.id }} {% endif %}
+
+          <div class="row justify-content-center">
+            <div class="col-md-2">Quantity:</div>
+            <div class="md-2">
+              <select
+                class="form-select form-select-sm"
+                id="select{{ product.id }}"
+                data-current-quantity="{{ product.cart_quantity }}"
+              >
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+              </select>
+            </div>
+          </div>
+          <hr />
+
+          <a href="{% url 'home' %}" class="btn btn-secondary">
+            Back to Shop
+          </a>
+          <button
+            type="button"
+            data-index="{{product.id}}"
+            class="btn btn-secondary update-cart"
+          >
+            Update
+          </button>
+          <button
+            type="button"
+            data-index="{{product.id}}"
+            class="btn btn-danger delete-product"
+          >
+            Remove
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <br />
+
+  {% endfor %}
+  <h3>Total: KSh {{ totals }}</h3>
+  <br />
+  <br />
+  <br />
+  <br />
+  {% else %} There's nothing in your cart.
+  <a href="{% url 'home' %}">Continue Shopping</a>
+  {% endif %}
+</div>
+
 <br />
 <br />
 <br />
 <br />
+<br />
+<script>
+  // update cart
+  $(document).on("click", ".update-cart", function (e) {
+    e.preventDefault();
+    //grab the product id
+    var productid = $(this).data("index");
+
+    $.ajax({
+      type: "POST",
+      url: "{% url 'cart_add' %}",
+      data: {
+        product_id: $(this).data("index"),
+        quantity: $("#select" + productid + "option:selected").text(),
+        option: $("#product-options").val(),
+        csrfmiddlewaretoken: "{{ csrf_token }}",
+        action: "post",
+      },
+
+      success: function (json) {
+        //document.getElementById("cart_quantity").innerHTML = json.qty;
+        location.reload();
+      },
+
+      error: function (xhr, errmsg, err) {
+        console.log(errmsg);
+      },
+    });
+  });
+
+  // delete item from  cart
+  $(document).on("click", ".delete-product", function (e) {
+    e.preventDefault();
+    //grab the product id
+    //var productid = $(this).data("index");
+
+    $.ajax({
+      type: "POST",
+      url: "{% url 'cart_delete' %}",
+      data: {
+        product_id: $(this).data("index"),
+        csrfmiddlewaretoken: "{{ csrf_token }}",
+        action: "post",
+      },
+
+      success: function (json) {
+        //document.getElementById("cart_quantity").innerHTML = json.qty;
+        location.reload();
+      },
+
+      error: function (xhr, errmsg, err) {
+        console.log(errmsg);
+      },
+    });
+  });
+</script>
 {% endblock %}

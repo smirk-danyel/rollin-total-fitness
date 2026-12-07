@@ -43,14 +43,53 @@
                 {% else %}
 
                 <h3 class="fw-bold">KSh {{ product.price|floatformat:2 }}</h3>
+                <br />ID: {{ product.id }} {% endif %}
+                <br />
 
-                {% endif %}
+                <!-- Product Options -->
+                <div class="row mb-3 justify-content-center">
+                  <label for="product-options" class="form-label fw-semibold">
+                    Select Product Option
+                  </label>
+
+                  <select class="form-select" id="product-options">
+                    <option value="" selected disabled>Choose an option</option>
+                    <option value="Small">Small</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Large">Large</option>
+                    <option value="Extra Large">Extra Large</option>
+                  </select>
+                </div>
+                <!-- Product Quantity -->
+                <div class="row mb-3">
+                  <label for="product-quantity" class="form-label fw-semibold">
+                    Quantity
+                  </label>
+
+                  <input
+                    type="number"
+                    class="form-control"
+                    id="product-quantity"
+                    value="1"
+                    min="1"
+                  />
+                </div>
+
+                <br />
 
                 <hr />
 
                 <a href="{% url 'home' %}" class="btn btn-secondary">
                   Back to Shop
                 </a>
+                <button
+                  type="button"
+                  value="{{ product.id }}"
+                  class="btn btn-secondary"
+                  id="add-cart"
+                >
+                  Add To Cart
+                </button>
               </div>
             </div>
           </div>
@@ -59,5 +98,31 @@
     </div>
   </div>
 </section>
+
+<script>
+  $(document).on("click", "#add-cart", function (e) {
+    e.preventDefault();
+
+    $.ajax({
+      type: "POST",
+      url: "{% url 'cart_add' %}",
+      data: {
+        product_id: $("#add-cart").val(),
+        quantity: $("#product-quantity").val() || 1,
+        option: $("#product-options").val(),
+        csrfmiddlewaretoken: "{{ csrf_token }}",
+        action: "post",
+      },
+
+      success: function (json) {
+        document.getElementById("cart_quantity").innerHTML = json.qty;
+      },
+
+      error: function (xhr, errmsg, err) {
+        console.log(errmsg);
+      },
+    });
+  });
+</script>
 
 {% endblock %}
