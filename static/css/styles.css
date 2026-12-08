@@ -11,6 +11,9 @@
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
 :root {
+  /* HERO BLUE */
+  --color-hero-blue: #0066cc;
+  --color-hero-blue-soft: #eaf3ff;
   --bs-blue: #0d6efd;
   --bs-indigo: #6610f2;
   --bs-purple: #6f42c1;
@@ -11202,6 +11205,187 @@ fieldset:disabled .btn {
   }
 }
 
+/* ==========================================
+   ROLLIN TOTAL FITNESS - DESIGN FOUNDATION
+========================================== */
+
+:root {
+  /* BRAND COLOURS */
+  --color-primary: #990000;
+  --color-primary-hover: #7a0000;
+  --color-primary-soft: #f9eded;
+
+  /* NEUTRAL COLOURS */
+  --color-charcoal: #2c2c2c;
+  --color-white: #ffffff;
+  --color-surface: #f6f6f6;
+  --color-border: #eaeaea;
+  --color-text: #666666;
+
+  /* SHAPE */
+  --radius-small: 10px;
+  --radius-card: 18px;
+  --radius-large: 24px;
+  --radius-round: 50%;
+
+  /* SHADOWS */
+  --shadow-card: 0 8px 24px rgba(44, 44, 44, 0.06);
+  --shadow-card-hover: 0 14px 32px rgba(44, 44, 44, 0.1);
+
+  /* SPACING */
+  --section-space: clamp(48px, 7vw, 88px);
+
+  /* TRANSITIONS */
+  --transition-standard: 0.25s ease;
+}
+
+/* ==========================================
+   BASE TYPOGRAPHY
+========================================== */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-white);
+  color: var(--color-text);
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* Ensure form controls use the same font */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--color-charcoal);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+a {
+  transition: color var(--transition-standard);
+}
+
+/* ==========================================
+   BUTTON FOUNDATION
+========================================== */
+
+.btn {
+  border-radius: var(--radius-small);
+  font-weight: 600;
+  transition:
+    color var(--transition-standard),
+    background-color var(--transition-standard),
+    border-color var(--transition-standard),
+    box-shadow var(--transition-standard);
+}
+
+/* PRIMARY BUTTON */
+
+.btn-primary {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-bg: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-primary-hover);
+  --bs-btn-hover-border-color: var(--color-primary-hover);
+
+  --bs-btn-active-color: var(--color-white);
+  --bs-btn-active-bg: var(--color-primary-hover);
+  --bs-btn-active-border-color: var(--color-primary-hover);
+}
+
+/* DARK BUTTON */
+
+.btn-dark {
+  --bs-btn-color: var(--color-white);
+  --bs-btn-bg: var(--color-charcoal);
+  --bs-btn-border-color: var(--color-charcoal);
+
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+}
+
+/* OUTLINE DARK BUTTON */
+
+.btn-outline-dark {
+  --bs-btn-color: var(--color-charcoal);
+  --bs-btn-border-color: var(--color-charcoal);
+
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-charcoal);
+  --bs-btn-hover-border-color: var(--color-charcoal);
+}
+
+/* OUTLINE PRIMARY BUTTON */
+
+.btn-outline-primary {
+  --bs-btn-color: var(--color-primary);
+  --bs-btn-border-color: var(--color-primary);
+
+  --bs-btn-hover-color: var(--color-white);
+  --bs-btn-hover-bg: var(--color-primary);
+  --bs-btn-hover-border-color: var(--color-primary);
+}
+
+/* KEYBOARD FOCUS */
+
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-primary-soft);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* ==========================================
+   CARD FOUNDATION
+========================================== */
+
+.card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+/* ==========================================
+   REUSABLE SECTION SPACING
+========================================== */
+
+.rtf-section {
+  padding-top: var(--section-space);
+  padding-bottom: var(--section-space);
+}
+
+/* ==========================================
+   SHARED INTERACTION
+========================================== */
+
+.rtf-card-hover {
+  transition:
+    transform var(--transition-standard),
+    box-shadow var(--transition-standard);
+}
+
+.rtf-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
 /* =================================
    ROLLIN TOTAL FITNESS - PRODUCT CARDS
 ================================= */
@@ -11253,7 +11437,7 @@ fieldset:disabled .btn {
   font-weight: 700;
   min-height: 42px;
   margin-bottom: 10px;
-  color: #252628;
+  color: var(--color-charcoal);
 }
 
 .product-card .card-body p {
@@ -11266,7 +11450,7 @@ fieldset:disabled .btn {
   display: block;
   font-size: 19px;
   font-weight: 700;
-  color: #252628;
+  color: var(--color-charcoal);
   margin-top: 12px;
 }
 
@@ -11330,5 +11514,1523 @@ fieldset:disabled .btn {
   .product-card .btn {
     padding: 8px 12px;
     font-size: 13px;
+  }
+}
+
+/* ==========================================
+   ROLLIN TOTAL FITNESS - HOMEPAGE
+========================================== */
+
+.home-page {
+  background: #ffffff;
+  color: var(--color-charcoal);
+}
+
+/* HERO SECTION */
+
+.home-hero {
+  position: relative;
+  padding: 24px 0 0;
+  background: var(--color-white);
+}
+
+.home-hero-card {
+  position: relative;
+  overflow: hidden;
+  width: calc(100% - 32px);
+  padding-top: 56px;
+  padding-bottom: 56px;
+  border-radius: var(--radius-large);
+  background: linear-gradient(
+    135deg,
+    var(--color-surface) 0%,
+    var(--color-primary-soft) 100%
+  );
+}
+
+.home-hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+.home-eyebrow,
+.home-section-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 22px;
+  color: #777777;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.home-eyebrow-divider {
+  color: var(--color-primary);
+}
+
+.home-hero h1 {
+  max-width: 650px;
+  margin-bottom: 24px;
+  color: var(--color-charcoal);
+  font-size: clamp(42px, 5.5vw, 68px);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -2px;
+}
+
+.home-hero h1 span {
+  color: var(--color-primary);
+}
+
+.home-hero-description {
+  max-width: 530px;
+  margin-bottom: 30px;
+  color: #666666;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.home-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-hero-actions .btn {
+  padding: 13px 22px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.home-hero-actions .btn-dark {
+  background: var(--color-charcoal);
+}
+
+.home-hero-actions .btn-dark:hover {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.home-hero-actions .btn-outline-dark:hover {
+  background: var(--color-charcoal);
+}
+
+.home-hero-note {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 30px;
+  color: #777777;
+  font-size: 13px;
+}
+
+.home-hero-note i {
+  color: var(--color-primary);
+  font-size: 16px;
+}
+
+/* TRUST BADGES */
+
+.home-trust-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-small);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.home-trust-item i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-round);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 16px;
+}
+
+.home-trust-item span {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.home-trust-item strong {
+  color: var(--color-charcoal);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.home-trust-item small {
+  color: var(--color-text);
+  font-size: 11px;
+}
+
+@media (max-width: 576px) {
+  .home-trust-row {
+    flex-direction: column;
+  }
+
+  .home-trust-item {
+    width: 100%;
+  }
+}
+
+/* HERO VISUAL */
+
+.home-hero-visual {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.home-hero-circle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: var(--radius-round);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.home-hero-image {
+  width: 80%;
+  height: 80%;
+  object-fit: contain;
+}
+
+.home-hero-badge {
+  position: absolute;
+  left: 0;
+  bottom: 12%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  border-radius: var(--radius-round);
+  background: var(--color-primary);
+  color: var(--color-white);
+  text-align: center;
+  line-height: 1.2;
+  box-shadow: var(--shadow-card-hover);
+}
+
+.home-hero-badge strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.home-hero-badge span {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+@media (max-width: 576px) {
+  .home-hero-visual {
+    max-width: 300px;
+  }
+
+  .home-hero-badge {
+    width: 92px;
+    height: 92px;
+  }
+}
+
+/* HERO CATEGORY PANEL */
+
+.home-hero-panel {
+  position: relative;
+  overflow: hidden;
+  padding: 35px;
+  border: 1px solid #e9e9e9;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.045);
+}
+
+.home-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  color: #999999;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.home-panel-heading i {
+  color: var(--color-primary);
+  font-size: 20px;
+}
+
+.home-hero-panel h2 {
+  margin-bottom: 12px;
+  color: var(--color-charcoal);
+  font-size: 29px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+
+.home-hero-panel > p {
+  margin-bottom: 25px;
+  color: #777777;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.home-panel-categories a {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-top: 1px solid #eeeeee;
+  color: var(--color-charcoal);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.home-panel-categories a:hover {
+  color: var(--color-primary);
+}
+
+.home-category-number {
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.home-panel-categories a i {
+  margin-left: auto;
+  color: #999999;
+}
+
+/* PRODUCTS SECTION */
+
+.home-products {
+  background: #ffffff;
+}
+
+.home-products-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 25px;
+  margin-bottom: 38px;
+}
+
+.home-section-eyebrow {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+}
+
+.home-products-heading h2 {
+  margin-bottom: 10px;
+  color: var(--color-charcoal);
+  font-size: clamp(28px, 3.5vw, 38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+}
+
+.home-section-description {
+  max-width: 550px;
+  margin-bottom: 0;
+  color: #777777;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.home-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  flex-shrink: 0;
+  padding-bottom: 5px;
+  color: var(--color-charcoal);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.home-view-all:hover {
+  color: var(--color-primary);
+}
+
+/* UPDATED PRODUCT CARDS */
+
+.home-products .product-card {
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.025);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.home-products .product-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(153, 0, 0, 0.25);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.075);
+}
+
+.home-products .product-image-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+  background: #fafafa;
+}
+
+.home-products .product-image {
+  height: 240px;
+  padding: 18px;
+  object-fit: contain;
+}
+
+.home-sale-badge {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 4px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.product-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  color: #aaaaaa;
+  font-size: 12px;
+}
+
+.product-image-placeholder i {
+  font-size: 35px;
+}
+
+.home-products .product-card .card-body {
+  padding: 22px 15px;
+}
+
+.home-products .product-title {
+  min-height: 40px;
+  margin-bottom: 9px;
+  color: var(--color-charcoal);
+  font-size: 16px;
+  line-height: 1.4;
+}
+
+.home-products .product-description {
+  min-height: 20px;
+  margin-bottom: 12px;
+  color: #888888;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.product-pricing {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  margin-top: 12px;
+}
+
+.home-products .product-price {
+  display: block;
+  color: var(--color-charcoal);
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.product-original-price {
+  color: #999999;
+  font-size: 13px;
+  text-decoration: line-through;
+}
+
+.home-products .product-sale-price {
+  color: var(--color-primary);
+}
+
+.home-products .product-card .card-footer {
+  padding: 0 15px 18px;
+  border: none;
+  background: #ffffff;
+}
+
+.home-products .product-card .btn {
+  padding: 11px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-products .product-card .btn:hover {
+  background: var(--color-charcoal);
+  color: #ffffff;
+}
+
+/* EMPTY PRODUCT STATE */
+
+.home-empty-state {
+  padding: 55px 20px;
+  border: 1px solid #eeeeee;
+  border-radius: 12px;
+  background: #fafafa;
+  text-align: center;
+}
+
+.home-empty-state > i {
+  color: var(--color-primary);
+  font-size: 38px;
+}
+
+.home-empty-state h3 {
+  margin-top: 15px;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.home-empty-state p {
+  margin-bottom: 0;
+  color: #777777;
+  font-size: 14px;
+}
+
+/* RESPONSIVE HOMEPAGE */
+
+@media (max-width: 991px) {
+  .home-hero-card {
+    padding-top: 44px;
+    padding-bottom: 44px;
+  }
+
+  .home-hero-panel {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 576px) {
+  .home-hero-card {
+    padding-top: 36px;
+    padding-bottom: 36px;
+  }
+
+  .home-hero h1 {
+    font-size: 43px;
+    letter-spacing: -1.5px;
+  }
+
+  .home-hero-description {
+    font-size: 15px;
+  }
+
+  .home-hero-actions {
+    flex-direction: column;
+  }
+
+  .home-hero-actions .btn {
+    width: 100%;
+  }
+
+  .home-hero-panel {
+    padding: 24px;
+  }
+
+  .home-hero-panel h2 {
+    font-size: 25px;
+  }
+
+  .home-products-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    margin-bottom: 28px;
+  }
+
+  .home-view-all {
+    margin-top: 3px;
+  }
+
+  .home-products .product-image-wrap {
+    min-height: 175px;
+  }
+
+  .home-products .product-image {
+    height: 175px;
+    padding: 10px;
+  }
+
+  .home-products .product-card .card-body {
+    padding: 14px 8px;
+  }
+
+  .home-products .product-title {
+    min-height: 38px;
+    font-size: 14px;
+  }
+
+  .home-products .product-description {
+    font-size: 12px;
+  }
+
+  .home-products .product-price {
+    font-size: 16px;
+  }
+
+  .home-products .product-card .card-footer {
+    padding: 0 8px 12px;
+  }
+
+  .home-products .product-card .btn {
+    padding: 9px 5px;
+    font-size: 12px;
+  }
+}
+
+/* ==========================================
+   ROLLIN TOTAL FITNESS - NAVBAR
+========================================== */
+
+.site-navbar {
+  position: relative;
+  z-index: 1000;
+  padding: 14px 0;
+  background: #ffffff;
+  border-bottom: 1px solid #eeeeee;
+}
+
+.site-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  margin-right: 25px;
+}
+
+.brand-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: var(--color-charcoal);
+  color: var(--color-primary);
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.brand-copy strong {
+  color: var(--color-charcoal);
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.brand-copy small {
+  margin-top: 5px;
+  color: #777777;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.brand-copy small span {
+  color: var(--color-primary);
+}
+
+.site-navbar .navbar-nav {
+  gap: 5px;
+}
+
+.site-navbar .nav-link {
+  padding: 10px 12px !important;
+  color: #555555;
+  font-size: 13px;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.site-navbar .nav-link:hover,
+.site-navbar .nav-link:focus {
+  color: var(--color-primary);
+}
+
+/* DROPDOWN */
+
+.site-navbar .dropdown-menu {
+  min-width: 190px;
+  padding: 9px;
+  border: 1px solid #eeeeee;
+  border-radius: 9px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+.site-navbar .dropdown-item {
+  padding: 9px 12px;
+  border-radius: 5px;
+  color: #555555;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.site-navbar .dropdown-item:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.site-navbar .dropdown-divider {
+  border-color: #eeeeee;
+}
+
+/* CART BUTTON */
+
+.site-cart-wrapper {
+  margin-left: 18px;
+}
+
+.site-cart-button {
+  padding: 10px 17px;
+  border: 1px solid var(--color-charcoal);
+  border-radius: 7px;
+  background: var(--color-charcoal);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.site-cart-button:hover {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #ffffff;
+  border-radius: 20px;
+}
+
+/* MOBILE NAVBAR */
+
+@media (max-width: 991px) {
+  .site-navbar .navbar-collapse {
+    padding-top: 18px;
+  }
+
+  .site-navbar .navbar-nav {
+    align-items: flex-start !important;
+    gap: 0;
+  }
+
+  .site-navbar .nav-link {
+    padding: 10px 0 !important;
+  }
+
+  .site-cart-wrapper {
+    margin: 10px 0 5px;
+  }
+
+  .site-cart-button {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ==========================================
+   ROLLIN TOTAL FITNESS - FOOTER
+========================================== */
+
+.site-footer {
+  padding: 65px 0 0;
+  background: var(--color-charcoal);
+  color: #ffffff;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.footer-brand:hover {
+  color: #ffffff;
+}
+
+.footer-brand-symbol {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 43px;
+  height: 43px;
+  border-radius: 8px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 25px;
+  font-weight: 800;
+}
+
+.footer-brand span:last-child {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-brand strong {
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+.footer-brand small {
+  margin-top: 4px;
+  color: var(--color-primary);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+}
+
+.footer-description {
+  max-width: 390px;
+  color: #b6b6b6;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.footer-heading {
+  margin-bottom: 22px;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.footer-links {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-links li {
+  margin-bottom: 13px;
+}
+
+.footer-links a {
+  color: #b6b6b6;
+  font-size: 13px;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+  color: var(--color-primary);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-top: 45px;
+  padding: 22px 0;
+  border-top: 1px solid #414143;
+}
+
+.footer-bottom p {
+  margin: 0;
+  color: #999999;
+  font-size: 12px;
+}
+
+.footer-bottom a {
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-decoration: none;
+}
+
+/* MOBILE FOOTER */
+
+@media (max-width: 576px) {
+  .site-footer {
+    padding-top: 45px;
+  }
+
+  .footer-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 30px;
+  }
+}
+
+/* ==========================================
+   ROLLIN TOTAL FITNESS - FEATURED PRODUCT CARDS
+========================================== */
+
+.rtf-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  transition:
+    transform var(--transition-standard),
+    box-shadow var(--transition-standard);
+}
+
+.rtf-product:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.rtf-product-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.rtf-product-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  padding: 24px;
+}
+
+.rtf-product-image img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform var(--transition-standard);
+}
+
+.rtf-product:hover .rtf-product-image img {
+  transform: scale(1.04);
+}
+
+.rtf-product-placeholder {
+  color: #bbbbbb;
+  font-size: 36px;
+}
+
+.rtf-product-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 0 20px 20px;
+}
+
+.rtf-product-category {
+  margin-bottom: 4px;
+  color: var(--color-text);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.rtf-product-name {
+  margin-bottom: 4px;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.rtf-product-description {
+  margin-bottom: 0;
+  font-size: 13px;
+}
+
+.rtf-product-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.rtf-product-pricing {
+  display: flex;
+  flex-direction: column;
+}
+
+.rtf-price {
+  color: var(--color-charcoal);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.rtf-price-old {
+  color: #999999;
+  font-size: 12px;
+  text-decoration: line-through;
+}
+
+.rtf-price-sale {
+  color: var(--color-primary);
+}
+
+.rtf-product-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-round);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 16px;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-standard),
+    color var(--transition-standard);
+}
+
+.rtf-product-button:hover {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+
+@media (max-width: 576px) {
+  .rtf-product-image {
+    height: 170px;
+    padding: 14px;
+  }
+
+  .rtf-product-info {
+    padding: 0 14px 14px;
+  }
+
+  .rtf-product-name {
+    font-size: 14px;
+  }
+
+  .rtf-price {
+    font-size: 15px;
+  }
+
+  .rtf-product-button {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* ==========================================
+   ROLLIN TOTAL FITNESS - ABOUT PAGE
+========================================== */
+
+.about-page {
+  background: var(--color-white);
+  overflow: hidden;
+}
+
+/* ABOUT HERO */
+
+.about-hero {
+  padding: 65px 0 35px;
+  background: var(--color-white);
+}
+
+.about-heading {
+  max-width: 850px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.about-eyebrow {
+  margin-bottom: 17px;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.about-eyebrow span {
+  padding: 0 5px;
+}
+
+.about-heading h1 {
+  max-width: 850px;
+  margin: 0 auto 18px;
+  color: var(--color-charcoal);
+  font-size: clamp(38px, 5vw, 68px);
+  font-weight: 500;
+  line-height: 1.13;
+  letter-spacing: -2.5px;
+}
+
+.about-heading h1 span {
+  display: block;
+  color: var(--color-primary);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.about-subheading {
+  max-width: 530px;
+  margin: 0 auto;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* PRODUCT COMPOSITION */
+
+.about-product-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 1100px;
+  height: 490px;
+  margin: 20px auto 0;
+}
+
+.about-product-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 390px;
+  height: 390px;
+  border-radius: 50%;
+  background: var(--color-primary-soft);
+  transform: translate(-50%, -50%);
+  filter: blur(5px);
+}
+
+.about-product-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 475px;
+  height: 475px;
+  border: 1px solid rgba(153, 0, 0, 0.09);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.about-center-product {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 340px;
+  height: 340px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: 0 20px 65px rgba(44, 44, 44, 0.09);
+  transform: translate(-50%, -50%);
+}
+
+.about-center-image {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+
+.about-product-placeholder {
+  color: var(--color-primary);
+  font-size: 65px;
+}
+
+.about-center-label {
+  position: absolute;
+  bottom: -18px;
+  left: 50%;
+  padding: 9px 17px;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  background: var(--color-white);
+  color: var(--color-charcoal);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  box-shadow: var(--shadow-card);
+}
+
+/* FLOATING PRODUCT CARDS */
+
+.about-floating-product {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 165px;
+  padding: 13px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow-card);
+  text-align: center;
+  transition:
+    transform var(--transition-standard),
+    box-shadow var(--transition-standard);
+}
+
+.about-floating-product:hover {
+  transform: translateY(-7px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.about-floating-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 125px;
+  height: 105px;
+  margin-bottom: 8px;
+}
+
+.about-floating-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.about-floating-image i {
+  color: var(--color-primary);
+  font-size: 35px;
+}
+
+.about-floating-product > span {
+  color: var(--color-charcoal);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* FLOATING CARD POSITIONS */
+
+.about-floating-product-1 {
+  top: 40px;
+  left: 8%;
+  transform: rotate(-5deg);
+}
+
+.about-floating-product-1:hover {
+  transform: translateY(-7px) rotate(0);
+}
+
+.about-floating-product-2 {
+  top: 28px;
+  right: 8%;
+  transform: rotate(5deg);
+}
+
+.about-floating-product-2:hover {
+  transform: translateY(-7px) rotate(0);
+}
+
+.about-floating-product-3 {
+  bottom: 30px;
+  left: 15%;
+  transform: rotate(4deg);
+}
+
+.about-floating-product-3:hover {
+  transform: translateY(-7px) rotate(0);
+}
+
+.about-floating-product-4 {
+  right: 15%;
+  bottom: 30px;
+  transform: rotate(-4deg);
+}
+
+.about-floating-product-4:hover {
+  transform: translateY(-7px) rotate(0);
+}
+
+/* ABOUT STORY */
+
+.about-story {
+  padding: 55px 0 85px;
+  background: var(--color-surface);
+}
+
+.about-story-card {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 45px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.about-story-card .about-eyebrow {
+  margin-bottom: 12px;
+}
+
+.about-story-card h2 {
+  margin-bottom: 25px;
+  color: var(--color-charcoal);
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 700;
+}
+
+.about-story-card h2 span {
+  color: var(--color-primary);
+}
+
+.about-story-text p {
+  margin-bottom: 19px;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.about-story-text .about-closing {
+  margin-top: 25px;
+  margin-bottom: 0;
+  color: var(--color-primary);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+/* RESPONSIVE ABOUT PAGE */
+
+@media (max-width: 991px) {
+  .about-product-stage {
+    height: 450px;
+  }
+
+  .about-center-product {
+    width: 290px;
+    height: 290px;
+  }
+
+  .about-product-ring {
+    width: 400px;
+    height: 400px;
+  }
+
+  .about-product-glow {
+    width: 330px;
+    height: 330px;
+  }
+
+  .about-floating-product {
+    width: 140px;
+    padding: 10px;
+  }
+
+  .about-floating-image {
+    width: 105px;
+    height: 85px;
+  }
+
+  .about-floating-product-1 {
+    left: 2%;
+  }
+
+  .about-floating-product-2 {
+    right: 2%;
+  }
+
+  .about-floating-product-3 {
+    left: 5%;
+  }
+
+  .about-floating-product-4 {
+    right: 5%;
+  }
+}
+
+@media (max-width: 576px) {
+  .about-hero {
+    padding-top: 45px;
+  }
+
+  .about-heading h1 {
+    font-size: 39px;
+    letter-spacing: -1.5px;
+  }
+
+  .about-subheading {
+    font-size: 13px;
+  }
+
+  .about-product-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    gap: 15px;
+    height: auto;
+    margin-top: 35px;
+    padding: 25px 0;
+  }
+
+  .about-product-glow {
+    width: 250px;
+    height: 250px;
+  }
+
+  .about-product-ring {
+    display: none;
+  }
+
+  .about-center-product {
+    position: relative;
+    top: auto;
+    left: auto;
+    grid-column: 1 / -1;
+    width: min(78vw, 285px);
+    height: min(78vw, 285px);
+    margin-bottom: 25px;
+    transform: none;
+  }
+
+  .about-floating-product {
+    position: relative;
+    top: auto;
+    right: auto;
+    bottom: auto;
+    left: auto;
+    width: 100%;
+    max-width: 165px;
+    transform: none;
+  }
+
+  .about-floating-product:hover {
+    transform: translateY(-4px);
+  }
+
+  .about-floating-image {
+    width: 100px;
+    height: 90px;
+  }
+
+  .about-story {
+    padding: 40px 0 60px;
+  }
+
+  .about-story-card {
+    padding: 25px 20px;
+  }
+
+  .about-story-text p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+}
+
+/* ==========================================
+   ABOUT PAGE - CIRCULAR PRODUCT CONTAINERS
+========================================== */
+
+.about-floating-product {
+  width: 165px;
+  height: 165px;
+  flex: 0 0 165px;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: var(--shadow-card);
+  padding: 12px;
+}
+
+/* Keep product images in their original shape */
+.about-floating-image {
+  width: 115px;
+  height: 100px;
+  margin-bottom: 5px;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+
+.about-floating-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 0;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+  .about-floating-product {
+    width: 140px;
+    height: 140px;
+    flex-basis: 140px;
+  }
+
+  .about-floating-image {
+    width: 95px;
+    height: 80px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .about-floating-product {
+    width: 145px;
+    height: 145px;
+    max-width: 100%;
+    flex-basis: 145px;
+  }
+
+  .about-floating-image {
+    width: 95px;
+    height: 85px;
   }
 }

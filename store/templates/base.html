@@ -1,59 +1,119 @@
 {% load static %}
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, shrink-to-fit=no"
-    />
-    <meta name="description" content="" />
-    <meta name="author" content="" />
-    <title>Rollin Total Fitness</title>
-    <!-- Favicon-->
-    <link
-      rel="icon"
-      type="image/x-icon"
-      href="{% static 'assets/favicon.ico' %}"
-    />
-    <!-- Bootstrap icons-->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
-      rel="stylesheet"
-    />
-    <!-- Core theme CSS (includes Bootstrap)-->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description"
+          content="{% block meta_description %}Shop gym supplements at Rollin Total Fitness in Eldoret, Kenya. Explore proteins, creatines, pre-workouts and more.{% endblock %}" />
+    <meta name="author" content="Rollin Total Fitness" />
+    <title>{% block title %}Rollin Total Fitness | Gym Supplements in Eldoret{% endblock %}</title>
+    <!-- Favicon -->
+    <link rel="icon"
+          type="image/x-icon"
+          href="{% static 'assets/favicon.ico' %}" />
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css"
+          rel="stylesheet" />
+    <!-- Main Stylesheet -->
     <link href="{% static 'css/styles.css' %}" rel="stylesheet" />
-    <script
-      src="https://code.jquery.com/jquery-4.1.0.min.js"
-      integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk="
-      crossorigin="anonymous"
-    ></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-4.1.0.min.js"
+            integrity="sha256-hjRvPkFLO1JGZFMXGrzdpG6TlsHDyjp4PQeqLWRcMzk="
+            crossorigin="anonymous"></script>
   </head>
   <body>
-    {% include 'navbar.html' %} {% if messages %} {% for messages in messages %}
-    <div class="alert theme-warning" role="alert">
-      {{ message }}
-      <button
-        type="button"
-        class="btn-close ms-auto"
-        data-bs-dismiss="alert"
-        aria-label="Close"
-      ></button>
-    </div>
-    {% endfor %} {% endif %} {% block content %} {% endblock %}
-
-    <!-- Footer-->
-    <footer class="py-5 bg-dark">
-      <div class="container">
-        <p class="m-0 text-center text-white">
-          Copyright &copy; Your Website 2023
-        </p>
+    {% include "navbar.html" %}
+    <!-- DJANGO MESSAGES -->
+    {% if messages %}
+      <div class="container px-4 px-lg-5 pt-3">
+        {% for message in messages %}
+          <div class="alert alert-info alert-dismissible fade show" role="alert">
+            {{ message }}
+            <button type="button"
+                    class="btn-close"
+                    data-bs-dismiss="alert"
+                    aria-label="Close"></button>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+    <!-- PAGE CONTENT -->
+    {% block content %}{% endblock %}
+    <!-- FOOTER -->
+    <footer class="site-footer">
+      <div class="container px-4 px-lg-5">
+        <div class="row gy-4">
+          <!-- BRAND -->
+          <div class="col-lg-5 col-md-6">
+            <a href="{% url 'home' %}" class="footer-brand">
+              <span class="footer-brand-symbol">R</span>
+              <span>
+                <strong>ROLLIN</strong>
+                <small>TOTAL FITNESS • ELDORET</small>
+              </span>
+            </a>
+            <p class="footer-description">
+              Your destination for gym supplements in Eldoret.
+              Explore our product collection and find supplements
+              that complement your fitness routine.
+            </p>
+          </div>
+          <!-- QUICK LINKS -->
+          <div class="col-lg-3 col-md-6">
+            <h5 class="footer-heading">EXPLORE</h5>
+            <ul class="footer-links">
+              <li>
+                <a href="{% url 'home' %}">Home</a>
+              </li>
+              <li>
+                <a href="{% url 'about' %}">About Us</a>
+              </li>
+              <li>
+                <a href="{% url 'category_summary' %}">All Products</a>
+              </li>
+              <li>
+                <a href="{% url 'cart_summary' %}">Shopping Cart</a>
+              </li>
+            </ul>
+          </div>
+          <!-- ACCOUNT -->
+          <div class="col-lg-4 col-md-6">
+            <h5 class="footer-heading">YOUR ACCOUNT</h5>
+            <ul class="footer-links">
+              {% if user.is_authenticated %}
+                <li>
+                  <a href="{% url 'update_user' user.pk %}">Update Profile</a>
+                </li>
+                <li>
+                  <a href="{% url 'logout' %}">Logout</a>
+                </li>
+              {% else %}
+                <li>
+                  <a href="{% url 'login' %}">Login</a>
+                </li>
+                <li>
+                  <a href="{% url 'register' %}">Create an Account</a>
+                </li>
+              {% endif %}
+            </ul>
+          </div>
+        </div>
+        <!-- FOOTER BOTTOM -->
+        <div class="footer-bottom">
+          <p>© {% now "Y" %} Rollin Total Fitness. All rights reserved.</p>
+          <a href="{% url 'home' %}">ROLLIN TOTAL FITNESS</a>
+        </div>
       </div>
     </footer>
-    <!-- Bootstrap core JS-->
+    <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Core theme JS-->
+    <!-- CUSTOM JS -->
     <script src="{% static 'js/scripts.js' %}"></script>
   </body>
 </html>

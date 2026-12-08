@@ -1,7 +1,8 @@
 
 from django.contrib import admin
 from django.utils.html import format_html
-from .models import Category, Customer, Product, Order
+from .models import Category, Customer, Product, Order, Profile
+from django.contrib.auth.models import User
 
 
 # Admin dashboard branding
@@ -91,3 +92,23 @@ class OrderAdmin(admin.ModelAdmin):
     list_editable = ("status",)
     ordering = ("-date",)
     date_hierarchy = "date"
+
+
+
+admin.site.register(Profile)
+
+# Mix profile info and user info
+class ProfileInline(admin.StackedInline):
+    model = Profile
+
+# Extend the user model
+class UserAdmin(admin.ModelAdmin):
+    model = User
+    fields = ["username", "first_name", "last_name", "email",]
+    inlines = [ProfileInline]
+
+# Unregister the old way
+admin.site.unregister(User)
+
+#Register the new way
+admin.site.register(User, UserAdmin)

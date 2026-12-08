@@ -1,4 +1,4 @@
-{% extends 'base.html' %} {% block content %}
+{% extends "base.html" %} {% block content %}
 
 <!-- Header -->
 <header class="bg-dark py-5">
@@ -12,8 +12,7 @@
 
 <div class="container">
   <div class="row justify-content-center">
-    <div class="col-8 text-center">
-      <br />
+    <div class="col-8 text-center py-4">
 
       {% for category in categories %}
       <h3>
@@ -23,9 +22,6 @@
       <p>No categories available at the moment.</p>
       {% endfor %}
 
-      <br />
-      <br />
-      <br />
     </div>
   </div>
 </div>

@@ -1,120 +1,104 @@
-<nav class="navbar navbar-expand-lg navbar-light bg-light">
+<nav class="navbar navbar-expand-lg navbar-light site-navbar">
   <div class="container px-4 px-lg-5">
-    <a class="navbar-brand" href="{% url 'home' %}"
-      >Rollin Total Fitness • Eldoret</a
-    >
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarSupportedContent"
-      aria-controls="navbarSupportedContent"
-      aria-expanded="false"
-      aria-label="Toggle navigation"
-    >
+    <!-- BRAND -->
+    <a class="navbar-brand site-brand" href="{% url 'home' %}">
+      <span class="brand-symbol">R</span>
+      <span class="brand-copy">
+        <strong>ROLLIN</strong>
+        <small>TOTAL FITNESS <span>• ELDORET</span></small>
+      </span>
+    </a>
+    <!-- MOBILE MENU -->
+    <button class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent"
+            aria-expanded="false"
+            aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+    <!-- NAVIGATION -->
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
+      <ul class="navbar-nav ms-auto mb-3 mb-lg-0 align-items-lg-center">
         <li class="nav-item">
-          <a class="nav-link active" aria-current="page" href="{% url 'home' %}"
-            >Home</a
-          >
+          <a class="nav-link" href="{% url 'home' %}">Home</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" href="{% url 'about' %}">About</a>
         </li>
-
-        {% if user.is_authenticated %}
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'logout' %}">Logout</a>
-        </li>
-        {% else %}
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'login' %}">Login</a>
-        </li>
-
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'register' %}">Register</a>
-        </li>
-        {% endif %} {% if user.is_authenticated and user.is_staff %}
-        <li class="nav-item">
-          <a class="nav-link" href="{% url 'admin:index' %}">
-            <i class="bi bi-speedometer2"></i>
-            Admin Dashboard
-          </a>
-        </li>
-        {% endif %}
-
+        <!-- CATEGORIES -->
         <li class="nav-item dropdown">
-          <a
-            class="nav-link dropdown-toggle"
-            id="navbarDropdown"
-            href="#"
-            role="button"
-            data-bs-toggle="dropdown"
-            aria-expanded="false"
-            >Categories
-          </a>
+          <a class="nav-link dropdown-toggle"
+             id="navbarDropdown"
+             href="#"
+             role="button"
+             data-bs-toggle="dropdown"
+             aria-expanded="false">Categories</a>
           <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
             <li>
-              <a class="dropdown-item" href="{% url 'category_summary' %}"
-                >All Products</a
-              >
-            </li>
-            <li><hr class="dropdown-divider" /></li>
-            <li>
-              <a class="dropdown-item" href="{% url 'category' 'Creatines' %}"
-                >Creatines</a
-              >
-            </li>
-
-            <li>
-              <a class="dropdown-item" href="{% url 'category' 'Proteins' %}"
-                >Proteins</a
-              >
+              <a class="dropdown-item" href="{% url 'category_summary' %}">All Products</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Pre-Workout' %}"
-                >Pre-Workout</a
-              >
+              <hr class="dropdown-divider" />
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Mass-Gainer' %}"
-                >Mass Gainer</a
-              >
+              <a class="dropdown-item" href="{% url 'category' 'Creatines' %}">Creatines</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Amino-Acids' %}"
-                >Amino Acids</a
-              >
+              <a class="dropdown-item" href="{% url 'category' 'Proteins' %}">Proteins</a>
             </li>
             <li>
-              <a
-                class="dropdown-item"
-                href="{% url 'category' 'Test-Boosters' %}"
-                >Test Boosters</a
-              >
+              <a class="dropdown-item" href="{% url 'category' 'Pre-Workout' %}">Pre-Workout</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Wellness' %}"
-                >Wellness</a
-              >
+              <a class="dropdown-item" href="{% url 'category' 'Mass-Gainer' %}">Mass Gainer</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{% url 'category' 'Amino-Acids' %}">Amino Acids</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{% url 'category' 'Test-Boosters' %}">Test Boosters</a>
+            </li>
+            <li>
+              <a class="dropdown-item" href="{% url 'category' 'Wellness' %}">Wellness</a>
             </li>
           </ul>
         </li>
+        <!-- AUTHENTICATION -->
+        {% if user.is_authenticated %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'update_user' user.pk %}">Update Profile</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'logout' %}">Logout</a>
+          </li>
+        {% else %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'login' %}">Login</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'register' %}">Register</a>
+          </li>
+        {% endif %}
+        <!-- ADMIN -->
+        {% if user.is_authenticated and user.is_staff %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'admin:index' %}">
+              <i class="bi bi-speedometer2 me-1"></i>
+              Admin
+            </a>
+          </li>
+        {% endif %}
       </ul>
-      <form class="d-flex">
-        <a href="{% url 'cart_summary' %}" class="btn btn-outline-dark">
-          <i class="bi-cart-fill me-1"></i>
+      <!-- CART -->
+      <div class="site-cart-wrapper">
+        <a href="{% url 'cart_summary' %}" class="btn site-cart-button">
+          <i class="bi bi-cart-fill me-2"></i>
           Cart
-          <span
-            class="badge bg-dark text-white ms-1 rounded-pill"
-            id="cart_quantity"
-            >{{ cart|length }}</span
-          >
+          <span class="badge ms-2" id="cart_quantity">{{ cart|length }}</span>
         </a>
-      </form>
+      </div>
     </div>
   </div>
 </nav>

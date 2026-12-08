@@ -1,33 +1,94 @@
-{% extends 'base.html' %} {% block content %}
-
-<!-- Header-->
-<header class="bg-dark py-5">
-  <div class="container px-4 px-lg-5 my-5">
-    <div class="text-center text-white">
-      <h1 class="display-4 fw-bolder">About Us</h1>
-      <p class="lead fw-normal text-white-50 mb-0">
-        Welcome to Rollin Total Fitness
-      </p>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <div class="row">
-    <center>
-      <div class="col-8">
-       <br>
-        <p align="justify">About Rollin Total Fitness – Eldoret
-                          Rollin Total Fitness brings authentic sports supplements, practical fitness guidance and honest coaching closer to Eldoret's fitness community. Whether you're building muscle, improving endurance, managing your weight or working towards a stronger, healthier lifestyle, we're here to help you make informed choices and get more out of your training.
-
-                        Located at Rupa's Mall, Eldoret, we make it easier for local athletes, gym enthusiasts and fitness beginners to access quality supplements and fitness support in one convenient location. From choosing the right supplements to finding guidance that aligns with your goals, we're focused on making fitness more accessible, straightforward and results-driven.
-
-                        Real products. Practical guidance. Better training.That's the Rollin Total Fitness commitment.
-        </p>
-       </p>
+{% extends "base.html" %}
+{% block title %}About Us | Rollin Total Fitness Eldoret{% endblock %}
+{% block meta_description %}
+  Learn about Rollin Total Fitness, your Eldoret destination for sports supplements and practical fitness guidance.
+{% endblock %}
+{% block content %}
+  <main class="about-page">
+    <!-- ABOUT HERO -->
+    <section class="about-hero">
+      <div class="container px-4 px-lg-5">
+        <!-- INTRODUCTION -->
+        <div class="about-heading">
+          <p class="about-eyebrow">
+            ROLLIN TOTAL FITNESS <span>•</span> ELDORET
+          </p>
+          <h1>
+            Fitness starts with
+            <span>the right choices.</span>
+          </h1>
+          <p class="about-subheading">
+            Sports supplements and practical fitness guidance
+            for your fitness journey.
+          </p>
+        </div>
+        <!-- PRODUCT COMPOSITION -->
+        <div class="about-product-stage">
+          <div class="about-product-glow"></div>
+          <div class="about-product-ring"></div>
+          <!-- CENTRAL PRODUCT -->
+          <div class="about-center-product">
+            {% if hero_product and hero_product.image %}
+              <img src="{{ hero_product.image.url }}"
+                   alt="{{ hero_product.name }}"
+                   class="about-center-image" />
+            {% else %}
+              <i class="bi bi-box-seam about-product-placeholder"></i>
+            {% endif %}
+            {% if hero_product %}
+              <div class="about-center-label">{{ hero_product.name }}</div>
+            {% endif %}
+          </div>
+          <!-- FLOATING PRODUCTS -->
+          {% for product in supporting_products %}
+            <div class="about-floating-product about-floating-product-{{ forloop.counter }}">
+              <div class="about-floating-image">
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" />
+                {% else %}
+                  <i class="bi bi-box-seam"></i>
+                {% endif %}
+              </div>
+              <span>{{ product.name }}</span>
+            </div>
+          {% endfor %}
+        </div>
       </div>
-    </center>
-  </div>
-</div>
-
+    </section>
+    <!-- ABOUT DESCRIPTION -->
+    <section class="about-story">
+      <div class="container px-4 px-lg-5">
+        <div class="about-story-card">
+          <p class="about-eyebrow">GET TO KNOW US</p>
+          <h2>
+            About <span>Rollin Total Fitness</span>
+          </h2>
+          <div class="about-story-text">
+            <p>
+              Rollin Total Fitness brings authentic sports supplements,
+              practical fitness guidance and honest coaching closer
+              to Eldoret's fitness community. Whether you're building
+              muscle, improving endurance, managing your weight or
+              working towards a stronger, healthier lifestyle, we're
+              here to help you make informed choices and get more
+              out of your training.
+            </p>
+            <p>
+              Located at Rupa's Mall, Eldoret, we make it easier for
+              local athletes, gym enthusiasts and fitness beginners
+              to access quality supplements and fitness support in
+              one convenient location. From choosing the right
+              supplements to finding guidance that aligns with your
+              goals, we're focused on making fitness more accessible,
+              straightforward and results-driven.
+            </p>
+            <p class="about-closing">
+              Real products. Practical guidance. Better training.
+              That's the Rollin Total Fitness commitment.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 {% endblock %}
