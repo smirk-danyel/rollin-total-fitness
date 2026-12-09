@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+{% block content %}
+    <style>
+    .profile-page {
+        background: #f5f6f8;
+        min-height: 80vh;
+        padding: 65px 15px;
+    }
+
+    .profile-heading {
+        text-align: center;
+        margin-bottom: 35px;
+    }
+
+    .profile-heading h1 {
+        font-size: 2.2rem;
+        font-weight: 750;
+        color: #252628;
+        margin-bottom: 8px;
+    }
+
+    .profile-heading p {
+        color: #777;
+        font-size: 1rem;
+    }
+
+    .profile-card {
+        max-width: 650px;
+        margin: 0 auto;
+        padding: 35px;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+    }
+
+    .profile-card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding-bottom: 22px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #eee;
+    }
+
+    .profile-icon {
+        width: 52px;
+        height: 52px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #252628;
+        color: white;
+        border-radius: 50%;
+        font-size: 25px;
+        flex-shrink: 0;
+    }
+
+    .profile-card-header h4 {
+        margin: 0;
+        font-weight: 700;
+        color: #252628;
+    }
+
+    .profile-card-header p {
+        margin: 4px 0 0;
+        color: #888;
+        font-size: 0.9rem;
+    }
+
+    .profile-form p {
+        margin-bottom: 20px;
+    }
+
+    .profile-form label {
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+        font-weight: 600;
+        font-size: 0.92rem;
+    }
+
+    .profile-form input:not([type="checkbox"]),
+    .profile-form select,
+    .profile-form textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #dedede;
+        border-radius: 8px;
+        background: #fff;
+        color: #252628;
+        outline: none;
+        transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .profile-form input:focus,
+    .profile-form select:focus,
+    .profile-form textarea:focus {
+        border-color: #252628;
+        box-shadow: 0 0 0 3px rgba(37, 38, 40, 0.08);
+    }
+
+    .profile-form .helptext {
+        display: block;
+        margin-top: 6px;
+        color: #888;
+        font-size: 0.82rem;
+    }
+
+    .profile-form .errorlist {
+        color: #dc3545;
+        font-size: 0.85rem;
+        padding-left: 20px;
+    }
+
+    .profile-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-top: 30px;
+        padding-top: 22px;
+        border-top: 1px solid #eee;
+    }
+
+    .save-profile {
+        background: #252628;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-weight: 600;
+        transition: background 0.2s;
+    }
+
+    .save-profile:hover {
+        background: #444;
+        color: white;
+    }
+
+    .cancel-profile {
+        color: #666;
+        text-decoration: none;
+        font-weight: 500;
+    }
+
+    .cancel-profile:hover {
+        color: #252628;
+    }
+
+    @media (max-width: 576px) {
+        .profile-page {
+            padding: 40px 15px;
+        }
+
+        .profile-card {
+            padding: 24px 18px;
+        }
+
+        .profile-heading h1 {
+            font-size: 1.8rem;
+        }
+
+        .profile-actions {
+            flex-direction: column-reverse;
+            align-items: stretch;
+        }
+
+        .save-profile {
+            width: 100%;
+        }
+
+        .cancel-profile {
+            text-align: center;
+        }
+    }
+    </style>
+    <section class="profile-page">
+        <div class="container">
+            <div class="profile-heading">
+                <h1>Update Info</h1>
+                <p>Update User Info</p>
+            </div>
+            <div class="profile-card">
+                <div class="profile-card-header">
+                    <div class="profile-icon">
+                        <i class="bi bi-person"></i>
+                    </div>
+                    <div>
+                        <h4>Personal Information</h4>
+                        <p>Keep your account details up to date.</p>
+                    </div>
+                </div>
+                <form method="post" action="{% url 'update_info' user.pk %}">
+                    {% csrf_token %}
+                    <div class="profile-form">{{ form.as_p }}</div>
+                    <div class="profile-actions">
+                        <a href="{% url 'home' %}" class="cancel-profile">Cancel</a>
+                        <button type="submit" class="save-profile">
+                            <i class="bi bi-check2-circle me-1"></i>
+                            Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+{% endblock %}

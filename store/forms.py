@@ -1,37 +1,72 @@
+
 from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm, UserChangeForm
+from django.contrib.auth.forms import UserCreationForm, UserChangeForm, PasswordChangeForm
 from django import forms
+from .models import Profile
+
+
+class UserInfoForm(forms.ModelForm):
+    phone = forms.CharField(
+        label="",
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Phone'}),
+        required=False
+    )
+    address1 = forms.CharField(
+        label="",
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Address 1'}),
+        required=False
+    )
+    address2 = forms.CharField(
+        label="",
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Address 2'}),
+        required=False
+    )
+    city = forms.CharField(
+        label="",
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'City'}),
+        required=False
+    )
+    county = forms.CharField(
+        label="",
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'County'}),
+        required=False
+    )
+    postcode = forms.CharField(
+        label="",
+        widget=forms.TextInput(attrs={'class': 'form-control', 'placeholder': 'Postcode'}),
+        required=False
+    )
+
+    class Meta:
+        model = Profile
+        fields = ('phone', 'address1', 'address2', 'city', 'county', 'postcode')
 
 
 class UpdateUserForm(UserChangeForm):
-    # Hide password field
     password = None
 
-    # User fields
     email = forms.EmailField(
-        label="",
         widget=forms.TextInput(attrs={
             'class': 'form-control',
             'placeholder': 'Email Address'
-        })
+        }),
+        required=False
     )
 
     first_name = forms.CharField(
-        label="",
-        max_length=100,
         widget=forms.TextInput(attrs={
             'class': 'form-control',
             'placeholder': 'First Name'
-        })
+        }),
+        required=False
     )
 
     last_name = forms.CharField(
-        label="",
-        max_length=100,
         widget=forms.TextInput(attrs={
             'class': 'form-control',
             'placeholder': 'Last Name'
-        })
+        }),
+        required=False
     )
 
     class Meta:
@@ -52,19 +87,68 @@ class UpdateUserForm(UserChangeForm):
         self.fields['username'].label = ''
         self.fields['username'].help_text = ''
 
+
 class SignUpForm(UserCreationForm):
-	email = forms.EmailField(label="", widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Email Address'}))
-	first_name = forms.CharField(label="", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'First Name'}))
-	last_name = forms.CharField(label="", max_length=100, widget=forms.TextInput(attrs={'class':'form-control', 'placeholder':'Last Name'}))
+    email = forms.EmailField(
+        label="",
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Email Address'
+        })
+    )
+    first_name = forms.CharField(
+        label="",
+        max_length=100,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'First Name'
+        })
+    )
+    last_name = forms.CharField(
+        label="",
+        max_length=100,
+        widget=forms.TextInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Last Name'
+        })
+    )
 
-	class Meta:
-		model = User
-		fields = ('username', 'first_name', 'last_name', 'email')
+    class Meta:
+        model = User
+        fields = ('username', 'first_name', 'last_name', 'email')
 
-	def __init__(self, *args, **kwargs):
-		super(SignUpForm, self).__init__(*args, **kwargs)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
-		self.fields['username'].widget.attrs['class'] = 'form-control'
-		self.fields['username'].widget.attrs['placeholder'] = 'User Name'
-		self.fields['username'].label = ''
-		self.fields['username'].help_text = '<span class="form-text text-muted"><small>Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.</small></span>'
+        self.fields['username'].widget.attrs['class'] = 'form-control'
+        self.fields['username'].widget.attrs['placeholder'] = 'User Name'
+        self.fields['username'].label = ''
+        self.fields['username'].help_text = (
+            '<span class="form-text text-muted"><small>'
+            'Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.'
+            '</small></span>'
+        )
+
+
+class ChangePasswordForm(PasswordChangeForm):
+    old_password = forms.CharField(
+        label="",
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Current Password'
+        })
+    )
+    new_password1 = forms.CharField(
+        label="",
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'New Password'
+        })
+    )
+    new_password2 = forms.CharField(
+        label="",
+        widget=forms.PasswordInput(attrs={
+            'class': 'form-control',
+            'placeholder': 'Confirm New Password'
+        })
+    )

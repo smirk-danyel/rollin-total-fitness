@@ -1,14 +1,28 @@
 from django.shortcuts import render, redirect
-from .models import Product, Category
+from .models import Product, Category, Profile
 from django.contrib.auth import authenticate, login, logout
 from django.contrib import messages
 from django.contrib.auth.models import User
-from django.contrib.auth.forms import UserCreationForm
-from .forms import SignUpForm, UpdateUserForm
+from django.contrib.auth.forms import UserCreationForm, UserChangeForm
+from .forms import SignUpForm, UpdateUserForm, ChangePasswordForm, UserInfoForm
 from django import forms
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Case, When, F, DecimalField
 
+def update_info(request, pk):
+    if request.user.is_authenticated:
+              current_user = Profile.objects.get(user__id=request.user.id)
+              form = UserInfoForm(request.POST or None, instance=current_user)
+    
+              if form.is_valid():
+                   form.save()
+                   messages.success(request, ("Your Info Has Been Updated!"))
+                   return redirect('home')
+              return render(request, 'update_info.html', {'form': form})
+    else:
+              messages.success(request, ("You Must Be Logged In To Access This Page."))
+              return redirect('home')
+   
 def update_user(request, pk):
      if request.user.is_authenticated:
           current_user = User.objects.get(id=request.user.id)
@@ -203,8 +217,23 @@ def product(request, pk):
 
 def home(request):
     products = Product.objects.all()
-    return render(request, 'home.html', {'products':products})
 
+    hero_products = list(
+        products.filter(image__isnull=False).exclude(image='')
+    )
+
+    # Display C4 first, followed by other products.
+    hero_products.sort(
+        key=lambda product: 0 if 'c4' in product.name.lower() else 1
+    )
+
+    # Limit the slideshow to six products.
+    hero_products = hero_products[:6]
+
+    return render(request, 'home.html', {
+        'products': products,
+        'hero_products': hero_products,
+    })
 
 def about(request):
     products = Product.objects.all()
@@ -275,10 +304,10 @@ def register_user(request):
 
             messages.success(
                 request,
-                "You Have Registered Successfully."
+                "Username Created - Please fill out your info below"
             )
 
-            return redirect('home')
+            return redirect('update_info', pk=user.pk)
 
         else:
             messages.error(

@@ -11702,25 +11702,83 @@ a:focus-visible {
 
 .home-hero-visual {
   position: relative;
+  width: 100%;
   max-width: 420px;
+  aspect-ratio: 1 / 1;
   margin: 0 auto;
+  overflow: visible;
 }
 
+/* CENTRAL C4 CONTAINER */
+
 .home-hero-circle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 72%;
   aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: var(--radius-round);
   background: var(--color-white);
   box-shadow: var(--shadow-card);
+  transform: translate(-50%, -50%);
 }
 
 .home-hero-image {
   width: 80%;
   height: 80%;
   object-fit: contain;
+}
+
+/* HERO PRODUCT SLIDESHOW */
+
+.home-hero-slideshow {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.home-hero-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+  pointer-events: none;
+}
+
+.home-hero-slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-hero-slide {
+    transition: none;
+  }
+}
+
+/* Keep product images upright */
+
+@keyframes productCounterOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(-360deg);
+  }
 }
 
 .home-hero-badge {
@@ -11753,6 +11811,14 @@ a:focus-visible {
 }
 
 @media (max-width: 576px) {
+  .home-hero-visual {
+    max-width: 300px;
+  }
+
+  .home-hero-circle {
+    width: 66%;
+  }
+
   .home-hero-visual {
     max-width: 300px;
   }

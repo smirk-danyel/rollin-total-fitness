@@ -7,33 +7,39 @@
   <main class="home-page">
     <!-- HERO SECTION -->
     <section class="home-hero">
-      <div class="container px-4 px-lg-5 home-hero-card">
-        <div class="row align-items-center g-5">
-          <div class="col-lg-7 home-hero-content">
-            <h1>
-              Make every workout
-              <span>count.</span>
-            </h1>
-            <p class="home-hero-description">
-              Find gym supplements to complement your fitness routine.
-              Explore our selection of proteins, creatines, pre-workouts
-              and more at Rollin Total Fitness.
-            </p>
-            <div class="home-hero-actions">
-              <a href="#shop-products" class="btn btn-dark">Explore Products</a>
-              <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
+      <div>
+        <div class="container px-4 px-lg-5 home-hero-card">
+          <div class="row align-items-center g-5">
+            <div class="col-lg-7 home-hero-content">
+              <h1>
+                Make every workout
+                <span>count.</span>
+              </h1>
+              <p class="home-hero-description">
+                Find gym supplements to complement your fitness routine.
+                Explore our selection of proteins, creatines, pre-workouts
+                and more at Rollin Total Fitness.
+              </p>
+              <div class="home-hero-actions">
+                <a href="#shop-products" class="btn btn-dark">Explore Products</a>
+                <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
+              </div>
             </div>
-          </div>
-          <div class="col-lg-5">
-            <div class="home-hero-visual">
-              <div class="home-hero-circle">
-                {% for product in products %}
-                  {% if "c4" in product.name|lower and product.image %}
-                    <img class="home-hero-image"
-                         src="{{ product.image.url }}"
-                         alt="{{ product.name }}" />
-                  {% endif %}
-                {% endfor %}
+            <div class="col-lg-5">
+              <div class="home-hero-visual">
+                <div class="home-hero-circle">
+                  <div class="home-hero-slideshow" id="homeHeroSlideshow">
+                    {% for product in hero_products %}
+                      <div class="home-hero-slide{% if forloop.first %} active{% endif %}">
+                        <img class="home-hero-image"
+                             src="{{ product.image.url }}"
+                             alt="{{ product.name }}">
+                      </div>
+                    {% empty %}
+                      <p>No product images available.</p>
+                    {% endfor %}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -105,4 +111,25 @@
       </div>
     </section>
   </main>
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const slideshow = document.getElementById("homeHeroSlideshow");
+
+    if (!slideshow) return;
+
+    const slides = slideshow.querySelectorAll(".home-hero-slide");
+
+    if (slides.length < 2) return;
+
+    let currentSlide = 0;
+
+    setInterval(function () {
+        slides[currentSlide].classList.remove("active");
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        slides[currentSlide].classList.add("active");
+    }, 5000);
+});
+  </script>
 {% endblock %}

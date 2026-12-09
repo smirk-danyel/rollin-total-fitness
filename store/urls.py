@@ -8,7 +8,8 @@ urlpatterns = [
     path('logout/', views.logout_user, name='logout'),
     path('register/', views.register_user, name='register'),
     path('update_user/<int:pk>/', views.update_user, name='update_user'),
-    path('product/<int:pk>', views.product, name='product'),
-    path('category/<str:foo>', views.category, name='category'),
+    path('update_info/<int:pk>/', views.update_info, name='update_info'),
+    path('product/<int:pk>/', views.product, name='product'),
+    path('category/<str:foo>/', views.category, name='category'),
     path('category_summary/', views.category_summary, name='category_summary'),
 ]

@@ -21,26 +21,28 @@
     <!-- NAVIGATION -->
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
       <ul class="navbar-nav ms-auto mb-3 mb-lg-0 align-items-lg-center">
+        <!-- HOME -->
         <li class="nav-item">
           <a class="nav-link" href="{% url 'home' %}">Home</a>
         </li>
+        <!-- ABOUT -->
         <li class="nav-item">
           <a class="nav-link" href="{% url 'about' %}">About</a>
         </li>
         <!-- CATEGORIES -->
         <li class="nav-item dropdown">
           <a class="nav-link dropdown-toggle"
-             id="navbarDropdown"
+             id="categoriesDropdown"
              href="#"
              role="button"
              data-bs-toggle="dropdown"
              aria-expanded="false">Categories</a>
-          <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
+          <ul class="dropdown-menu" aria-labelledby="categoriesDropdown">
             <li>
               <a class="dropdown-item" href="{% url 'category_summary' %}">All Products</a>
             </li>
             <li>
-              <hr class="dropdown-divider" />
+              <hr class="dropdown-divider">
             </li>
             <li>
               <a class="dropdown-item" href="{% url 'category' 'Creatines' %}">Creatines</a>
@@ -65,15 +67,31 @@
             </li>
           </ul>
         </li>
-        <!-- AUTHENTICATION -->
+        <!-- AUTHENTICATED USERS -->
         {% if user.is_authenticated %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'update_user' user.pk %}">Update Profile</a>
+          <!-- PROFILE -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle"
+               id="profileDropdown"
+               href="#"
+               role="button"
+               data-bs-toggle="dropdown"
+               aria-expanded="false">Profile</a>
+            <ul class="dropdown-menu" aria-labelledby="profileDropdown">
+              <li>
+                <a class="dropdown-item" href="{% url 'update_user' user.pk %}">User Profile</a>
+              </li>
+              <li>
+                <a class="dropdown-item" href="{% url 'update_info' user.pk %}">User Info</a>
+              </li>
+            </ul>
           </li>
+          <!-- LOGOUT -->
           <li class="nav-item">
             <a class="nav-link" href="{% url 'logout' %}">Logout</a>
           </li>
         {% else %}
+          <!-- GUEST USERS -->
           <li class="nav-item">
             <a class="nav-link" href="{% url 'login' %}">Login</a>
           </li>
