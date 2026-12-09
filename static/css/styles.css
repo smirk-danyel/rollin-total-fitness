@@ -13034,3 +13034,1132 @@ a:focus-visible {
     height: 85px;
   }
 }
+
+/* ==========================================
+   ROLLIN TOTAL FITNESS - PRODUCT CATALOGUE
+========================================== */
+
+/* CATALOGUE HERO */
+
+.catalog-page {
+  background: var(--color-white);
+}
+
+.catalog-hero {
+  padding: 30px 0 20px;
+}
+
+.catalog-hero-shell {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  min-height: 300px;
+  padding: 38px 48px;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: linear-gradient(
+    125deg,
+    var(--color-surface),
+    var(--color-primary-soft)
+  );
+}
+
+.catalog-hero-copy {
+  position: relative;
+  z-index: 3;
+}
+
+.catalog-breadcrumb {
+  margin-bottom: 24px;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.catalog-breadcrumb a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.catalog-breadcrumb a:hover {
+  color: var(--color-primary);
+}
+
+.catalog-breadcrumb span {
+  margin: 0 8px;
+}
+
+.catalog-eyebrow {
+  margin-bottom: 10px;
+  color: var(--color-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.catalog-hero-copy h1 {
+  margin-bottom: 12px;
+  color: var(--color-charcoal);
+  font-size: clamp(36px, 5vw, 58px);
+  font-weight: 600;
+  letter-spacing: -2px;
+}
+
+.catalog-hero-copy h1 span {
+  color: var(--color-primary);
+}
+
+.catalog-hero-copy > p:last-child {
+  max-width: 420px;
+  margin-bottom: 0;
+  color: var(--color-text);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* HERO PRODUCT SHOWCASE */
+
+.catalog-showcase {
+  position: relative;
+  min-height: 230px;
+  height: 100%;
+}
+
+.catalog-showcase-product {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 145px;
+  height: 160px;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.75);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-showcase-product img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.catalog-showcase-product i {
+  color: var(--color-primary);
+  font-size: 35px;
+}
+
+.catalog-showcase-product-1 {
+  top: 20px;
+  left: 4%;
+  transform: rotate(-9deg);
+}
+
+.catalog-showcase-product-2 {
+  top: 10px;
+  left: 38%;
+  z-index: 2;
+  transform: translateY(15px) rotate(3deg);
+}
+
+.catalog-showcase-product-3 {
+  top: 27px;
+  right: 0;
+  transform: rotate(9deg);
+}
+
+.catalog-showcase-label {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 17px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-showcase-label span {
+  color: var(--color-text);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.catalog-showcase-label strong {
+  color: var(--color-charcoal);
+  font-size: 11px;
+}
+
+/* MAIN CATALOGUE LAYOUT */
+
+.catalog-main {
+  padding: 25px 0 85px;
+}
+
+.catalog-sidebar {
+  position: sticky;
+  top: 20px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-filter-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 23px;
+}
+
+.catalog-filter-heading h2 {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.catalog-filter-heading a {
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.catalog-filter-heading a:hover {
+  color: var(--color-primary-hover);
+}
+
+.catalog-filter-group {
+  padding: 19px 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.catalog-filter-group h3 {
+  margin-bottom: 15px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.catalog-select {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-small);
+  font-size: 12px;
+  box-shadow: none;
+}
+
+.catalog-select:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px var(--color-primary-soft);
+}
+
+.catalog-filter-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 13px;
+  color: var(--color-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.catalog-filter-option:last-child {
+  margin-bottom: 0;
+}
+
+.catalog-filter-option input {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.catalog-filter-button {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-small);
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.catalog-filter-button:hover {
+  border-color: var(--color-primary-hover);
+  background: var(--color-primary-hover);
+  color: var(--color-white);
+}
+
+/* TOOLBAR AND SORTING */
+
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 23px;
+}
+
+.catalog-toolbar h2 {
+  margin-bottom: 3px;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.catalog-toolbar p {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 12px;
+}
+
+.catalog-sort-form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid var(--color-border);
+  border-radius: 30px;
+  background: var(--color-white);
+}
+
+.catalog-sort-form label {
+  color: var(--color-text);
+  font-size: 11px;
+}
+
+.catalog-sort-form select {
+  max-width: 155px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--color-charcoal);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* PRODUCT CARDS */
+
+.catalog-product-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-white);
+  transition:
+    transform var(--transition-standard),
+    box-shadow var(--transition-standard);
+}
+
+.catalog-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.catalog-product-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 175px;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-surface);
+  text-decoration: none;
+}
+
+.catalog-product-image img {
+  width: 100%;
+  height: 100%;
+  padding: 12px;
+  object-fit: contain;
+  transition: transform var(--transition-standard);
+}
+
+.catalog-product-card:hover .catalog-product-image img {
+  transform: scale(1.05);
+}
+
+.catalog-product-image i {
+  color: #bbbbbb;
+  font-size: 36px;
+}
+
+.catalog-sale-badge {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  z-index: 2;
+  padding: 5px 10px;
+  border-radius: 30px;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.catalog-product-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 13px 5px 5px;
+}
+
+.catalog-product-category {
+  margin-bottom: 5px;
+  color: var(--color-primary);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.catalog-product-info h3 {
+  margin-bottom: 5px;
+  color: var(--color-charcoal);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.catalog-product-description {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 0;
+  color: var(--color-text);
+  font-size: 11px;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.catalog-product-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.catalog-product-pricing {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.catalog-current-price {
+  color: var(--color-charcoal);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.catalog-old-price {
+  color: #999999;
+  font-size: 11px;
+  text-decoration: line-through;
+}
+
+.catalog-discount-price {
+  color: var(--color-primary);
+}
+
+.catalog-product-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-white);
+  font-size: 14px;
+  text-decoration: none;
+  transition: background-color var(--transition-standard);
+}
+
+.catalog-product-action:hover {
+  background: var(--color-primary-hover);
+  color: var(--color-white);
+}
+
+/* EMPTY STATE */
+
+.catalog-empty-state {
+  padding: 60px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.catalog-empty-state > i {
+  color: var(--color-primary);
+  font-size: 38px;
+}
+
+.catalog-empty-state h3 {
+  margin-top: 15px;
+  font-size: 20px;
+}
+
+.catalog-empty-state p {
+  margin: 10px 0 20px;
+  color: var(--color-text);
+  font-size: 13px;
+}
+
+/* RESPONSIVE CATALOGUE */
+
+@media (max-width: 991px) {
+  .catalog-hero-shell {
+    grid-template-columns: 1fr 0.8fr;
+    padding: 30px;
+  }
+
+  .catalog-showcase-product {
+    width: 110px;
+    height: 125px;
+  }
+
+  .catalog-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 576px) {
+  .catalog-hero {
+    padding-top: 18px;
+  }
+
+  .catalog-hero-shell {
+    grid-template-columns: 1fr;
+    padding: 25px 20px;
+  }
+
+  .catalog-hero-copy h1 {
+    font-size: 39px;
+  }
+
+  .catalog-showcase {
+    min-height: 180px;
+    margin-top: 20px;
+  }
+
+  .catalog-showcase-product {
+    width: 100px;
+    height: 115px;
+  }
+
+  .catalog-showcase-product-1 {
+    left: 3%;
+  }
+
+  .catalog-showcase-product-2 {
+    left: 36%;
+  }
+
+  .catalog-showcase-product-3 {
+    right: 3%;
+  }
+
+  .catalog-showcase-label {
+    bottom: -5px;
+  }
+
+  .catalog-main {
+    padding-top: 18px;
+  }
+
+  .catalog-sidebar {
+    padding: 19px;
+  }
+
+  .catalog-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .catalog-sort-form {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .catalog-sort-form select {
+    max-width: 190px;
+  }
+
+  .catalog-product-image {
+    height: 145px;
+  }
+
+  .catalog-product-card {
+    padding: 7px;
+  }
+
+  .catalog-product-info {
+    padding: 11px 3px 4px;
+  }
+
+  .catalog-product-info h3 {
+    font-size: 12px;
+  }
+
+  .catalog-current-price {
+    font-size: 13px;
+  }
+
+  .catalog-product-action {
+    width: 31px;
+    height: 31px;
+  }
+}
+
+/* ==========================================
+   CATALOGUE - PRODUCT IMAGE SIZE REFINEMENT
+========================================== */
+
+/* TOP SHOWCASE IMAGES */
+
+.catalog-showcase {
+  min-height: 200px;
+}
+
+.catalog-showcase-product {
+  width: 120px;
+  height: 135px;
+  padding: 15px;
+}
+
+.catalog-showcase-product img {
+  width: 78%;
+  height: 78%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* PRODUCT GRID IMAGES */
+
+.catalog-product-image {
+  height: 150px;
+}
+
+.catalog-product-image img {
+  width: 78%;
+  height: 78%;
+  max-width: 135px;
+  max-height: 130px;
+  padding: 0;
+  object-fit: contain;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .catalog-showcase-product {
+    width: 105px;
+    height: 120px;
+  }
+
+  .catalog-product-image {
+    height: 140px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+  .catalog-showcase {
+    min-height: 170px;
+  }
+
+  .catalog-showcase-product {
+    width: 85px;
+    height: 100px;
+    padding: 10px;
+  }
+
+  .catalog-product-image {
+    height: 125px;
+  }
+
+  .catalog-product-image img {
+    width: 80%;
+    height: 80%;
+    max-width: 105px;
+    max-height: 105px;
+  }
+}
+
+/* ==========================================
+   ROLLIN TOTAL FITNESS - CATEGORY SIDEBAR
+========================================== */
+
+.catalog-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 18px;
+}
+
+.catalog-category-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 11px 12px;
+  border-radius: var(--radius-small);
+  color: var(--color-text);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background-color var(--transition-standard),
+    color var(--transition-standard);
+}
+
+.catalog-category-link:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.catalog-category-link.active {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.catalog-category-link i {
+  font-size: 15px;
+  color: var(--color-primary);
+}
+
+/* CATEGORY PAGE MOBILE */
+
+@media (max-width: 576px) {
+  .catalog-category-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .catalog-category-link {
+    padding: 10px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   HOMEPAGE - CLEAN WHITE HERO
+========================================== */
+
+.home-hero {
+  background: #ffffff;
+}
+
+.home-hero-card {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* ==========================================
+   CATALOGUE - MINIMAL HEADER
+========================================== */
+
+/* Remove the outer hero container appearance */
+
+.catalog-hero-shell {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 30px 0 25px;
+}
+
+/* Keep a subtle divider below the header */
+
+.catalog-hero {
+  background: var(--color-white);
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 20px;
+}
+
+/* Keep the hero product showcase intact */
+
+.catalog-showcase-product {
+  box-shadow: none;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 576px) {
+  .catalog-hero-shell {
+    padding: 20px 0;
+  }
+}
+
+/* ==========================================
+   CATALOGUE - REFINED CIRCULAR SHOWCASE
+========================================== */
+
+.catalog-showcase {
+  width: 100%;
+  max-width: 560px;
+  min-height: 200px;
+  margin: 0 auto;
+}
+
+.catalog-showcase-product {
+  width: 112px;
+  height: 112px;
+  padding: 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card);
+}
+
+.catalog-showcase-product img {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+}
+
+/* DESKTOP POSITIONING */
+
+.catalog-showcase-product-1 {
+  top: 30px;
+  left: 0;
+  transform: rotate(-6deg);
+}
+
+.catalog-showcase-product-2 {
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+}
+
+.catalog-showcase-product-3 {
+  top: 30px;
+  right: 0;
+  transform: rotate(6deg);
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .catalog-showcase-product {
+    width: 104px;
+    height: 104px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+  .catalog-showcase {
+    min-height: 170px;
+  }
+
+  .catalog-showcase-product {
+    width: 90px;
+    height: 90px;
+    padding: 11px;
+  }
+
+  .catalog-showcase-product-1 {
+    top: 15px;
+    left: 0;
+  }
+
+  .catalog-showcase-product-2 {
+    top: 5px;
+    left: 50%;
+  }
+
+  .catalog-showcase-product-3 {
+    top: 15px;
+    right: 0;
+  }
+}
+
+/* ==========================================
+   CATALOGUE - CLEAN PRODUCT CARD IMAGES
+========================================== */
+
+.catalog-product-card {
+  background: var(--color-white);
+}
+
+.catalog-product-image {
+  background: var(--color-white);
+  border-radius: var(--radius-small);
+}
+
+/* Keep product images properly contained */
+.catalog-product-image img {
+  object-fit: contain;
+}
+
+/* ==========================================
+   HOMEPAGE - CLEAN PRODUCT CARDS
+========================================== */
+
+.home-products .rtf-product {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+}
+
+.home-products .rtf-product-image {
+  background: var(--color-white);
+}
+
+.home-products .rtf-product-info {
+  background: var(--color-white);
+}
+
+/* Keep the existing image hover effect */
+.home-products .rtf-product-image img {
+  object-fit: contain;
+}
+
+/* ==========================================
+   ABOUT PAGE - COMPACT HERO
+========================================== */
+
+/* Reduce top and bottom spacing */
+.about-hero {
+  padding: 40px 0 20px;
+}
+
+/* Reduce headline size */
+.about-heading h1 {
+  font-size: clamp(34px, 4vw, 54px);
+  margin-bottom: 12px;
+}
+
+/* Tighten introductory text */
+.about-heading .about-eyebrow {
+  margin-bottom: 12px;
+}
+
+.about-subheading {
+  font-size: 13px;
+}
+
+/* Reduce product composition height */
+.about-product-stage {
+  height: 390px;
+  margin-top: 10px;
+}
+
+/* Reduce central product circle */
+.about-center-product {
+  width: 290px;
+  height: 290px;
+}
+
+/* Adjust decorative ring */
+.about-product-ring {
+  width: 410px;
+  height: 410px;
+}
+
+.about-product-glow {
+  width: 340px;
+  height: 340px;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .about-product-stage {
+    height: 360px;
+  }
+
+  .about-center-product {
+    width: 260px;
+    height: 260px;
+  }
+
+  .about-product-ring {
+    width: 350px;
+    height: 350px;
+  }
+
+  .about-product-glow {
+    width: 300px;
+    height: 300px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .about-hero {
+    padding: 35px 0 15px;
+  }
+
+  .about-heading h1 {
+    font-size: 34px;
+  }
+
+  .about-product-stage {
+    margin-top: 20px;
+  }
+
+  .about-center-product {
+    width: min(70vw, 250px);
+    height: min(70vw, 250px);
+  }
+
+  .about-product-glow {
+    width: 230px;
+    height: 230px;
+  }
+}
+
+/* ==========================================
+   ABOUT PAGE - FINAL COMPACT SPACING
+========================================== */
+
+/* Reduce outer section spacing */
+.about-hero {
+  padding: 28px 0 8px;
+}
+
+/* Tighten heading spacing */
+.about-heading h1 {
+  font-size: clamp(34px, 4vw, 50px);
+  margin-bottom: 8px;
+}
+
+.about-heading .about-eyebrow {
+  margin-bottom: 8px;
+}
+
+.about-subheading {
+  line-height: 1.6;
+}
+
+/* Reduce empty space around product composition */
+.about-product-stage {
+  height: 350px;
+  margin-top: 5px;
+}
+
+/* Keep product cards and their images comfortable */
+.about-floating-product {
+  min-height: 165px;
+}
+
+/* Tablet */
+@media (max-width: 991px) {
+  .about-product-stage {
+    height: 330px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+  .about-hero {
+    padding: 25px 0 5px;
+  }
+
+  .about-heading h1 {
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+
+  .about-product-stage {
+    margin-top: 12px;
+  }
+}
+
+/* ==========================================
+   ABOUT PAGE - PREVENT PRODUCT OVERFLOW
+========================================== */
+
+.about-hero {
+  padding-bottom: 28px;
+}
+
+.about-product-stage {
+  height: 390px;
+  margin-top: 12px;
+  margin-bottom: 0;
+}
+
+/* Keep the main product circle comfortably contained */
+.about-center-product {
+  width: 290px;
+  height: 290px;
+}
+
+/* Reduce decorative ring so it doesn't spill outside */
+.about-product-ring {
+  width: 360px;
+  height: 360px;
+}
+
+.about-product-glow {
+  width: 320px;
+  height: 320px;
+}
+
+/* TABLET */
+@media (max-width: 991px) {
+  .about-product-stage {
+    height: 370px;
+  }
+
+  .about-center-product {
+    width: 260px;
+    height: 260px;
+  }
+
+  .about-product-ring {
+    width: 330px;
+    height: 330px;
+  }
+
+  .about-product-glow {
+    width: 290px;
+    height: 290px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .about-product-stage {
+    height: auto !important;
+    margin-top: 20px;
+  }
+}
+
+/* ==========================================
+   ABOUT PAGE - REMOVE STORY CONTAINER
+========================================== */
+
+.about-story-card {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 15px 0;
+}

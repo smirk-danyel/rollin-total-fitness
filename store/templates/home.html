@@ -10,12 +10,6 @@
       <div class="container px-4 px-lg-5 home-hero-card">
         <div class="row align-items-center g-5">
           <div class="col-lg-7 home-hero-content">
-            <p class="home-eyebrow">
-              <span class="home-eyebrow-dot"></span>
-              ROLLIN TOTAL FITNESS
-              <span class="home-eyebrow-divider">•</span>
-              ELDORET
-            </p>
             <h1>
               Make every workout
               <span>count.</span>
@@ -29,44 +23,17 @@
               <a href="#shop-products" class="btn btn-dark">Explore Products</a>
               <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
             </div>
-            <ul class="home-trust-row">
-              <li class="home-trust-item">
-                <i class="bi bi-geo-alt"></i>
-                <span>
-                  <strong>Eldoret-based</strong>
-                  <small>Local supplement store</small>
-                </span>
-              </li>
-              <li class="home-trust-item">
-                <i class="bi bi-bag-check"></i>
-                <span>
-                  <strong>Order online</strong>
-                  <small>Add to cart and checkout</small>
-                </span>
-              </li>
-              <li class="home-trust-item">
-                <i class="bi bi-grid"></i>
-                <span>
-                  <strong>Shop by category</strong>
-                  <small>Proteins, creatines & more</small>
-                </span>
-              </li>
-            </ul>
           </div>
           <div class="col-lg-5">
             <div class="home-hero-visual">
               <div class="home-hero-circle">
                 {% for product in products %}
-                  {% if product.name == "Mutant Mass Extreme" and product.image %}
+                  {% if "c4" in product.name|lower and product.image %}
                     <img class="home-hero-image"
                          src="{{ product.image.url }}"
                          alt="{{ product.name }}" />
                   {% endif %}
                 {% endfor %}
-              </div>
-              <div class="home-hero-badge">
-                <strong>Eldoret</strong>
-                <span>Kenya</span>
               </div>
             </div>
           </div>
@@ -118,11 +85,6 @@
                         <span class="rtf-price">KSh {{ product.price|floatformat:2 }}</span>
                       {% endif %}
                     </div>
-                    <a href="{% url 'product' product.id %}"
-                       class="rtf-product-button"
-                       aria-label="View {{ product.name }}">
-                      <i class="bi bi-eye"></i>
-                    </a>
                   </div>
                 </div>
               </article>

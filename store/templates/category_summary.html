@@ -1,29 +1,209 @@
-{% extends "base.html" %} {% block content %}
-
-<!-- Header -->
-<header class="bg-dark py-5">
-  <div class="container px-4 px-lg-5 my-5">
-    <div class="text-center text-white">
-      <h1 class="display-4 fw-bolder">Categories</h1>
-      <p class="lead fw-normal text-white-50 mb-0">Choose A Category Below</p>
-    </div>
-  </div>
-</header>
-
-<div class="container">
-  <div class="row justify-content-center">
-    <div class="col-8 text-center py-4">
-
-      {% for category in categories %}
-      <h3>
-        <a href="{% url 'category' category.name %}">{{ category.name }}</a>
-      </h3>
-      {% empty %}
-      <p>No categories available at the moment.</p>
-      {% endfor %}
-
-    </div>
-  </div>
-</div>
-
+{% extends "base.html" %}
+{% block title %}
+  All Gym Supplements | Rollin Total Fitness Eldoret
+{% endblock %}
+{% block meta_description %}
+  Browse gym supplements at Rollin Total Fitness, Eldoret. Explore proteins, creatines, pre-workouts and more.
+{% endblock %}
+{% block content %}
+  <main class="catalog-page">
+    <!-- CATALOGUE HERO -->
+    <section class="catalog-hero">
+      <div class="container px-4 px-lg-5">
+        <div class="catalog-hero-shell">
+          <div class="catalog-hero-copy">
+            <p class="catalog-breadcrumb">
+              <a href="{% url 'home' %}">Home</a>
+              <span>/</span>
+              All Products
+            </p>
+            <p class="catalog-eyebrow">ROLLIN TOTAL FITNESS • ELDORET</p>
+            <h1>All <span>Supplements</span></h1>
+            <p>
+              Explore our collection of gym supplements and find
+              products that complement your fitness routine.
+            </p>
+          </div>
+          <!-- PRODUCT SHOWCASE -->
+          <div class="catalog-showcase">
+            {% for product in products|slice:":3" %}
+              <div class="catalog-showcase-product catalog-showcase-product-{{ forloop.counter }}">
+                {% if product.image %}
+                  <img src="{{ product.image.url }}" alt="{{ product.name }}" />
+                {% else %}
+                  <i class="bi bi-box-seam"></i>
+                {% endif %}
+              </div>
+            {% endfor %}
+            <div class="catalog-showcase-label">
+              <span>EXPLORE THE COLLECTION</span>
+              <strong>ROLLIN TOTAL FITNESS</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CATALOGUE CONTENT -->
+    <section class="catalog-main">
+      <div class="container px-4 px-lg-5">
+        <div class="row g-4">
+          <!-- FILTER SIDEBAR -->
+          <aside class="col-lg-3">
+            <form method="get"
+                  action="{% url 'category_summary' %}"
+                  class="catalog-sidebar">
+              <div class="catalog-filter-heading">
+                <h2>Filters</h2>
+                <a href="{% url 'category_summary' %}">Reset</a>
+              </div>
+              <!-- CATEGORY FILTER -->
+              <div class="catalog-filter-group">
+                <h3>Category</h3>
+                <select name="category" class="form-select catalog-select">
+                  <option value="">All Categories</option>
+                  {% for category in categories %}
+                    <option value="{{ category.id }}"
+                            {% if selected_category_id == category.id %}selected{% endif %}>
+                      {{ category.name }}
+                    </option>
+                  {% endfor %}
+                </select>
+              </div>
+              <!-- PRICE FILTER -->
+              <div class="catalog-filter-group">
+                <h3>Price Range</h3>
+                <label class="catalog-filter-option">
+                  <input type="radio"
+                         name="price"
+                         value=""
+                         {% if not selected_price %}checked{% endif %} />
+                  <span>All Prices</span>
+                </label>
+                <label class="catalog-filter-option">
+                  <input type="radio"
+                         name="price"
+                         value="under_3000"
+                         {% if selected_price == "under_3000" %}checked{% endif %} />
+                  <span>Under KSh 3,000</span>
+                </label>
+                <label class="catalog-filter-option">
+                  <input type="radio"
+                         name="price"
+                         value="3000_4500"
+                         {% if selected_price == "3000_4500" %}checked{% endif %} />
+                  <span>KSh 3,000 – 4,500</span>
+                </label>
+                <label class="catalog-filter-option">
+                  <input type="radio"
+                         name="price"
+                         value="over_4500"
+                         {% if selected_price == "over_4500" %}checked{% endif %} />
+                  <span>Over KSh 4,500</span>
+                </label>
+              </div>
+              <!-- SALE FILTER -->
+              <div class="catalog-filter-group">
+                <h3>Offers</h3>
+                <label class="catalog-filter-option">
+                  <input type="checkbox"
+                         name="sale"
+                         value="1"
+                         {% if sale_only %}checked{% endif %} />
+                  <span>Sale Products</span>
+                </label>
+              </div>
+              <button type="submit" class="btn catalog-filter-button">Apply Filters</button>
+            </form>
+          </aside>
+          <!-- PRODUCT AREA -->
+          <div class="col-lg-9">
+            <!-- TOOLBAR -->
+            <div class="catalog-toolbar">
+              <div>
+                <h2>Our Products</h2>
+                <p>{{ products|length }} products</p>
+              </div>
+              <!-- SORTING -->
+              <form method="get"
+                    action="{% url 'category_summary' %}"
+                    class="catalog-sort-form">
+                <input type="hidden"
+                       name="category"
+                       value="{{ selected_category_id|default:'' }}" />
+                <input type="hidden" name="price" value="{{ selected_price }}" />
+                {% if sale_only %}
+                  <input type="hidden" name="sale" value="1" />
+                {% endif %}
+                <label for="catalog-sort">Sort by</label>
+                <select name="sort" id="catalog-sort" onchange="this.form.submit()">
+                  <option value="default" {% if sort_option == "default" %}selected{% endif %}>Default</option>
+                  <option value="price_low"
+                          {% if sort_option == "price_low" %}selected{% endif %}>Price: Low to High</option>
+                  <option value="price_high"
+                          {% if sort_option == "price_high" %}selected{% endif %}>Price: High to Low</option>
+                  <option value="name_asc"
+                          {% if sort_option == "name_asc" %}selected{% endif %}>Name: A to Z</option>
+                  <option value="name_desc"
+                          {% if sort_option == "name_desc" %}selected{% endif %}>Name: Z to A</option>
+                </select>
+              </form>
+            </div>
+            <!-- PRODUCT GRID -->
+            <div class="row row-cols-2 row-cols-md-2 row-cols-xl-3 g-3">
+              {% for product in products %}
+                <div class="col">
+                  <article class="catalog-product-card">
+                    {% if product.is_sale and product.sale_price > 0 %}
+                      <span class="catalog-sale-badge">SALE</span>
+                    {% endif %}
+                    <!-- IMAGE -->
+                    <a href="{% url 'product' product.id %}" class="catalog-product-image">
+                      {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" />
+                      {% else %}
+                        <i class="bi bi-image"></i>
+                      {% endif %}
+                    </a>
+                    <!-- INFORMATION -->
+                    <div class="catalog-product-info">
+                      <p class="catalog-product-category">{{ product.category.name }}</p>
+                      <h3>{{ product.name }}</h3>
+                      {% if product.description %}
+                        <p class="catalog-product-description">{{ product.description }}</p>
+                      {% endif %}
+                      <!-- PRICE AND ACTION -->
+                      <div class="catalog-product-bottom">
+                        <div class="catalog-product-pricing">
+                          {% if product.is_sale and product.sale_price > 0 %}
+                            <span class="catalog-old-price">KSh {{ product.price|floatformat:2 }}</span>
+                            <span class="catalog-current-price catalog-discount-price">
+                              KSh {{ product.sale_price|floatformat:2 }}
+                            </span>
+                          {% else %}
+                            <span class="catalog-current-price">KSh {{ product.price|floatformat:2 }}</span>
+                          {% endif %}
+                        </div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              {% empty %}
+                <div class="col-12">
+                  <div class="catalog-empty-state">
+                    <i class="bi bi-search"></i>
+                    <h3>No products found</h3>
+                    <p>
+                      No products match the selected filters.
+                      Try adjusting your selection.
+                    </p>
+                    <a href="{% url 'category_summary' %}" class="btn catalog-filter-button">View All Products</a>
+                  </div>
+                </div>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 {% endblock %}

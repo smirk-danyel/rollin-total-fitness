@@ -7,6 +7,7 @@ from django.contrib.auth.forms import UserCreationForm
 from .forms import SignUpForm, UpdateUserForm
 from django import forms
 from django.shortcuts import render, redirect, get_object_or_404
+from django.db.models import Case, When, F, DecimalField
 
 def update_user(request, pk):
      if request.user.is_authenticated:
@@ -24,24 +25,172 @@ def update_user(request, pk):
           messages.success(request, ("You Must Be Logged In To Update Your Profile."))
           return redirect('home')
 
+
+
 def category_summary(request):
-     categories = Category.objects.all()
-     return render(request, 'category_summary.html', {'categories':categories})
+    categories = Category.objects.all().order_by('name')
+
+    products = Product.objects.select_related('category').annotate(
+        catalogue_price=Case(
+            When(
+                is_sale=True,
+                sale_price__gt=0,
+                then=F('sale_price')
+            ),
+            default=F('price'),
+            output_field=DecimalField(
+                max_digits=8,
+                decimal_places=2
+            )
+        )
+    )
+
+    # Category filter
+    selected_category = request.GET.get('category', '')
+    selected_category_id = None
+
+    if selected_category.isdigit():
+        selected_category_id = int(selected_category)
+        products = products.filter(category_id=selected_category_id)
+
+    # Price filter
+    selected_price = request.GET.get('price', '')
+
+    if selected_price == 'under_3000':
+        products = products.filter(catalogue_price__lt=3000)
+
+    elif selected_price == '3000_4500':
+        products = products.filter(
+            catalogue_price__gte=3000,
+            catalogue_price__lte=4500
+        )
+
+    elif selected_price == 'over_4500':
+        products = products.filter(catalogue_price__gt=4500)
+
+    # Sale filter
+    sale_only = request.GET.get('sale') == '1'
+
+    if sale_only:
+        products = products.filter(
+            is_sale=True,
+            sale_price__gt=0
+        )
+
+    # Sorting
+    sort_option = request.GET.get('sort', 'default')
+
+    if sort_option == 'price_low':
+        products = products.order_by('catalogue_price')
+
+    elif sort_option == 'price_high':
+        products = products.order_by('-catalogue_price')
+
+    elif sort_option == 'name_asc':
+        products = products.order_by('name')
+
+    elif sort_option == 'name_desc':
+        products = products.order_by('-name')
+
+    else:
+        sort_option = 'default'
+        products = products.order_by('id')
+
+    return render(request, 'category_summary.html', {
+        'categories': categories,
+        'products': products,
+        'selected_category_id': selected_category_id,
+        'selected_price': selected_price,
+        'sale_only': sale_only,
+        'sort_option': sort_option,
+    })
+
 
 
 
 def category(request, foo):
-     # Replace Hyphens with Spaces
-     foo = foo.replace('-', ' ')
-     # Grab the category from the url
-     try:
-          # Look up the category
-          category = Category.objects.get(name=foo)
-          products = Product.objects.filter(category=category)
-          return render (request, 'category.html', {'products':products, 'category':category})
-     except:
-          messages.success(request, ("That category doesn't exist."))
-          return redirect('home')
+    # Replace hyphens with spaces
+    foo = foo.replace('-', ' ')
+
+    try:
+        category = Category.objects.get(name=foo)
+
+    except Category.DoesNotExist:
+        messages.error(request, "That category doesn't exist.")
+        return redirect('home')
+
+    categories = Category.objects.all().order_by('name')
+
+    products = Product.objects.filter(
+        category=category
+    ).select_related('category').annotate(
+        catalogue_price=Case(
+            When(
+                is_sale=True,
+                sale_price__gt=0,
+                then=F('sale_price')
+            ),
+            default=F('price'),
+            output_field=DecimalField(
+                max_digits=8,
+                decimal_places=2
+            )
+        )
+    )
+
+    # Price filter
+    selected_price = request.GET.get('price', '')
+
+    if selected_price == 'under_3000':
+        products = products.filter(catalogue_price__lt=3000)
+
+    elif selected_price == '3000_4500':
+        products = products.filter(
+            catalogue_price__gte=3000,
+            catalogue_price__lte=4500
+        )
+
+    elif selected_price == 'over_4500':
+        products = products.filter(catalogue_price__gt=4500)
+
+    # Sale filter
+    sale_only = request.GET.get('sale') == '1'
+
+    if sale_only:
+        products = products.filter(
+            is_sale=True,
+            sale_price__gt=0
+        )
+
+    # Sorting
+    sort_option = request.GET.get('sort', 'default')
+
+    if sort_option == 'price_low':
+        products = products.order_by('catalogue_price')
+
+    elif sort_option == 'price_high':
+        products = products.order_by('-catalogue_price')
+
+    elif sort_option == 'name_asc':
+        products = products.order_by('name')
+
+    elif sort_option == 'name_desc':
+        products = products.order_by('-name')
+
+    else:
+        sort_option = 'default'
+        products = products.order_by('id')
+
+    return render(request, 'category.html', {
+        'products': products,
+        'category': category,
+        'categories': categories,
+        'selected_price': selected_price,
+        'sale_only': sale_only,
+        'sort_option': sort_option,
+    })
+
+
 
 
 def product(request, pk):
