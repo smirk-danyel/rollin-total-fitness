@@ -7,25 +7,11 @@
   <main class="home-page">
     <!-- HERO SECTION -->
     <section class="home-hero">
-      <div>
-        <div class="container px-4 px-lg-5 home-hero-card">
-          <div class="row align-items-center g-5">
-            <div class="col-lg-7 home-hero-content">
-              <h1>
-                Make every workout
-                <span>count.</span>
-              </h1>
-              <p class="home-hero-description">
-                Find gym supplements to complement your fitness routine.
-                Explore our selection of proteins, creatines, pre-workouts
-                and more at Rollin Total Fitness.
-              </p>
-              <div class="home-hero-actions">
-                <a href="#shop-products" class="btn btn-dark">Explore Products</a>
-                <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
-              </div>
-            </div>
-            <div class="col-lg-5">
+      <div class="container px-4 px-lg-5">
+        <div class="row align-items-stretch g-4">
+          <!-- LEFT: INDEPENDENT PRODUCT SLIDESHOW HERO -->
+          <div class="col-lg-5">
+            <div class="home-hero-slideshow-card">
               <div class="home-hero-visual">
                 <div class="home-hero-circle">
                   <div class="home-hero-slideshow" id="homeHeroSlideshow">
@@ -39,6 +25,21 @@
                       <p>No product images available.</p>
                     {% endfor %}
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- RIGHT: MAIN PROMOTIONAL HERO -->
+          <div class="col-lg-7">
+            <div class="home-hero-card">
+              <div class="home-hero-content">
+                <h1>
+                  Make every workout
+                  <span>count.</span>
+                </h1>
+                <div class="home-hero-actions">
+                  <a href="#shop-products" class="btn btn-dark">Explore Products</a>
+                  <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
                 </div>
               </div>
             </div>

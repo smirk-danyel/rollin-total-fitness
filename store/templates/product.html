@@ -1,102 +1,135 @@
 {% extends "base.html" %}
 {% block content %}
   {% if messages %}
-    {% for message in messages %}
-      <div class="container mt-3">
+    <div class="rtf-detail-messages">
+      {% for message in messages %}
         <div class="alert alert-{{ message.tags }}" role="alert">{{ message }}</div>
-      </div>
-    {% endfor %}
+      {% endfor %}
+    </div>
   {% endif %}
-  <section class="py-5">
+  <section class="rtf-product-detail">
     <div class="container">
-      <div class="row justify-content-center">
-        <div class="col-lg-9">
-          <div class="card product-card">
-            <div class="row g-0">
-              <!-- Product Image -->
-              <div class="col-md-5">
-                {% if product.image %}
-                  <img src="{{ product.image.url }}"
-                       class="img-fluid rounded-start"
-                       alt="{{ product.name }}" />
-                {% endif %}
-              </div>
-              <!-- Product Information -->
-              <div class="col-md-7">
-                <div class="card-body p-4">
-                  <h2 class="card-title">{{ product.name }}</h2>
-                  <p class="card-text">{{ product.description }}</p>
-                  <!-- Product Pricing -->
-                  {% if product.is_sale and product.sale_price > 0 %}
-                    <p class="mb-2">
-                      <del class="text-muted">
-                        KSh {{ product.price|floatformat:2 }}
-                      </del>
-                    </p>
-                    <h3 class="text-danger fw-bold">KSh {{ product.sale_price|floatformat:2 }}</h3>
-                    <span class="badge bg-danger">SALE</span>
-                  {% else %}
-                    <h3 class="fw-bold">KSh {{ product.price|floatformat:2 }}</h3>
-                    <br />ID: {{ product.id }} {% endif %}
-                  <br />
-                  <!-- Product Options -->
-                  <div class="row mb-3 justify-content-center">
-                    <label for="product-options" class="form-label fw-semibold">Select Product Option</label>
-                    <select class="form-select" id="product-options">
-                      <option value="" selected disabled>Choose an option</option>
-                      <option value="Small">Small</option>
-                      <option value="Medium">Medium</option>
-                      <option value="Large">Large</option>
-                      <option value="Extra Large">Extra Large</option>
-                    </select>
-                  </div>
-                  <!-- Product Quantity -->
-                  <div class="row mb-3">
-                    <label for="product-quantity" class="form-label fw-semibold">Quantity</label>
-                    <input type="number"
-                           class="form-control"
-                           id="product-quantity"
-                           value="1"
-                           min="1" />
-                  </div>
-                  <br />
-                  <hr />
-                  <a href="{% url 'home' %}" class="btn btn-secondary">Back to Shop</a>
-                  <button type="button"
-                          value="{{ product.id }}"
-                          class="btn btn-secondary"
-                          id="add-cart">Add To Cart</button>
-                </div>
-              </div>
+      <a href="{% url 'home' %}" class="rtf-detail-back">
+        <span aria-hidden="true">←</span> Back to shop
+      </a>
+      <div class="rtf-detail-layout">
+        <!-- Product image -->
+        <div class="rtf-detail-image-wrap">
+          {% if product.image %}
+            <img src="{{ product.image.url }}"
+                 class="rtf-detail-image"
+                 alt="{{ product.name }}" />
+          {% else %}
+            <div class="rtf-detail-no-image">Product image unavailable</div>
+          {% endif %}
+        </div>
+        <!-- Product information -->
+        <div class="rtf-detail-info">
+          <p class="rtf-detail-eyebrow">ROLLIN TOTAL FITNESS</p>
+          <h1 class="rtf-detail-name">{{ product.name }}</h1>
+          <div class="rtf-detail-pricing">
+            {% if product.is_sale and product.sale_price > 0 %}
+              <span class="rtf-detail-old-price">KSh {{ product.price|floatformat:2 }}</span>
+              <span class="rtf-detail-current-price rtf-detail-sale-price">
+                KSh {{ product.sale_price|floatformat:2 }}
+              </span>
+              <span class="rtf-detail-sale-label">SALE</span>
+            {% else %}
+              <span class="rtf-detail-current-price">KSh {{ product.price|floatformat:2 }}</span>
+            {% endif %}
+          </div>
+          <div class="rtf-detail-divider"></div>
+          <div class="rtf-detail-description">
+            <h2>Product Description</h2>
+            {% if product.description %}
+              <p>{{ product.description|linebreaksbr }}</p>
+            {% else %}
+              <p>Product details will be available soon.</p>
+            {% endif %}
+          </div>
+          <!-- Quantity -->
+          <div class="rtf-detail-quantity">
+            <label for="product-quantity">Quantity</label>
+            <div class="rtf-quantity-control">
+              <button type="button" id="quantity-minus" aria-label="Decrease quantity">−</button>
+              <input type="number"
+                     id="product-quantity"
+                     value="1"
+                     min="1"
+                     step="1"
+                     inputmode="numeric" />
+              <button type="button" id="quantity-plus" aria-label="Increase quantity">+</button>
             </div>
+          </div>
+          <!-- Actions -->
+          <div class="rtf-detail-actions">
+            <button type="button"
+                    value="{{ product.id }}"
+                    class="rtf-add-cart-button"
+                    id="add-cart">Add to Cart</button>
+            <a href="{% url 'home' %}" class="rtf-continue-shopping">Continue Shopping</a>
           </div>
         </div>
       </div>
     </div>
   </section>
   <script>
+  // Quantity controls
+  const quantityInput = document.getElementById("product-quantity");
+
+  document.getElementById("quantity-minus").addEventListener("click", function () {
+    let quantity = parseInt(quantityInput.value, 10) || 1;
+
+    if (quantity > 1) {
+      quantityInput.value = quantity - 1;
+    }
+  });
+
+  document.getElementById("quantity-plus").addEventListener("click", function () {
+    let quantity = parseInt(quantityInput.value, 10) || 1;
+    quantityInput.value = quantity + 1;
+  });
+
+  quantityInput.addEventListener("change", function () {
+    let quantity = parseInt(quantityInput.value, 10);
+
+    if (isNaN(quantity) || quantity < 1) {
+      quantityInput.value = 1;
+    }
+  });
+
+  // Add product to cart
   $(document).on("click", "#add-cart", function (e) {
     e.preventDefault();
+
+    const quantity = Math.max(
+      1,
+      parseInt($("#product-quantity").val(), 10) || 1
+    );
 
     $.ajax({
       type: "POST",
       url: "{% url 'cart_add' %}",
       data: {
         product_id: $("#add-cart").val(),
-        quantity: $("#product-quantity").val() || 1,
-        option: $("#product-options").val(),
+        quantity: quantity,
         csrfmiddlewaretoken: "{{ csrf_token }}",
-        action: "post",
+        action: "post"
       },
 
       success: function (json) {
-        document.getElementById("cart_quantity").innerHTML = json.qty;
+        const cartQuantity = document.getElementById("cart_quantity");
+
+        if (cartQuantity) {
+          cartQuantity.innerHTML = json.qty;
+        }
+
         location.reload();
       },
 
       error: function (xhr, errmsg, err) {
-        console.log(errmsg);
-      },
+        console.error("Unable to add product to cart:", errmsg);
+      }
     });
   });
   </script>
