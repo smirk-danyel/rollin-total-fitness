@@ -1,146 +1,218 @@
 {% extends "base.html" %}
+{% block title %}Your Shopping Cart | Rollin Total Fitness{% endblock %}
 {% block content %}
-  <section class="rtf-cart-page">
+  <main class="rtf-cart-page">
     <div class="container">
+      <!-- CART HEADER -->
       <div class="rtf-cart-heading">
         <div>
           <p class="rtf-cart-eyebrow">ROLLIN TOTAL FITNESS</p>
-          <h1>Shopping Cart</h1>
-          <p>Review your items before continuing.</p>
+          <h1>Your Cart</h1>
+          <p>Review your supplements before continuing.</p>
         </div>
         {% if cart_products %}
-          <span class="rtf-cart-item-count">{{ cart_products|length }} item{{ cart_products|length|pluralize }}</span>
+          <span class="rtf-cart-item-count">{{ cart|length }} item{{ cart|length|pluralize }}</span>
         {% endif %}
       </div>
       {% if cart_products %}
         <div class="rtf-cart-layout">
-          <!-- Cart items -->
-          <div class="rtf-cart-items">
-            {% for product in cart_products %}
-              <article class="rtf-cart-item">
-                <div class="rtf-cart-product-image">
-                  {% if product.image %}
-                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
-                  {% else %}
-                    <span>No image</span>
-                  {% endif %}
-                </div>
-                <div class="rtf-cart-product-details">
-                  <h2>{{ product.name }}</h2>
-                  {% if product.description %}
-                    <p class="rtf-cart-description">{{ product.description|truncatewords:18 }}</p>
-                  {% endif %}
-                  <div class="rtf-cart-price">
-                    {% if product.is_sale and product.sale_price > 0 %}
-                      <del>KSh {{ product.price|floatformat:2 }}</del>
-                      <strong class="sale-price">KSh {{ product.sale_price|floatformat:2 }}</strong>
-                    {% else %}
-                      <strong>KSh {{ product.price|floatformat:2 }}</strong>
-                    {% endif %}
-                  </div>
-                  <div class="rtf-cart-controls">
-                    <div class="rtf-cart-quantity">
-                      <label for="select{{ product.id }}">Quantity</label>
-                      <select id="select{{ product.id }}"
-                              data-current-quantity="{{ product.cart_quantity }}">
-                        <option value="1" {% if product.cart_quantity == 1 %}selected{% endif %}>1</option>
-                        <option value="2" {% if product.cart_quantity == 2 %}selected{% endif %}>2</option>
-                        <option value="3" {% if product.cart_quantity == 3 %}selected{% endif %}>3</option>
-                        <option value="4" {% if product.cart_quantity == 4 %}selected{% endif %}>4</option>
-                        <option value="5" {% if product.cart_quantity == 5 %}selected{% endif %}>5</option>
-                        <option value="6" {% if product.cart_quantity == 6 %}selected{% endif %}>6</option>
-                      </select>
-                    </div>
-                    <div class="rtf-cart-item-actions">
-                      <button type="button"
-                              data-index="{{ product.id }}"
-                              class="rtf-cart-update update-cart">Update</button>
-                      <button type="button"
-                              data-index="{{ product.id }}"
-                              class="rtf-cart-remove delete-product">Remove</button>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            {% endfor %}
-            <a href="{% url 'home' %}" class="rtf-cart-continue">← Continue shopping</a>
-          </div>
-          <!-- Order summary -->
-          <aside class="rtf-cart-summary">
-            <h2>Order Summary</h2>
-            <div class="rtf-cart-summary-line">
-              <span>Items</span>
-              <span>{{ cart_products|length }}</span>
+          <!-- LEFT: CART ITEMS -->
+          <section class="rtf-cart-items-panel">
+            <div class="rtf-cart-panel-heading">
+              <div>
+                <h2>Your Items</h2>
+                <p>{{ cart_products|length }} different product{{ cart_products|length|pluralize }}</p>
+              </div>
             </div>
+            <div class="rtf-cart-items">
+              {% for product in cart_products %}
+                <article class="rtf-cart-item">
+                  <!-- PRODUCT IMAGE -->
+                  <a href="{% url 'product' product.id %}" class="rtf-cart-product-image">
+                    {% if product.image %}
+                      <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% else %}
+                      <i class="bi bi-image"></i>
+                    {% endif %}
+                  </a>
+                  <!-- PRODUCT DETAILS -->
+                  <div class="rtf-cart-product-details">
+                    <p class="rtf-cart-product-category">{{ product.category.name }}</p>
+                    <h3>
+                      <a href="{% url 'product' product.id %}">{{ product.name }}</a>
+                    </h3>
+                    <div class="rtf-cart-price">
+                      {% if product.is_sale and product.sale_price > 0 %}
+                        <del>KSh {{ product.price|floatformat:2 }}</del>
+                        <strong class="rtf-cart-sale-price">KSh {{ product.cart_unit_price|floatformat:2 }}</strong>
+                      {% else %}
+                        <strong>KSh {{ product.cart_unit_price|floatformat:2 }}</strong>
+                      {% endif %}
+                    </div>
+                    <div class="rtf-cart-item-bottom">
+                      <!-- QUANTITY STEPPER -->
+                      <div class="rtf-cart-quantity">
+                        <button type="button"
+                                class="rtf-cart-quantity-btn"
+                                data-index="{{ product.id }}"
+                                data-direction="decrease"
+                                aria-label="Decrease quantity">−</button>
+                        <span id="cart-quantity-{{ product.id }}">{{ product.cart_quantity }}</span>
+                        <button type="button"
+                                class="rtf-cart-quantity-btn"
+                                data-index="{{ product.id }}"
+                                data-direction="increase"
+                                aria-label="Increase quantity">+</button>
+                      </div>
+                      <!-- REMOVE -->
+                      <button type="button"
+                              class="rtf-cart-remove delete-product"
+                              data-index="{{ product.id }}">
+                        <i class="bi bi-trash3"></i>
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                  <!-- ITEM TOTAL -->
+                  <div class="rtf-cart-item-total">
+                    <span>Item total</span>
+                    <strong>KSh {{ product.cart_line_total|floatformat:2 }}</strong>
+                  </div>
+                </article>
+              {% endfor %}
+            </div>
+            <a href="{% url 'home' %}" class="rtf-cart-continue">Continue Shopping</a>
+          </section>
+          <!-- RIGHT: ORDER SUMMARY -->
+          <aside class="rtf-cart-summary">
+            <div class="rtf-cart-summary-heading">
+              <h2>Order Summary</h2>
+              <span>{{ cart|length }} item{{ cart|length|pluralize }}</span>
+            </div>
+            <!-- COUPON AREA -->
+            <div class="rtf-cart-coupon">
+              <p>Have a discount code?</p>
+              <div class="rtf-cart-coupon-status">
+                <span>Promotional discounts</span>
+                <span>Coming soon</span>
+              </div>
+            </div>
+            <!-- PRICE BREAKDOWN -->
+            <div class="rtf-cart-summary-lines">
+              <div class="rtf-cart-summary-line">
+                <span>Products subtotal</span>
+                <strong>KSh {{ totals|floatformat:2 }}</strong>
+              </div>
+              <div class="rtf-cart-summary-line">
+                <span>Delivery fee</span>
+                <span class="rtf-cart-pending">Confirmed separately</span>
+              </div>
+            </div>
+            <!-- TOTAL -->
             <div class="rtf-cart-summary-divider"></div>
             <div class="rtf-cart-total">
-              <span>Total</span>
+              <div>
+                <span>Items total</span>
+                <small>Before delivery charges</small>
+              </div>
               <strong>KSh {{ totals|floatformat:2 }}</strong>
             </div>
-            <p class="rtf-cart-summary-note">Delivery and payment details can be confirmed during checkout.</p>
+            <p class="rtf-cart-summary-note">
+              Delivery and payment arrangements will be confirmed before your order is finalised.
+            </p>
+            <!-- CHECKOUT PLACEHOLDER -->
+            <button type="button" class="rtf-cart-checkout" disabled>Checkout Coming Soon</button>
             <a href="{% url 'home' %}" class="rtf-cart-shop-button">Continue Shopping</a>
+            <div class="rtf-cart-trust-note">
+              <i class="bi bi-shield-check"></i>
+              Secure shopping with Rollin Total Fitness
+            </div>
           </aside>
         </div>
       {% else %}
+        <!-- EMPTY CART -->
         <div class="rtf-cart-empty">
-          <div class="rtf-cart-empty-icon">🛒</div>
+          <div class="rtf-cart-empty-icon">
+            <i class="bi bi-bag"></i>
+          </div>
           <h2>Your cart is empty</h2>
-          <p>You haven't added any products to your cart yet.</p>
-          <a href="{% url 'home' %}" class="rtf-cart-shop-button">Explore Products</a>
+          <p>
+            You haven't added any supplements to your cart yet.
+            Explore our collection and find what you need.
+          </p>
+          <a href="{% url 'category_summary' %}" class="rtf-cart-shop-button">Explore Products</a>
         </div>
       {% endif %}
     </div>
-  </section>
+  </main>
+  <!-- CART AJAX FUNCTIONALITY -->
   <script>
-  // Update cart quantity
-  $(document).on("click", ".update-cart", function (e) {
+$(document).on("click", ".rtf-cart-quantity-btn", function (e) {
     e.preventDefault();
 
-    const productid = $(this).data("index");
+    const productId = $(this).data("index");
+    const direction = $(this).data("direction");
+
+    const quantityElement = $("#cart-quantity-" + productId);
+    let quantity = parseInt(quantityElement.text(), 10);
+
+    if (direction === "increase") {
+        quantity += 1;
+    } else if (direction === "decrease") {
+        quantity -= 1;
+    }
+
+    // Never allow a cart quantity below one.
+    if (quantity < 1) {
+        return;
+    }
 
     $.ajax({
-      type: "POST",
-      url: "{% url 'cart_update' %}",
-      data: {
-        product_id: productid,
-        product_qty: $("#select" + productid).val(),
-        csrfmiddlewaretoken: "{{ csrf_token }}",
-        action: "post"
-      },
+        type: "POST",
+        url: "{% url 'cart_update' %}",
+        data: {
+            product_id: productId,
+            product_qty: quantity,
+            csrfmiddlewaretoken: "{{ csrf_token }}",
+            action: "post"
+        },
 
-      success: function (json) {
-        location.reload();
-      },
+        success: function (json) {
+            location.reload();
+        },
 
-      error: function (xhr, errmsg, err) {
-        console.error("Unable to update cart:", errmsg);
-      }
+        error: function (xhr, errmsg, err) {
+            console.error("Unable to update cart:", errmsg);
+            alert("Unable to update this item. Please try again.");
+        }
     });
-  });
+});
 
-  // Remove product from cart
-  $(document).on("click", ".delete-product", function (e) {
+
+// REMOVE PRODUCT
+$(document).on("click", ".delete-product", function (e) {
     e.preventDefault();
 
-    const productid = $(this).data("index");
+    const productId = $(this).data("index");
 
     $.ajax({
-      type: "POST",
-      url: "{% url 'cart_delete' %}",
-      data: {
-        product_id: productid,
-        csrfmiddlewaretoken: "{{ csrf_token }}",
-        action: "post"
-      },
+        type: "POST",
+        url: "{% url 'cart_delete' %}",
+        data: {
+            product_id: productId,
+            csrfmiddlewaretoken: "{{ csrf_token }}",
+            action: "post"
+        },
 
-      success: function (json) {
-        location.reload();
-      },
+        success: function (json) {
+            location.reload();
+        },
 
-      error: function (xhr, errmsg, err) {
-        console.error("Unable to remove product:", errmsg);
-      }
+        error: function (xhr, errmsg, err) {
+            console.error("Unable to remove product:", errmsg);
+            alert("Unable to remove this item. Please try again.");
+        }
     });
-  });
+});
   </script>
 {% endblock %}

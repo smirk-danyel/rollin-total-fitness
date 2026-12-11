@@ -29,6 +29,11 @@
           <a class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}"
              href="{% url 'home' %}">Home</a>
         </li>
+        <!-- SEARCH -->
+        <li class="nav-item">
+          <a class="nav-link {% if request.resolver_match.url_name == 'search' %}active{% endif %}"
+             href="{% url 'search' %}">Search</a>
+        </li>
         <!-- ABOUT -->
         <li class="nav-item">
           <a class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}"
@@ -109,10 +114,7 @@
         <!-- ADMIN -->
         {% if user.is_authenticated and user.is_staff %}
           <li class="nav-item">
-            <a class="nav-link" href="{% url 'admin:index' %}">
-              <i class="bi bi-speedometer2 me-1"></i>
-              Admin
-            </a>
+            <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
           </li>
         {% endif %}
       </ul>

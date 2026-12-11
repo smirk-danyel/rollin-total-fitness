@@ -8,6 +8,30 @@ from .forms import SignUpForm, UpdateUserForm, ChangePasswordForm, UserInfoForm
 from django import forms
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Case, When, F, DecimalField
+from django.db import models
+
+def search(request):
+    searched = ''
+    search_results = Product.objects.none()
+
+    if request.method == "POST":
+        searched = request.POST.get('searched', '').strip()
+
+        if searched:
+            search_results = Product.objects.filter(
+                     models.Q(name__icontains=searched) |
+                     models.Q(category__name__icontains=searched)
+).distinct()
+
+    hero_product = Product.objects.filter(
+        name__iexact="Mutant Mass Extreme"
+    ).exclude(image='').first()
+
+    return render(request, "search.html", {
+        'searched': searched,
+        'search_results': search_results,
+        'hero_product': hero_product,
+    })
 
 def update_info(request, pk):
     if request.user.is_authenticated:
@@ -122,16 +146,20 @@ def category_summary(request):
 
 
 
+
 def category(request, foo):
-    # Replace hyphens with spaces
-    foo = foo.replace('-', ' ')
+    # Convert URL hyphens to spaces, e.g. mass-gainer -> Mass Gainer
+    category_name = foo.replace('-', ' ')
 
     try:
-        category = Category.objects.get(name=foo)
-
+        category = Category.objects.get(name__iexact=category_name)
     except Category.DoesNotExist:
-        messages.error(request, "That category doesn't exist.")
-        return redirect('home')
+        # Check the original URL value too, e.g. pre-workout -> Pre-Workout
+        try:
+            category = Category.objects.get(name__iexact=foo)
+        except Category.DoesNotExist:
+            messages.error(request, "That category doesn't exist.")
+            return redirect('home')
 
     categories = Category.objects.all().order_by('name')
 
@@ -207,6 +235,7 @@ def category(request, foo):
 
 
 
+
 def product(request, pk):
     product = get_object_or_404(Product, id=pk)
 
@@ -214,25 +243,36 @@ def product(request, pk):
         'product': product
     })
 
-
 def home(request):
-    products = Product.objects.all()
+    all_products = Product.objects.all()
 
-    hero_products = list(
-        products.filter(image__isnull=False).exclude(image='')
-    )
+    hero_creatine = all_products.filter(
+        name__icontains='creatine',
+        image__isnull=False
+    ).exclude(image='').order_by('id').first()
 
-    # Display C4 first, followed by other products.
-    hero_products.sort(
-        key=lambda product: 0 if 'c4' in product.name.lower() else 1
-    )
+    hero_c4 = all_products.filter(
+        name__icontains='c4',
+        image__isnull=False
+    ).exclude(image='').order_by('id').first()
 
-    # Limit the slideshow to six products.
-    hero_products = hero_products[:6]
+    products = all_products.order_by('-id')[:4]
+
+    categories = Category.objects.all().order_by('name')
+
+    for category in categories:
+        category.featured_product = Product.objects.filter(
+            category=category,
+            image__isnull=False
+        ).exclude(
+            image=''
+        ).order_by('-id').first()
 
     return render(request, 'home.html', {
         'products': products,
-        'hero_products': hero_products,
+        'hero_creatine': hero_creatine,
+        'hero_c4': hero_c4,
+        'categories': categories,
     })
 
 def about(request):

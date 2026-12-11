@@ -7,30 +7,10 @@
   <main class="home-page">
     <!-- HERO SECTION -->
     <section class="home-hero">
-      <div class="container px-4 px-lg-5">
-        <div class="row align-items-stretch g-4">
-          <!-- LEFT: INDEPENDENT PRODUCT SLIDESHOW HERO -->
-          <div class="col-lg-5">
-            <div class="home-hero-slideshow-card">
-              <div class="home-hero-visual">
-                <div class="home-hero-circle">
-                  <div class="home-hero-slideshow" id="homeHeroSlideshow">
-                    {% for product in hero_products %}
-                      <div class="home-hero-slide{% if forloop.first %} active{% endif %}">
-                        <img class="home-hero-image"
-                             src="{{ product.image.url }}"
-                             alt="{{ product.name }}">
-                      </div>
-                    {% empty %}
-                      <p>No product images available.</p>
-                    {% endfor %}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <!-- RIGHT: MAIN PROMOTIONAL HERO -->
-          <div class="col-lg-7">
+      <div class="container-fluid px-3 px-xl-4">
+        <div class="row align-items-stretch g-3">
+          <!-- LEFT: MAIN HERO -->
+          <div class="col-lg-8">
             <div class="home-hero-card">
               <div class="home-hero-content">
                 <h1>
@@ -42,6 +22,37 @@
                   <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
                 </div>
               </div>
+            </div>
+          </div>
+          <!-- RIGHT: POPULAR PRODUCT CARDS -->
+          <div class="col-lg-4">
+            <div class="home-promo-stack">
+              {% if hero_creatine %}
+                <a href="{% url 'product' hero_creatine.id %}"
+                   class="home-promo-card home-promo-creatine">
+                  <img src="/media/uploads/creatine%20popular%20items.jpeg"
+                       alt="Popular Creatine"
+                       class="home-promo-image">
+                  <div class="home-promo-content">
+                    <span class="home-promo-label">POPULAR ITEM</span>
+                    <h2>CREATINE</h2>
+                    <span class="home-promo-button">SHOP CREATINE</span>
+                  </div>
+                </a>
+              {% endif %}
+              {% if hero_c4 %}
+                <a href="{% url 'product' hero_c4.id %}"
+                   class="home-promo-card home-promo-c4">
+                  <img src="/media/uploads/c4%20popular%20items.jpeg"
+                       alt="Popular C4 Pre-Workout"
+                       class="home-promo-image">
+                  <div class="home-promo-content">
+                    <span class="home-promo-label">POPULAR ITEM</span>
+                    <h2>C4 PRE-WORKOUT</h2>
+                    <span class="home-promo-button">SHOP C4</span>
+                  </div>
+                </a>
+              {% endif %}
             </div>
           </div>
         </div>
@@ -59,7 +70,7 @@
               that fit your fitness routine.
             </p>
           </div>
-          <a href="{% url 'category_summary' %}" class="home-view-all">View Categories</a>
+          <a href="{% url 'category_summary' %}" class="home-view-all">View All Products</a>
         </div>
         <div class="row gx-4 gy-4 row-cols-2 row-cols-md-3 row-cols-xl-4">
           {% for product in products %}
@@ -111,26 +122,273 @@
         </div>
       </div>
     </section>
+    <!-- SHOP BY CATEGORY SECTION -->
+    <section class="home-category-section py-5">
+      <div class="container px-4 px-lg-5">
+        <div class="home-category-heading">
+          <p class="home-section-eyebrow">SHOP BY CATEGORY</p>
+          <h2>Find Your Supplement</h2>
+          <p>
+            Explore our collections and find the supplements
+            that support your fitness goals.
+          </p>
+        </div>
+        <div class="home-category-grid">
+          {% for category in categories %}
+            <a href="{% url 'category' category.name %}" class="home-category-card">
+              {% if category.featured_product %}
+                <span class="home-category-image-wrap">
+                  <img src="{{ category.featured_product.image.url }}"
+                       alt="{{ category.name }} supplements"
+                       class="home-category-image"
+                       loading="lazy">
+                </span>
+              {% else %}
+                <span class="home-category-icon">
+                  <i class="bi bi-capsule"></i>
+                </span>
+              {% endif %}
+              <span class="home-category-name">{{ category.name }}</span>
+              <span class="home-category-link">Explore collection</span>
+            </a>
+          {% empty %}
+            <p class="home-category-empty">Categories will appear here soon.</p>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+    <!-- OUR MAIN SERVICES -->
+    <section class="home-services-section py-5">
+      <div class="container px-4 px-lg-5">
+        <div class="home-services-heading">
+          <p class="home-section-eyebrow">FITNESS CONSULTATION IN ELDORET</p>
+          <h2>Our Main Services</h2>
+        </div>
+        <div class="home-services-grid">
+          <!-- BODY ASSESSMENT -->
+          <div class="home-service-card">
+            <img src="/media/uploads/body%20assesment%20%26%20fitness%20consultation.jpeg"
+                 alt="Body assessment and fitness consultation"
+                 loading="lazy">
+            <div class="home-service-content">
+              <h3>Body Assessment &amp; Fitness Consultation</h3>
+              <p>
+                Understand your current fitness level and get expert guidance
+                tailored to your goals.
+              </p>
+              <a href="{% url 'category_summary' %}" class="home-service-button">Book Appointment</a>
+            </div>
+          </div>
+          <!-- CUSTOMIZED MEAL PLAN -->
+          <div class="home-service-card">
+            <img src="/media/uploads/customized%20meal%20plan.jpeg"
+                 alt="Customized meal plan consultation"
+                 loading="lazy">
+            <div class="home-service-content">
+              <h3>Customized Meal Plan</h3>
+              <p>
+                Get a practical nutrition plan built around your fitness goals
+                and daily routine.
+              </p>
+              <a href="{% url 'category_summary' %}" class="home-service-button">Book Appointment</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- CUSTOMER REVIEWS SECTION -->
+    <section class="home-reviews-section">
+      <div class="home-reviews-container">
+        <div class="home-reviews-heading">
+          <span class="home-reviews-eyebrow">CUSTOMER EXPERIENCES</span>
+          <h2>What Our Customers Say</h2>
+          <p>Hear from customers who have experienced Rollin Total Fitness.</p>
+        </div>
+        <div class="home-reviews-grid">
+          <!-- Review 1 -->
+          <article class="home-review-card">
+            <div class="home-review-header">
+              <img src="https://lh3.googleusercontent.com/a-/ALV-UjXaRdP1YJkFrMfGeahs0fgiQnNagEKeo8UGwI50qw7hQgOvGhikHA=s128-c0x00000000-cc-rp-mo"
+                   alt="Lennox Otieno"
+                   class="home-review-avatar">
+              <div class="home-review-customer">
+                <h3>Lennox Otieno</h3>
+                <span>4 months ago</span>
+              </div>
+              <span class="home-review-source">Google</span>
+            </div>
+            <div class="home-review-quote">
+              <i class="bi bi-quote"></i>
+            </div>
+            <p class="home-review-text">
+              Magic, Epic, sensational and progressive.
+              Excellent place for all your health and fitness needs!
+              They stock a wide range of genuine, high-quality supplements
+              at fair prices, and the staff are friendly, knowledgeable,
+              and always ready to recommend the right products based on
+              your goals. The customer service is outstanding, and you
+              never feel pressured into buying anything. I highly
+              recommend this place to anyone looking for trusted
+              supplements and professional fitness advice!👊
+            </p>
+            <a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT2tWcFVVMHplRkZUUjNWQlZuZHJjVEJ3VUdoaE5XYxAB!2m1!1s0x182f1786d2f4ad35:0x2c6d80207504f0bc"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="home-review-link">Read on Google</a>
+          </article>
+          <!-- Review 2 -->
+          <article class="home-review-card">
+            <div class="home-review-header">
+              <img src="https://lh3.googleusercontent.com/a-/ALV-UjXWrR-YAqcUut0krHpT5e3C7jNqPzBA-dSBL9YMDN8NSS8TPsag=s128-c0x00000000-cc-rp-mo"
+                   alt="Philip Ochieng"
+                   class="home-review-avatar">
+              <div class="home-review-customer">
+                <h3>Philip Ochieng</h3>
+                <span>5 months ago</span>
+              </div>
+              <span class="home-review-source">Google</span>
+            </div>
+            <div class="home-review-quote">
+              <i class="bi bi-quote"></i>
+            </div>
+            <p class="home-review-text">
+              Excellent service! Genuine supplements, fair prices,
+              and very knowledgeable staff. My order was delivered
+              quickly and well packaged. Highly recommend this shop
+              to anyone looking for authentic supplements. Will
+              definitely buy again! 💪
+            </p>
+            <a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT214aVVubGZkVGg1ZDBvMVRVdDJRbTEzYjJsM2NGRRAB!2m1!1s0x182f1786d2f4ad35:0x2c6d80207504f0bc"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="home-review-link">Read on Google</a>
+          </article>
+          <!-- Review 3 -->
+          <article class="home-review-card">
+            <div class="home-review-header">
+              <img src="https://lh3.googleusercontent.com/a-/ALV-UjX5UUB0vFQjnlXBHQbIEl4QU-FR2xMLTS7JJHvNAj7t6ws7XkA0=s128-c0x00000000-cc-rp-mo"
+                   alt="Veronicah Cheruiyot"
+                   class="home-review-avatar">
+              <div class="home-review-customer">
+                <h3>Veronicah Cheruiyot</h3>
+                <span>6 months ago</span>
+              </div>
+              <span class="home-review-source">Google</span>
+            </div>
+            <div class="home-review-quote">
+              <i class="bi bi-quote"></i>
+            </div>
+            <p class="home-review-text">
+              My Rollin Total Fitness package just hit different 😮‍💨
+              These products are legit! Time to make the gym my second
+              home ☺️ Thanks to one Erick Ochieng from Rollin Total
+              Fitness Rupa, you can't steal my knees' smile coz of
+              Marine collagen..🥳
+            </p>
+            <a href="https://www.google.com/maps/reviews/data=!4m6!14m5!1m4!2m3!1sCi9DQUlRQUNvZENodHljRjlvT21OM01raEpkakpLZVZsQlFrcEVRMHB1YURBeFNIYxAB!2m1!1s0x182f1786d2f4ad35:0x2c6d80207504f0bc"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="home-review-link">Read on Google</a>
+          </article>
+        </div>
+      </div>
+    </section>
+    <!-- Frequently Asked Questions -->
+    <section class="home-faq-section">
+      <div class="home-faq-container">
+        <div class="home-faq-heading">
+          <span class="home-faq-eyebrow">NEED MORE INFORMATION?</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Find answers to some of the common questions about our services.</p>
+        </div>
+        <div class="home-faq-list">
+          <details class="home-faq-item">
+            <summary>What services does Rollin Total Fitness offer?</summary>
+            <div class="home-faq-answer">
+              <p>We currently feature Body Assessment &amp; Fitness Consultation and Customized Meal Plan services. Contact us to learn more about each service.</p>
+            </div>
+          </details>
+          <details class="home-faq-item">
+            <summary>What happens during a body assessment and fitness consultation?</summary>
+            <div class="home-faq-answer">
+              <p>It gives you an opportunity to discuss your current fitness level, personal goals and training needs so you can better understand your fitness journey.</p>
+            </div>
+          </details>
+          <details class="home-faq-item">
+            <summary>Can I get a customized meal plan?</summary>
+            <div class="home-faq-answer">
+              <p>Yes. We offer a Customized Meal Plan service. Get in touch to discuss your goals, dietary preferences and individual needs.</p>
+            </div>
+          </details>
+          <details class="home-faq-item">
+            <summary>Are customized meal plans suitable for beginners?</summary>
+            <div class="home-faq-answer">
+              <p>A meal plan can be tailored around your experience, fitness goals and dietary preferences. You don't need to be an experienced fitness enthusiast to start working towards your goals.</p>
+            </div>
+          </details>
+          <details class="home-faq-item">
+            <summary>How do I choose the right supplements?</summary>
+            <div class="home-faq-answer">
+              <p>Your supplement choices should depend on your fitness goals, diet and individual needs. Supplements are not a replacement for a balanced diet. Seek qualified medical advice if you have a health condition or take medication.</p>
+            </div>
+          </details>
+          <details class="home-faq-item">
+            <summary>How can I get more information or arrange a consultation?</summary>
+            <div class="home-faq-answer">
+              <p>Use the contact details provided on our website to enquire about our services, availability and consultation arrangements.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    <!-- Find Us in Eldoret -->
+    <section class="home-location-section">
+      <div class="home-location-container">
+        <div class="home-location-card">
+          <div class="home-location-details">
+            <div class="home-location-info">
+              <span class="home-location-eyebrow">LOCATION</span>
+              <h2>Find us in Eldoret</h2>
+              <p class="home-location-address">
+                Rupa's Mall, Rupa'z Fun &amp; Fitness Center
+                (Ground Floor), first shop on the left upon entry.
+              </p>
+              <a href="https://rollintotalfitness.com/contact"
+                 class="home-location-link">Contact &amp; directions</a>
+            </div>
+            <div class="home-location-hours">
+              <h3>Opening Hours</h3>
+              <div class="home-location-hour">
+                <strong>Monday–Friday</strong>
+                <span>9 am–6 pm</span>
+              </div>
+              <div class="home-location-hour">
+                <strong>Saturday</strong>
+                <span>9 am–2 pm</span>
+              </div>
+              <div class="home-location-hour">
+                <strong>Sunday</strong>
+                <span>Closed</span>
+              </div>
+            </div>
+          </div>
+          <div class="home-location-video-wrap">
+            <video class="home-location-video"
+                   autoplay
+                   muted
+                   loop
+                   playsinline
+                   controls
+                   controlsList="nodownload nofullscreen noremoteplayback"
+                   disablePictureInPicture
+                   preload="metadata">
+              <source src="/media/uploads/Location%20video.mp4" type="video/mp4">
+              Your browser does not support video playback.
+            </video>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
-  <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const slideshow = document.getElementById("homeHeroSlideshow");
-
-    if (!slideshow) return;
-
-    const slides = slideshow.querySelectorAll(".home-hero-slide");
-
-    if (slides.length < 2) return;
-
-    let currentSlide = 0;
-
-    setInterval(function () {
-        slides[currentSlide].classList.remove("active");
-
-        currentSlide = (currentSlide + 1) % slides.length;
-
-        slides[currentSlide].classList.add("active");
-    }, 5000);
-});
-  </script>
+  <script></script>
 {% endblock %}
