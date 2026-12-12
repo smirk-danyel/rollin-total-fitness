@@ -15978,3 +15978,733 @@ a:focus-visible {
   background: var(--color-primary);
   border-radius: 3px;
 }
+
+/* ==========================================
+   BODY ASSESSMENT & CONSULTATION PAGE
+========================================== */
+
+.consultation-page {
+  background: #f4f6f8;
+  padding: 35px 20px 70px;
+}
+
+.consultation-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 35px 45px 45px;
+  border: 1px solid #e8ebef;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 15px 55px rgba(30, 40, 55, 0.06);
+}
+
+/* MAIN HEADING */
+
+.consultation-heading {
+  max-width: 850px;
+  margin-bottom: 42px;
+}
+
+.consultation-eyebrow,
+.consultation-section-label {
+  display: block;
+  margin-bottom: 14px;
+  color: #b3262d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.consultation-heading h1 {
+  margin-bottom: 16px;
+  color: #252628;
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.consultation-heading h1 span {
+  display: block;
+  color: #b3262d;
+}
+
+.consultation-heading > p {
+  max-width: 620px;
+  margin: 0;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* TWO-COLUMN LAYOUT */
+
+.consultation-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr);
+  align-items: stretch;
+  gap: 25px;
+}
+
+.consultation-main {
+  padding: 28px;
+  border: 1px solid #eceef1;
+  border-radius: 14px;
+  background: #fafbfc;
+}
+
+/* INTRODUCTION */
+
+.consultation-intro h2 {
+  max-width: 600px;
+  margin-bottom: 18px;
+  color: #252628;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.consultation-intro h2 span {
+  color: #b3262d;
+}
+
+.consultation-intro > p {
+  max-width: 700px;
+  margin-bottom: 15px;
+  color: #707070;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* WHAT TO EXPECT */
+
+.consultation-expect {
+  margin-top: 38px;
+}
+
+.consultation-expect > h3 {
+  margin-bottom: 20px;
+  color: #252628;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.consultation-expect-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.consultation-expect-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.consultation-step {
+  display: flex;
+  flex: 0 0 39px;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: rgba(179, 38, 45, 0.09);
+  color: #b3262d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.consultation-expect-item h4 {
+  margin-bottom: 6px;
+  color: #252628;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.consultation-expect-item p {
+  max-width: 500px;
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* BOOKING PANEL */
+
+.consultation-booking {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.035);
+}
+
+.consultation-booking-top h2 {
+  margin-bottom: 12px;
+  color: #252628;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.consultation-booking-top > p {
+  margin-bottom: 27px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* SERVICE SUMMARY */
+
+.consultation-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.consultation-summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.consultation-summary-item > i {
+  color: #b3262d;
+  font-size: 20px;
+}
+
+.consultation-summary-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.consultation-summary-item span {
+  color: #999;
+  font-size: 11px;
+}
+
+.consultation-summary-item strong {
+  color: #252628;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.consultation-summary-item small {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* BOOKING BUTTONS */
+
+.consultation-booking-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.consultation-booking-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.consultation-call-button {
+  background: #b3262d;
+  color: #fff;
+}
+
+.consultation-whatsapp-button {
+  background: #fff;
+  border-color: #b3262d !important;
+  color: #b3262d;
+}
+
+.consultation-booking-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.consultation-booking-note {
+  margin-top: 14px;
+  color: #999;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.consultation-booking-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.consultation-booking-footer i {
+  color: #b3262d;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .consultation-container {
+    padding: 30px;
+  }
+
+  .consultation-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .consultation-booking {
+    max-width: none;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+  .consultation-page {
+    padding: 15px 10px 45px;
+  }
+
+  .consultation-container {
+    padding: 23px 17px;
+    border-radius: 15px;
+  }
+
+  .consultation-breadcrumb {
+    margin-bottom: 32px;
+  }
+
+  .consultation-heading h1 {
+    font-size: 35px;
+    letter-spacing: -1px;
+  }
+
+  .consultation-heading > p {
+    font-size: 13px;
+  }
+
+  .consultation-main,
+  .consultation-booking {
+    padding: 21px 17px;
+  }
+
+  .consultation-intro h2 {
+    font-size: 26px;
+  }
+}
+
+/* ==========================================
+   CUSTOMIZED MEAL PLAN PAGE
+========================================== */
+
+.meal-plan-page {
+  background: #f4f6f8;
+  padding: 35px 20px 70px;
+}
+
+.meal-plan-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  padding: 35px 45px 45px;
+  border: 1px solid #e8ebef;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 15px 55px rgba(30, 40, 55, 0.06);
+}
+
+/* HERO HEADING */
+
+.meal-plan-heading {
+  max-width: 850px;
+  margin-bottom: 42px;
+}
+
+.meal-plan-eyebrow,
+.meal-plan-section-label {
+  display: block;
+  margin-bottom: 14px;
+  color: #b3262d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.meal-plan-heading h1 {
+  margin-bottom: 16px;
+  color: #252628;
+  font-size: clamp(34px, 4.5vw, 58px);
+  font-weight: 700;
+  line-height: 1.13;
+  letter-spacing: -1.8px;
+}
+
+.meal-plan-heading h1 span {
+  display: block;
+  color: #b3262d;
+}
+
+.meal-plan-heading > p {
+  max-width: 620px;
+  margin: 0;
+  color: #777;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+/* MAIN LAYOUT */
+
+.meal-plan-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, 0.8fr);
+  align-items: stretch;
+  gap: 25px;
+}
+
+.meal-plan-main {
+  padding: 28px;
+  border: 1px solid #eceef1;
+  border-radius: 14px;
+  background: #fafbfc;
+}
+
+/* INTRODUCTION */
+
+.meal-plan-intro h2 {
+  max-width: 600px;
+  margin-bottom: 18px;
+  color: #252628;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.meal-plan-intro h2 span {
+  color: #b3262d;
+}
+
+.meal-plan-intro > p {
+  max-width: 700px;
+  margin-bottom: 15px;
+  color: #707070;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+/* MEAL PLAN FEATURES */
+
+.meal-plan-features {
+  margin-top: 38px;
+}
+
+.meal-plan-features > h3,
+.meal-plan-preparation h3 {
+  margin-bottom: 20px;
+  color: #252628;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.meal-plan-feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.meal-plan-feature-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.meal-plan-step {
+  display: flex;
+  flex: 0 0 39px;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 50%;
+  background: rgba(179, 38, 45, 0.09);
+  color: #b3262d;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.meal-plan-feature-item h4 {
+  margin-bottom: 6px;
+  color: #252628;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.meal-plan-feature-item p {
+  max-width: 500px;
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+/* PREPARATION */
+
+.meal-plan-preparation {
+  margin-top: 35px;
+  padding-top: 25px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.meal-plan-preparation > p {
+  max-width: 650px;
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* BOOKING PANEL */
+
+.meal-plan-booking {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 1px solid #e8e8e8;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.035);
+}
+
+.meal-plan-booking-top h2 {
+  margin-bottom: 12px;
+  color: #252628;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.meal-plan-booking-top > p {
+  margin-bottom: 27px;
+  color: #777;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* SERVICE SUMMARY */
+
+.meal-plan-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0;
+  border-top: 1px solid #eee;
+  border-bottom: 1px solid #eee;
+}
+
+.meal-plan-summary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+}
+
+.meal-plan-summary-item > i {
+  color: #b3262d;
+  font-size: 20px;
+}
+
+.meal-plan-summary-item div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.meal-plan-summary-item span {
+  color: #999;
+  font-size: 11px;
+}
+
+.meal-plan-summary-item strong {
+  color: #252628;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.meal-plan-summary-item small {
+  color: #777;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* BOOKING BUTTONS */
+
+.meal-plan-booking-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.meal-plan-booking-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.meal-plan-call-button {
+  background: #b3262d;
+  color: #fff;
+}
+
+.meal-plan-whatsapp-button {
+  background: #fff;
+  border-color: #b3262d !important;
+  color: #b3262d;
+}
+
+.meal-plan-booking-actions button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.meal-plan-booking-note {
+  margin-top: 14px;
+  color: #999;
+  font-size: 11px;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.meal-plan-booking-footer {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: #888;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.meal-plan-booking-footer i {
+  color: #b3262d;
+}
+
+/* TABLET */
+
+@media (max-width: 991px) {
+  .meal-plan-container {
+    padding: 30px;
+  }
+
+  .meal-plan-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 576px) {
+  .meal-plan-page {
+    padding: 15px 10px 45px;
+  }
+
+  .meal-plan-container {
+    padding: 23px 17px;
+    border-radius: 15px;
+  }
+
+  .meal-plan-breadcrumb {
+    margin-bottom: 32px;
+  }
+
+  .meal-plan-heading h1 {
+    font-size: 35px;
+    letter-spacing: -1px;
+  }
+
+  .meal-plan-heading > p {
+    font-size: 13px;
+  }
+
+  .meal-plan-main,
+  .meal-plan-booking {
+    padding: 21px 17px;
+  }
+
+  .meal-plan-intro h2 {
+    font-size: 26px;
+  }
+}
+
+/* REMOVE NUMBERED CIRCLES FROM SERVICE PAGES */
+.consultation-step,
+.meal-plan-step {
+  display: none;
+}
+
+/* KEEP BOOKING FOOTER CLOSE TO ITS CONTENT */
+.consultation-booking-footer,
+.meal-plan-booking-footer {
+  margin-top: 12px;
+  padding-top: 0;
+}
+
+/* PREVENT BOOKING CARDS FROM STRETCHING */
+.consultation-booking,
+.meal-plan-booking {
+  align-self: start;
+  height: fit-content;
+}
+
+/* PREVENT BOOKING CARDS FROM STRETCHING */
+.consultation-booking,
+.meal-plan-booking {
+  align-self: start;
+  height: fit-content;
+}
+
+/* WHATSAPP BOOKING BUTTONS */
+.consultation-whatsapp-button,
+.meal-plan-whatsapp-button {
+  background-color: #25d366 !important;
+  border: 1px solid #25d366 !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+.consultation-whatsapp-button i,
+.meal-plan-whatsapp-button i {
+  color: #fff !important;
+}
+
+.consultation-whatsapp-button:disabled,
+.meal-plan-whatsapp-button:disabled {
+  background-color: #25d366 !important;
+  border-color: #25d366 !important;
+  color: #fff !important;
+  opacity: 1 !important;
+}

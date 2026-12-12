@@ -13,4 +13,6 @@ urlpatterns = [
     path('category/<str:foo>/', views.category, name='category'),
     path('category_summary/', views.category_summary, name='category_summary'),
     path('search/', views.search, name='search'),
+    path('body-assessment/', views.body_assessment, name='body_assessment'),
+    path('customized-meal-plan/', views.customized_meal_plan, name='customized_meal_plan'),
 ]

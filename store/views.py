@@ -359,3 +359,10 @@ def register_user(request):
         form = SignUpForm()
 
     return render(request, 'register.html', {'form': form})
+
+def body_assessment(request):
+    return render(request, 'body_assessment.html')
+
+
+def customized_meal_plan(request):
+    return render(request, 'customized_meal_plan.html')
