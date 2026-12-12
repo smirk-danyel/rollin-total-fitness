@@ -170,12 +170,12 @@
                       <div class="catalog-product-bottom">
                         <div class="catalog-product-pricing">
                           {% if product.is_sale and product.sale_price > 0 %}
-                            <span class="catalog-old-price">KSh {{ product.price|floatformat:2 }}</span>
+                            <span class="catalog-old-price">KSh {{ product.price|floatformat:0 }}</span>
                             <span class="catalog-current-price catalog-discount-price">
-                              KSh {{ product.sale_price|floatformat:2 }}
+                              KSh {{ product.sale_price|floatformat:0 }}
                             </span>
                           {% else %}
-                            <span class="catalog-current-price">KSh {{ product.price|floatformat:2 }}</span>
+                            <span class="catalog-current-price">KSh {{ product.price|floatformat:0 }}</span>
                           {% endif %}
                         </div>
                       </div>

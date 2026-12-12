@@ -15209,27 +15209,28 @@ a:focus-visible {
   align-items: start;
 }
 
-/* Product image */
-
+/* PRODUCT IMAGE PRESENTATION */
 .rtf-detail-image-wrap {
+  position: relative;
   width: 100%;
-  max-width: 440px;
+  max-width: 540px;
   aspect-ratio: 1 / 1;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #f7f7f7;
-  border-radius: 18px;
-  padding: 55px;
+  background: #f8f8f8;
+  border: 1px solid #eeeeee;
+  border-radius: 20px;
+  padding: 35px;
   margin: 0 auto;
 }
 
 .rtf-detail-image {
   width: 100%;
   height: 100%;
-  max-width: 300px;
-  max-height: 300px;
+  max-width: 390px;
+  max-height: 390px;
   object-fit: contain;
   display: block;
 }
@@ -15253,12 +15254,37 @@ a:focus-visible {
   margin-bottom: 15px;
 }
 
+.rtf-detail-category {
+  display: block;
+  margin-bottom: 12px;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  color: #777;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
 .rtf-detail-name {
-  font-size: clamp(26px, 3vw, 38px);
+  font-size: clamp(28px, 3.5vw, 43px);
   font-weight: 700;
-  line-height: 1.3;
+  line-height: 1.2;
+  letter-spacing: -1px;
   color: #252628;
   margin-bottom: 22px;
+}
+
+/* PRODUCT NAME UNDERLINE */
+.rtf-detail-name::after {
+  content: "";
+  display: block;
+  width: 55px;
+  height: 3px;
+  margin-top: 14px;
+  background: #b3262d;
+  border-radius: 3px;
 }
 
 .rtf-detail-pricing {
@@ -15270,7 +15296,7 @@ a:focus-visible {
 }
 
 .rtf-detail-current-price {
-  font-size: 27px;
+  font-size: 32px;
   font-weight: 700;
   color: #252628;
 }
@@ -16707,4 +16733,58 @@ a:focus-visible {
   border-color: #25d366 !important;
   color: #fff !important;
   opacity: 1 !important;
+}
+
+/* HOMEPAGE PRODUCT PRICE COLORS */
+.rtf-product-pricing .rtf-price-currency {
+  color: #b3262d;
+}
+
+.rtf-product-pricing .rtf-price-amount {
+  color: #b3262d;
+}
+
+/* CATEGORY PAGE PRODUCT PRICING */
+.catalog-product-pricing .catalog-current-price {
+  color: #b3262d;
+}
+
+.catalog-product-pricing .catalog-discount-price {
+  color: #b3262d;
+}
+
+/* CATEGORY PRODUCT LABELS */
+.catalog-product-category {
+  color: #888888 !important;
+}
+
+/* INDIVIDUAL PRODUCT PRICE STYLING */
+
+.rtf-detail-current-price {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+}
+
+.rtf-detail-price-currency {
+  color: #252628;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.rtf-detail-price-amount {
+  color: #b3262d;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+@media (max-width: 576px) {
+  .rtf-detail-price-currency {
+    font-size: 14px;
+  }
+
+  .rtf-detail-price-amount {
+    font-size: 29px;
+  }
 }

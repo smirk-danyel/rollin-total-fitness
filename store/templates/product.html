@@ -25,17 +25,21 @@
         </div>
         <!-- Product information -->
         <div class="rtf-detail-info">
-          <p class="rtf-detail-eyebrow">ROLLIN TOTAL FITNESS</p>
+          <span class="rtf-detail-category">{{ product.category.name }}</span>
           <h1 class="rtf-detail-name">{{ product.name }}</h1>
           <div class="rtf-detail-pricing">
             {% if product.is_sale and product.sale_price > 0 %}
-              <span class="rtf-detail-old-price">KSh {{ product.price|floatformat:2 }}</span>
+              <span class="rtf-detail-old-price">KSh {{ product.price|floatformat:0 }}</span>
               <span class="rtf-detail-current-price rtf-detail-sale-price">
-                KSh {{ product.sale_price|floatformat:2 }}
+                <span class="rtf-detail-price-currency">KSh</span>
+                <span class="rtf-detail-price-amount">{{ product.sale_price|floatformat:0 }}</span>
               </span>
               <span class="rtf-detail-sale-label">SALE</span>
             {% else %}
-              <span class="rtf-detail-current-price">KSh {{ product.price|floatformat:2 }}</span>
+              <span class="rtf-detail-current-price">
+                <span class="rtf-detail-price-currency">KSh</span>
+                <span class="rtf-detail-price-amount">{{ product.price|floatformat:0 }}</span>
+              </span>
             {% endif %}
           </div>
           <div class="rtf-detail-divider"></div>

@@ -97,10 +97,19 @@
                   <div class="rtf-product-bottom">
                     <div class="rtf-product-pricing">
                       {% if product.is_sale and product.sale_price > 0 %}
-                        <span class="rtf-price-old">KSh {{ product.price|floatformat:2 }}</span>
-                        <span class="rtf-price rtf-price-sale">KSh {{ product.sale_price|floatformat:2 }}</span>
+                        <span class="rtf-price-old">
+                          <span class="rtf-price-currency">KSh</span>
+                          <span class="rtf-price-amount">{{ product.price|floatformat:0 }}</span>
+                        </span>
+                        <span class="rtf-price rtf-price-sale">
+                          <span class="rtf-price-currency">KSh</span>
+                          <span class="rtf-price-amount">{{ product.sale_price|floatformat:0 }}</span>
+                        </span>
                       {% else %}
-                        <span class="rtf-price">KSh {{ product.price|floatformat:2 }}</span>
+                        <span class="rtf-price">
+                          <span class="rtf-price-currency">KSh</span>
+                          <span class="rtf-price-amount">{{ product.price|floatformat:0 }}</span>
+                        </span>
                       {% endif %}
                     </div>
                   </div>
