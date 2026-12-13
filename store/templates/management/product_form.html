@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if is_edit %}Edit Product{% else %}Add Product{% endif %} | Rollin Total Fitness
+{% endblock %}
+{% block content %}
+    <main class="rtf-inv-v2">
+        <div class="rtf-inv-main rtf-product-form-page">
+            <a href="{% url 'management_products' %}" class="rtf-product-form-back">
+                <i class="bi bi-arrow-left"></i> Back to Products
+            </a>
+            <header class="rtf-inv-heading">
+                <div>
+                    <h1>{% if is_edit %}Edit Product{% else %}Add New Product{% endif %}</h1>
+                    <p>
+                        {% if is_edit %}
+                            Update product information, pricing and inventory settings.
+                        {% else %}
+                            Add a new product to your Rollin Total Fitness catalogue.
+                        {% endif %}
+                    </p>
+                </div>
+            </header>
+            <form method="post" enctype="multipart/form-data" class="rtf-product-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}
+                    <div class="rtf-product-form-errors">{{ form.non_field_errors }}</div>
+                {% endif %}
+                <!-- PRODUCT INFORMATION -->
+                <section class="rtf-product-form-panel">
+                    <div class="rtf-product-form-heading">
+                        <h2>Product Information</h2>
+                        <p>Basic details about the product.</p>
+                    </div>
+                    <div class="rtf-product-form-grid">
+                        <div class="rtf-product-field full-width">
+                            {{ form.name.label_tag }}
+                            {{ form.name }}
+                            {{ form.name.errors }}
+                        </div>
+                        <div class="rtf-product-field">
+                            {{ form.category.label_tag }}
+                            {{ form.category }}
+                            {{ form.category.errors }}
+                        </div>
+                        <div class="rtf-product-field">
+                            {{ form.image.label_tag }}
+                            {% if is_edit and product.image %}
+                                <div class="rtf-product-current-image">
+                                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                    <span>Current product image</span>
+                                </div>
+                            {% endif %}
+                            {{ form.image }}
+                            {{ form.image.errors }}
+                        </div>
+                        <div class="rtf-product-field full-width">
+                            {{ form.description.label_tag }}
+                            {{ form.description }}
+                            {{ form.description.errors }}
+                        </div>
+                    </div>
+                </section>
+                <!-- PRICING -->
+                <section class="rtf-product-form-panel">
+                    <div class="rtf-product-form-heading">
+                        <h2>Pricing & Discounts</h2>
+                        <p>Set the regular selling price and promotional pricing.</p>
+                    </div>
+                    <div class="rtf-product-form-grid">
+                        <div class="rtf-product-field">
+                            {{ form.price.label_tag }}
+                            {{ form.price }}
+                            {{ form.price.errors }}
+                        </div>
+                        <div class="rtf-product-field">
+                            {{ form.sale_price.label_tag }}
+                            {{ form.sale_price }}
+                            {{ form.sale_price.errors }}
+                        </div>
+                        <div class="rtf-product-checkbox full-width">
+                            <label for="{{ form.is_sale.id_for_label }}">
+                                {{ form.is_sale }}
+                                <span>
+                                    <strong>Product is on sale</strong>
+                                    <small>Display the discounted price on the storefront.</small>
+                                </span>
+                            </label>
+                            {{ form.is_sale.errors }}
+                        </div>
+                    </div>
+                </section>
+                <!-- INVENTORY -->
+                <section class="rtf-product-form-panel">
+                    <div class="rtf-product-form-heading">
+                        <h2>Inventory Management</h2>
+                        <p>Configure stock tracking and low-stock alerts.</p>
+                    </div>
+                    <div class="rtf-product-checkbox">
+                        <label for="{{ form.track_inventory.id_for_label }}">
+                            {{ form.track_inventory }}
+                            <span>
+                                <strong>Enable inventory tracking</strong>
+                                <small>Monitor available units and stock alerts for this product.</small>
+                            </span>
+                        </label>
+                        {{ form.track_inventory.errors }}
+                    </div>
+                    <div class="rtf-product-form-grid rtf-product-stock-fields">
+                        <div class="rtf-product-field">
+                            {{ form.stock_quantity.label_tag }}
+                            {{ form.stock_quantity }}
+                            {{ form.stock_quantity.errors }}
+                        </div>
+                        <div class="rtf-product-field">
+                            {{ form.low_stock_threshold.label_tag }}
+                            {{ form.low_stock_threshold }}
+                            {{ form.low_stock_threshold.errors }}
+                        </div>
+                    </div>
+                </section>
+                <!-- ACTIONS -->
+                <div class="rtf-product-form-actions">
+                    <a href="{% url 'management_products' %}" class="rtf-product-cancel">Cancel</a>
+                    <button type="submit" class="rtf-product-save">
+                        <i class="bi bi-check2-circle"></i>
+                        {% if is_edit %}Save Changes{% else %}Create Product{% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </main>
+{% endblock %}

@@ -453,3 +453,902 @@ div.breadcrumbs a {
     flex-direction: column;
   }
 }
+
+/* =========================================
+   ADMIN DASHBOARD - INTERACTION POLISH
+========================================= */
+
+/* Clear keyboard focus indicators */
+.rtf-stat-card:focus-visible,
+.rtf-quick-links a:focus-visible,
+.rtf-store-link:focus-visible {
+  outline: 3px solid var(--rtf-red);
+  outline-offset: 4px;
+}
+
+/* Consistent button hover behaviour */
+.rtf-store-link:hover {
+  background: #8f1e24;
+  color: var(--rtf-white) !important;
+  transform: translateY(-2px);
+}
+
+/* Better dashboard spacing */
+.rtf-dashboard {
+  box-sizing: border-box;
+}
+
+.rtf-stat-card,
+.rtf-dashboard-panel {
+  box-sizing: border-box;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .rtf-stat-card,
+  .rtf-quick-links a,
+  .rtf-store-link {
+    transition: none;
+  }
+
+  .rtf-stat-card:hover,
+  .rtf-store-link:hover {
+    transform: none;
+  }
+}
+
+/* ==================================================
+   ROLLIN TOTAL FITNESS - PREMIUM ADMIN DASHBOARD
+   Charcoal / Crimson / Silver / White
+================================================== */
+
+.rtf-admin-v2 {
+  --dash-bg: #191a1d;
+  --dash-card: #292b2f;
+  --dash-card-light: #34363b;
+  --dash-red: #b3262d;
+  --dash-red-hover: #8f1e24;
+  --dash-white: #ffffff;
+  --dash-muted: #a5a7ac;
+  --dash-border: rgba(255, 255, 255, 0.09);
+
+  width: auto;
+  max-width: none;
+  min-height: 100vh;
+  margin: -24px;
+  padding: 34px clamp(18px, 3.5%, 55px) 50px;
+  background: var(--dash-bg);
+  color: var(--dash-white);
+  font-family: "Poppins", sans-serif;
+  box-sizing: border-box;
+}
+
+.rtf-admin-v2 *,
+.rtf-admin-v2 *::before,
+.rtf-admin-v2 *::after {
+  box-sizing: border-box;
+}
+
+.rtf-admin-v2 a {
+  text-decoration: none;
+}
+
+/* PAGE HEADER */
+
+.rtf-admin-v2-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.rtf-admin-v2-eyebrow {
+  display: block;
+  margin-bottom: 9px;
+  color: #e17b80;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+}
+
+.rtf-admin-v2-header h1 {
+  margin: 0 0 7px;
+  color: white;
+  font-size: clamp(25px, 3vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.7px;
+}
+
+.rtf-admin-v2-header p {
+  margin: 0;
+  color: var(--dash-muted);
+  font-size: 12px;
+}
+
+.rtf-admin-v2-store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 43px;
+  padding: 0 18px;
+  background: var(--dash-red);
+  border: 1px solid var(--dash-red);
+  border-radius: 7px;
+  color: white !important;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: 0.2s ease;
+}
+
+.rtf-admin-v2-store-button:hover {
+  background: var(--dash-red-hover);
+  border-color: var(--dash-red-hover);
+  transform: translateY(-2px);
+  color: white !important;
+}
+
+/* SECTION HEADINGS */
+
+.rtf-admin-v2-section {
+  margin-bottom: 30px;
+}
+
+.rtf-admin-v2-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.rtf-admin-v2-section-heading h2 {
+  margin: 0 0 5px;
+  color: white;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.rtf-admin-v2-section-heading p {
+  margin: 0;
+  color: var(--dash-muted);
+  font-size: 10px;
+}
+
+.rtf-admin-v2-live {
+  padding: 6px 10px;
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid var(--dash-border);
+  border-radius: 5px;
+  color: #c0c2c7;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.rtf-admin-v2-section-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #ef858a !important;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.rtf-admin-v2-section-link:hover {
+  color: white !important;
+}
+
+/* MAIN STATISTICS */
+
+.rtf-admin-v2-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.rtf-admin-v2-stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 178px;
+  padding: 20px;
+  background: var(--dash-card);
+  border: 1px solid var(--dash-border);
+  border-radius: 11px;
+  text-decoration: none !important;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.rtf-admin-v2-stat:hover {
+  transform: translateY(-3px);
+  border-color: rgba(179, 38, 45, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.rtf-admin-v2-stat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.rtf-admin-v2-stat-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 39px;
+  height: 39px;
+  border-radius: 9px;
+  background: rgba(179, 38, 45, 0.17);
+  color: #f08388;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.rtf-admin-v2-stat-label {
+  color: #9699a0;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-align: right;
+}
+
+.rtf-admin-v2-stat > strong {
+  margin-bottom: 4px;
+  color: white;
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+
+.rtf-admin-v2-stat-name {
+  color: #c3c4c8;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.rtf-admin-v2-stat-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 15px;
+  color: #e78388;
+  font-size: 9px;
+  font-weight: 600;
+}
+
+/* INVENTORY OVERVIEW */
+
+.rtf-admin-v2-inventory {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.rtf-admin-v2-inventory-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-width: 0;
+  min-height: 108px;
+  padding: 17px;
+  background: var(--dash-card);
+  border: 1px solid var(--dash-border);
+  border-radius: 10px;
+  transition: 0.2s ease;
+}
+
+.rtf-admin-v2-inventory-card:hover {
+  background: var(--dash-card-light);
+  border-color: rgba(179, 38, 45, 0.5);
+  transform: translateY(-2px);
+}
+
+.rtf-admin-v2-inventory-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: rgba(179, 38, 45, 0.17);
+  color: #ee858a;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.rtf-admin-v2-inventory-card > div {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rtf-admin-v2-inventory-card small {
+  margin-bottom: 4px;
+  color: #999ba2;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.rtf-admin-v2-inventory-card strong {
+  color: white;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.rtf-admin-v2-inventory-card > div > span {
+  margin-top: 4px;
+  color: #c1c2c7;
+  font-size: 9px;
+}
+
+.rtf-admin-v2-card-arrow {
+  margin-left: auto;
+  color: #e67c81;
+  font-size: 17px;
+}
+
+/* LOW STOCK ALERT */
+
+.rtf-admin-v2-inventory-card.warning .rtf-admin-v2-inventory-icon {
+  background: rgba(205, 145, 52, 0.15);
+  color: #e9b66c;
+}
+
+.rtf-admin-v2-inventory-card.warning:hover {
+  border-color: rgba(205, 145, 52, 0.45);
+}
+
+/* OUT OF STOCK ALERT */
+
+.rtf-admin-v2-inventory-card.danger .rtf-admin-v2-inventory-icon {
+  background: rgba(179, 38, 45, 0.22);
+  color: #f28c90;
+}
+
+.rtf-admin-v2-inventory-card.danger:hover {
+  border-color: rgba(179, 38, 45, 0.65);
+}
+
+/* BOTTOM PANELS */
+
+.rtf-admin-v2-bottom-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.rtf-admin-v2-panel {
+  min-width: 0;
+  padding: 21px;
+  background: var(--dash-card);
+  border: 1px solid var(--dash-border);
+  border-radius: 11px;
+}
+
+.rtf-admin-v2-panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.rtf-admin-v2-panel-heading h2 {
+  margin: 0 0 5px;
+  color: white;
+  font-size: 16px;
+  font-weight: 750;
+}
+
+.rtf-admin-v2-panel-heading p {
+  margin: 0;
+  color: var(--dash-muted);
+  font-size: 10px;
+}
+
+.rtf-admin-v2-coming-soon {
+  flex-shrink: 0;
+  padding: 6px 9px;
+  background: rgba(179, 38, 45, 0.16);
+  border-radius: 5px;
+  color: #ee898e;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* SALES ANALYTICS PLACEHOLDER */
+
+.rtf-admin-v2-analytics {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 230px;
+  padding: 23px;
+  background: #232529;
+  border: 1px dashed rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.rtf-admin-v2-analytics-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 14px;
+  background: rgba(179, 38, 45, 0.17);
+  border-radius: 50%;
+  color: #ed858a;
+  font-size: 23px;
+}
+
+.rtf-admin-v2-analytics h3 {
+  margin: 0 0 8px;
+  color: white;
+  font-size: 14px;
+}
+
+.rtf-admin-v2-analytics p {
+  max-width: 350px;
+  margin: 0;
+  color: #a5a7ac;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+/* QUICK MANAGEMENT */
+
+.rtf-admin-v2-quick-links {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.rtf-admin-v2-quick-links a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 43px;
+  padding: 7px 10px;
+  background: #24262a;
+  border: 1px solid var(--dash-border);
+  border-radius: 7px;
+  color: #d8d9dc !important;
+  font-size: 10px;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+.rtf-admin-v2-quick-links a:hover {
+  background: rgba(179, 38, 45, 0.12);
+  border-color: rgba(179, 38, 45, 0.5);
+  color: white !important;
+  transform: translateX(3px);
+}
+
+.rtf-admin-v2-quick-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  flex-shrink: 0;
+  background: rgba(179, 38, 45, 0.17);
+  border-radius: 6px;
+  color: #ee858a;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.rtf-admin-v2-quick-links a > strong {
+  margin-left: auto;
+  color: #e78388;
+  font-size: 15px;
+}
+
+/* FOCUS ACCESSIBILITY */
+
+.rtf-admin-v2 a:focus-visible {
+  outline: 2px solid #e16a70;
+  outline-offset: 4px;
+}
+
+/* RESPONSIVE LAYOUT */
+
+@media (max-width: 1100px) {
+  .rtf-admin-v2-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rtf-admin-v2-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .rtf-admin-v2-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rtf-admin-v2-inventory {
+    grid-template-columns: 1fr;
+  }
+
+  .rtf-admin-v2-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rtf-admin-v2-panel {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .rtf-admin-v2-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .rtf-admin-v2-stat {
+    min-height: 155px;
+  }
+
+  .rtf-admin-v2 {
+    padding-right: 15px;
+    padding-left: 15px;
+    margin-right: -14px;
+    margin-left: -14px;
+  }
+
+  .rtf-admin-v2-panel-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .rtf-admin-v2 *,
+  .rtf-admin-v2 *::before,
+  .rtf-admin-v2 *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ==================================================
+   ROLLIN TOTAL FITNESS - ADMIN MANAGEMENT PAGES
+================================================== */
+
+:root {
+  --rtf-admin-bg: #191a1d;
+  --rtf-admin-card: #292b2f;
+  --rtf-admin-panel: #303236;
+  --rtf-admin-red: #b3262d;
+  --rtf-admin-muted: #a5a7ac;
+  --rtf-admin-border: rgba(255, 255, 255, 0.1);
+}
+
+/* Overall admin workspace */
+body,
+#container,
+.main,
+.main > #content,
+#content,
+#content-main,
+#content-related {
+  background: var(--rtf-admin-bg) !important;
+  color: #f2f2f2 !important;
+}
+
+/* Page headings */
+#content h1,
+#content h2,
+#content h3,
+#content caption {
+  color: #ffffff;
+}
+
+/* Breadcrumb navigation */
+div.breadcrumbs {
+  background: #202124 !important;
+  border-bottom: 1px solid var(--rtf-admin-border);
+  color: #ffffff;
+}
+
+/* Admin modules and form panels */
+.module,
+.inline-group,
+fieldset.module,
+#changelist,
+#changelist-form,
+.change-form {
+  background: var(--rtf-admin-card) !important;
+  border: 1px solid var(--rtf-admin-border) !important;
+  border-radius: 9px;
+  color: #eeeeee !important;
+  box-shadow: none;
+}
+
+/* Module headings */
+.module h2,
+.module caption,
+.inline-group h2,
+fieldset.module h2 {
+  background: #34363b !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid var(--rtf-admin-border);
+}
+
+/* Admin links */
+#content a:link,
+#content a:visited {
+  color: #ed858a;
+}
+
+#content a:hover {
+  color: #ffffff;
+}
+
+/* Object action buttons */
+.object-tools a,
+.object-tools a:link,
+.object-tools a:visited {
+  background: var(--rtf-admin-red) !important;
+  color: #ffffff !important;
+  border-radius: 6px;
+}
+
+.object-tools a:hover {
+  background: #8f1e24 !important;
+}
+
+/* Product, order and customer tables */
+#changelist table,
+#result_list,
+#changelist-form table {
+  background: var(--rtf-admin-card) !important;
+  color: #eeeeee;
+  border-collapse: collapse;
+}
+
+#changelist table thead th,
+#result_list thead th {
+  background: #34363b !important;
+  color: #ffffff !important;
+  border-bottom: 1px solid var(--rtf-admin-border);
+}
+
+#changelist table th,
+#changelist table td,
+#result_list th,
+#result_list td {
+  border-bottom: 1px solid var(--rtf-admin-border);
+}
+
+#result_list tbody tr {
+  background: var(--rtf-admin-card);
+}
+
+#result_list tbody tr:nth-child(even) {
+  background: #25272b;
+}
+
+#result_list tbody tr:hover {
+  background: rgba(179, 38, 45, 0.12) !important;
+}
+
+/* Search toolbar */
+#toolbar,
+#changelist-search {
+  background: var(--rtf-admin-card) !important;
+  border: 1px solid var(--rtf-admin-border);
+  color: #ffffff;
+}
+
+#toolbar label {
+  color: #ffffff;
+}
+
+/* Filters sidebar */
+#changelist-filter {
+  background: var(--rtf-admin-card) !important;
+  border-left: 1px solid var(--rtf-admin-border);
+  color: #ffffff;
+}
+
+#changelist-filter h2 {
+  background: #34363b !important;
+  color: #ffffff !important;
+}
+
+#changelist-filter h3 {
+  color: #e2e2e2 !important;
+}
+
+#changelist-filter li.selected a {
+  color: #f08085 !important;
+  font-weight: 700;
+}
+
+/* Form sections */
+.form-row,
+.aligned .form-row,
+.form-row.errors {
+  background: transparent !important;
+  border-bottom: 1px solid var(--rtf-admin-border);
+}
+
+.aligned label,
+.form-row label {
+  color: #e5e5e7 !important;
+}
+
+.help,
+.helptext,
+.help-tooltip,
+p.help {
+  color: #a5a7ac !important;
+}
+
+/* Text fields and dropdowns */
+#content input:not([type="checkbox"]):not([type="radio"]),
+#content textarea,
+#content select {
+  background: #222429 !important;
+  border: 1px solid var(--rtf-admin-border) !important;
+  border-radius: 6px;
+  color: #ffffff !important;
+}
+
+#content input:focus,
+#content textarea:focus,
+#content select:focus {
+  border-color: var(--rtf-admin-red) !important;
+  outline: 1px solid var(--rtf-admin-red);
+}
+
+#content select option {
+  background: #252628;
+  color: #ffffff;
+}
+
+/* Action buttons */
+.button,
+input[type="submit"],
+input[type="button"],
+.submit-row input,
+a.button {
+  background: var(--rtf-admin-red) !important;
+  border: 1px solid var(--rtf-admin-red) !important;
+  border-radius: 6px;
+  color: #ffffff !important;
+}
+
+.button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover,
+.submit-row input:hover,
+a.button:hover {
+  background: #8f1e24 !important;
+  border-color: #8f1e24 !important;
+}
+
+/* Delete buttons */
+.deletelink,
+.deletelink-box a {
+  background: #7f2025 !important;
+  color: #ffffff !important;
+  border-radius: 5px;
+}
+
+/* Pagination */
+.paginator {
+  color: #d4d4d6 !important;
+}
+
+.paginator a {
+  color: #ed858a !important;
+}
+
+/* Admin messages */
+.messagelist li {
+  border-radius: 6px;
+}
+
+/* Responsive behaviour */
+@media (max-width: 767px) {
+  #content {
+    padding: 14px;
+  }
+
+  #changelist-filter {
+    border-left: none;
+  }
+
+  .object-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+}
+
+/* Keyboard accessibility */
+#content a:focus-visible,
+#content button:focus-visible,
+#content input:focus-visible,
+#content select:focus-visible {
+  outline: 2px solid #e16a70;
+  outline-offset: 3px;
+}
+
+/* ROLLIN TOTAL FITNESS ADMIN BRANDING */
+
+#site-name {
+  margin: 0;
+}
+
+#site-name a.rtf-admin-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+.rtf-admin-logo {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: 75px;
+  object-fit: contain;
+}
+
+.rtf-admin-brand-text {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.rtf-admin-brand-text strong {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+}
+
+.rtf-admin-brand-text small {
+  color: #e0787d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  .rtf-admin-logo {
+    height: 38px;
+  }
+
+  .rtf-admin-brand-text strong {
+    font-size: 11px;
+  }
+}

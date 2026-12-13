@@ -1,11 +1,22 @@
-{% extends "admin/base.html" %} {% load static %} {% block title %}Rollin Total
-Fitness | Administration{% endblock %} {% block extrastyle %} {{ block.super }}
-<link rel="stylesheet" href="{% static 'admin/css/rollin-admin.css' %}" />
-{% endblock %} {% block branding %}
-<div id="site-name">
-  <a href="{% url 'admin:index' %}">
-    ROLLIN TOTAL FITNESS
-    <span class="admin-brand-label">ADMINISTRATION</span>
-  </a>
-</div>
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}
+  Rollin Total Fitness | Administration
+{% endblock %}
+{% block extrastyle %}
+  {{ block.super }}
+  <link rel="stylesheet" href="{% static 'admin/css/rollin-admin.css' %}">
+{% endblock %}
+{% block branding %}
+  <div id="site-name">
+    <a href="{% url 'admin:index' %}" class="rtf-admin-brand">
+      <img src="{% static 'assets/rollin-total-fitness-logo.webp' %}"
+           alt="Rollin Total Fitness Logo"
+           class="rtf-admin-logo">
+      <span class="rtf-admin-brand-text">
+        <strong>ROLLIN TOTAL FITNESS</strong>
+        <small>ADMINISTRATION</small>
+      </span>
+    </a>
+  </div>
 {% endblock %}

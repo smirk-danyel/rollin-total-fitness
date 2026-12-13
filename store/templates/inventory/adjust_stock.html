@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block title %}Adjust Stock | Rollin Total Fitness{% endblock %}
+{% block content %}
+    <main class="rtf-adjust-v2">
+        <div class="rtf-adjust-v2-container">
+            <!-- BACK NAVIGATION -->
+            <a href="{% url 'inventory_dashboard' %}" class="rtf-adjust-v2-back">
+                <i class="bi bi-arrow-left"></i>
+                Back to Inventory
+            </a>
+            <!-- PAGE HEADING -->
+            <header class="rtf-adjust-v2-heading">
+                <div>
+                    <h1>Adjust Stock</h1>
+                    <p>Record stock received, returned, damaged or manually corrected.</p>
+                </div>
+                <span class="rtf-adjust-v2-heading-icon">
+                    <i class="bi bi-sliders"></i>
+                </span>
+            </header>
+            <!-- PRODUCT SUMMARY -->
+            <section class="rtf-adjust-v2-product">
+                <div class="rtf-adjust-v2-product-main">
+                    <div class="rtf-adjust-v2-image">
+                        {% if product.image %}
+                            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                            <i class="bi bi-image"></i>
+                            <span>No image</span>
+                        {% endif %}
+                    </div>
+                    <div class="rtf-adjust-v2-product-details">
+                        <span class="rtf-adjust-v2-label">SELECTED PRODUCT</span>
+                        <h2>{{ product.name }}</h2>
+                        <p>{{ product.category.name }} <span>·</span> SKU #{{ product.id }}</p>
+                        <a href="{% url 'admin:store_product_change' product.id %}">
+                            <i class="bi bi-pencil-square"></i>
+                            Edit product details
+                        </a>
+                    </div>
+                </div>
+                <div class="rtf-adjust-v2-stock">
+                    <span>CURRENT STOCK</span>
+                    <strong>{{ product.stock_quantity }}</strong>
+                    <small>Units available</small>
+                </div>
+            </section>
+            <!-- ADJUSTMENT FORM -->
+            <section class="rtf-adjust-v2-panel">
+                <div class="rtf-adjust-v2-panel-heading">
+                    <div>
+                        <h2>Stock Movement Details</h2>
+                        <p>Complete the details below to update the product's stock.</p>
+                    </div>
+                    <span class="rtf-adjust-v2-required">All fields required</span>
+                </div>
+                <form method="post" class="rtf-adjust-v2-form">
+                    {% csrf_token %}
+                    <div class="rtf-adjust-v2-form-grid">
+                        <!-- MOVEMENT TYPE -->
+                        <div class="rtf-adjust-v2-field">
+                            <label for="action">Movement Type</label>
+                            <div class="rtf-adjust-v2-input-wrap">
+                                <i class="bi bi-arrow-left-right"></i>
+                                <select name="action" id="action" required>
+                                    <option value="">Select movement type</option>
+                                    <option value="restock">Restock — add new stock</option>
+                                    <option value="return">Customer return — add stock</option>
+                                    <option value="damage">Damaged stock — remove stock</option>
+                                    <option value="correction_add">Manual correction — increase stock</option>
+                                    <option value="correction_remove">Manual correction — decrease stock</option>
+                                </select>
+                            </div>
+                            <small>Choose how the product's stock should change.</small>
+                        </div>
+                        <!-- QUANTITY -->
+                        <div class="rtf-adjust-v2-field">
+                            <label for="quantity">Quantity</label>
+                            <div class="rtf-adjust-v2-input-wrap">
+                                <i class="bi bi-box-seam"></i>
+                                <input type="number"
+                                       name="quantity"
+                                       id="quantity"
+                                       min="1"
+                                       step="1"
+                                       required
+                                       placeholder="Enter number of units">
+                            </div>
+                            <small>Enter a positive whole number of units.</small>
+                        </div>
+                        <!-- REASON -->
+                        <div class="rtf-adjust-v2-field full-width">
+                            <label for="reason">Reason / Reference</label>
+                            <div class="rtf-adjust-v2-textarea-wrap">
+                                <i class="bi bi-card-text"></i>
+                                <textarea name="reason"
+                                          id="reason"
+                                          rows="4"
+                                          maxlength="255"
+                                          required
+                                          placeholder="E.g. New supplier delivery, damaged packaging, physical stock count..."></textarea>
+                            </div>
+                            <small>Provide a short explanation for this stock movement. This will appear in stock history.</small>
+                        </div>
+                    </div>
+                    <!-- FORM ACTIONS -->
+                    <div class="rtf-adjust-v2-actions">
+                        <a href="{% url 'inventory_dashboard' %}" class="rtf-adjust-v2-cancel">Cancel</a>
+                        <button type="submit" class="rtf-adjust-v2-submit">
+                            <i class="bi bi-check2-circle"></i>
+                            Save Stock Adjustment
+                        </button>
+                    </div>
+                </form>
+            </section>
+            <!-- INFORMATION NOTE -->
+            <div class="rtf-adjust-v2-note">
+                <i class="bi bi-info-circle"></i>
+                <p>
+                    Every saved adjustment is recorded in Stock Movement History,
+                    including the quantity change, previous stock, new stock and user.
+                </p>
+            </div>
+        </div>
+    </main>
+{% endblock %}

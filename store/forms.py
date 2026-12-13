@@ -2,7 +2,7 @@
 from django.contrib.auth.models import User
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm, PasswordChangeForm
 from django import forms
-from .models import Profile
+from .models import Profile, Product
 
 
 class UserInfoForm(forms.ModelForm):
@@ -152,3 +152,91 @@ class ChangePasswordForm(PasswordChangeForm):
             'placeholder': 'Confirm New Password'
         })
     )
+
+    # ==========================================
+# PRODUCT MANAGEMENT FORM
+# ==========================================
+
+class ProductForm(forms.ModelForm):
+
+    class Meta:
+        model = Product
+
+        fields = [
+            'name',
+            'category',
+            'description',
+            'price',
+            'is_sale',
+            'sale_price',
+            'image',
+            'track_inventory',
+            'stock_quantity',
+            'low_stock_threshold',
+        ]
+
+        widgets = {
+            'name': forms.TextInput(attrs={
+                'class': 'form-control',
+                'placeholder': 'Enter product name',
+            }),
+
+            'category': forms.Select(attrs={
+                'class': 'form-control',
+            }),
+
+            'description': forms.Textarea(attrs={
+                'class': 'form-control',
+                'rows': 4,
+                'placeholder': 'Describe this product...',
+            }),
+
+            'price': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'step': '0.01',
+                'min': '0',
+                'placeholder': 'Regular selling price',
+            }),
+
+            'sale_price': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'step': '0.01',
+                'min': '0',
+                'placeholder': 'Discounted selling price',
+            }),
+
+            'image': forms.ClearableFileInput(attrs={
+                'class': 'form-control',
+            }),
+
+            'is_sale': forms.CheckboxInput(attrs={
+                'class': 'form-check-input',
+            }),
+
+            'track_inventory': forms.CheckboxInput(attrs={
+                'class': 'form-check-input',
+            }),
+
+            'stock_quantity': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'min': '0',
+            }),
+
+            'low_stock_threshold': forms.NumberInput(attrs={
+                'class': 'form-control',
+                'min': '0',
+            }),
+        }
+
+        labels = {
+            'name': 'Product Name',
+            'category': 'Product Category',
+            'description': 'Product Description',
+            'price': 'Regular Price (KSh)',
+            'is_sale': 'Product On Sale',
+            'sale_price': 'Sale Price (KSh)',
+            'image': 'Product Image',
+            'track_inventory': 'Enable Inventory Tracking',
+            'stock_quantity': 'Available Stock',
+            'low_stock_threshold': 'Low Stock Alert Threshold',
+        }

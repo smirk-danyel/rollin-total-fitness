@@ -151,6 +151,33 @@
                     {% if product.is_sale and product.sale_price > 0 %}
                       <span class="catalog-sale-badge">SALE</span>
                     {% endif %}
+                    {% if user.is_authenticated %}
+                      {% if product.id in wishlist_product_ids %}
+                        <form method="post"
+                              action="{% url 'wishlist_remove' product.id %}"
+                              class="catalog-wishlist-form">
+                          {% csrf_token %}
+                          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                          <button type="submit"
+                                  class="catalog-wishlist-button active"
+                                  aria-label="Remove {{ product.name }} from wishlist">
+                            <i class="bi bi-heart-fill"></i>
+                          </button>
+                        </form>
+                      {% else %}
+                        <form method="post"
+                              action="{% url 'wishlist_add' product.id %}"
+                              class="catalog-wishlist-form">
+                          {% csrf_token %}
+                          <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                          <button type="submit"
+                                  class="catalog-wishlist-button"
+                                  aria-label="Add {{ product.name }} to wishlist">
+                            <i class="bi bi-heart"></i>
+                          </button>
+                        </form>
+                      {% endif %}
+                    {% endif %}
                     <!-- IMAGE -->
                     <a href="{% url 'product' product.id %}" class="catalog-product-image">
                       {% if product.image %}

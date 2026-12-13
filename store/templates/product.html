@@ -27,6 +27,40 @@
         <div class="rtf-detail-info">
           <span class="rtf-detail-category">{{ product.category.name }}</span>
           <h1 class="rtf-detail-name">{{ product.name }}</h1>
+          {% if user.is_authenticated %}
+            {% if product.id in wishlist_product_ids %}
+              <form method="post"
+                    action="{% url 'wishlist_remove' product.id %}"
+                    class="rtf-detail-wishlist-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit"
+                        class="rtf-detail-wishlist-button active"
+                        aria-label="Remove {{ product.name }} from wishlist">
+                  <i class="bi bi-heart-fill"></i>
+                  Remove from Wishlist
+                </button>
+              </form>
+            {% else %}
+              <form method="post"
+                    action="{% url 'wishlist_add' product.id %}"
+                    class="rtf-detail-wishlist-form">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                <button type="submit"
+                        class="rtf-detail-wishlist-button"
+                        aria-label="Add {{ product.name }} to wishlist">
+                  <i class="bi bi-heart"></i>
+                  Add to Wishlist
+                </button>
+              </form>
+            {% endif %}
+          {% else %}
+            <a href="{% url 'login' %}" class="rtf-detail-wishlist-button">
+              <i class="bi bi-heart"></i>
+              Log in to save
+            </a>
+          {% endif %}
           <div class="rtf-detail-pricing">
             {% if product.is_sale and product.sale_price > 0 %}
               <span class="rtf-detail-old-price">KSh {{ product.price|floatformat:0 }}</span>

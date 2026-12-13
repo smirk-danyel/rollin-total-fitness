@@ -1,87 +1,186 @@
-{% extends "admin/base_site.html" %} {% block content %}
-<div class="rtf-dashboard">
-  <!-- Dashboard heading -->
-  <div class="rtf-dashboard-heading">
-    <div>
-      <span class="rtf-eyebrow">ROLLIN TOTAL FITNESS</span>
-      <h1>Overview</h1>
-      <p>Welcome to your store management dashboard.</p>
-    </div>
-
-    <a href="{% url 'home' %}" class="rtf-store-link"> View Store </a>
-  </div>
-
-  <!-- Statistics -->
-  <div class="rtf-stats-grid">
-    <a href="{% url 'admin:store_product_changelist' %}" class="rtf-stat-card">
-      <span class="rtf-stat-icon">P</span>
-      <span class="rtf-stat-label">Total Products</span>
-      <strong>{{ dashboard_stats.total_products|default:0 }}</strong>
-      <span class="rtf-stat-footer">Manage products →</span>
-    </a>
-
-    <a href="{% url 'admin:store_order_changelist' %}" class="rtf-stat-card">
-      <span class="rtf-stat-icon">O</span>
-      <span class="rtf-stat-label">Total Orders</span>
-      <strong>{{ dashboard_stats.total_orders|default:0 }}</strong>
-      <span class="rtf-stat-footer">Manage orders →</span>
-    </a>
-
-    <a href="{% url 'admin:store_customer_changelist' %}" class="rtf-stat-card">
-      <span class="rtf-stat-icon">C</span>
-      <span class="rtf-stat-label">Total Customers</span>
-      <strong>{{ dashboard_stats.total_customers|default:0 }}</strong>
-      <span class="rtf-stat-footer">Manage customers →</span>
-    </a>
-
-    <a href="{% url 'admin:store_category_changelist' %}" class="rtf-stat-card">
-      <span class="rtf-stat-icon">#</span>
-      <span class="rtf-stat-label">Total Categories</span>
-      <strong>{{ dashboard_stats.total_categories|default:0 }}</strong>
-      <span class="rtf-stat-footer">Manage categories →</span>
-    </a>
-  </div>
-
-  <!-- Sales analytics -->
-  <section class="rtf-dashboard-panel">
-    <div class="rtf-panel-heading">
+{% extends "admin/base_site.html" %}
+{% block content %}
+  <div class="rtf-admin-v2">
+    <!-- PAGE HEADER -->
+    <header class="rtf-admin-v2-header">
       <div>
-        <h2>Sales Analytics</h2>
-        <p>Store performance overview</p>
+        <span class="rtf-admin-v2-eyebrow">ROLLIN TOTAL FITNESS / MANAGEMENT</span>
+        <h1>Dashboard Overview</h1>
+        <p>Monitor your store, manage operations and keep everything running smoothly.</p>
       </div>
-      <span class="rtf-coming-soon">Coming soon</span>
-    </div>
-
-    <div class="rtf-analytics-placeholder">
-      <div class="rtf-placeholder-icon">↗</div>
-      <h3>Sales analytics will appear here</h3>
-      <p>
-        Once checkout and payment tracking are implemented, you'll be able to
-        monitor revenue and sales performance.
-      </p>
-    </div>
-  </section>
-
-  <!-- Quick management -->
-  <section class="rtf-dashboard-panel">
-    <div class="rtf-panel-heading">
-      <div>
-        <h2>Quick Management</h2>
-        <p>Access your store operations</p>
-      </div>
-    </div>
-
-    <div class="rtf-quick-links">
-      <a href="{% url 'admin:store_product_add' %}"> + Add New Product </a>
-
-      <a href="{% url 'admin:store_category_add' %}"> + Add New Category </a>
-
-      <a href="{% url 'admin:store_order_changelist' %}"> View Orders → </a>
-
-      <a href="{% url 'admin:store_customer_changelist' %}">
-        View Customers →
+      <a href="{% url 'home' %}" class="rtf-admin-v2-store-button">
+        View Online Store <span>→</span>
       </a>
-    </div>
-  </section>
-</div>
+    </header>
+    <!-- STORE STATISTICS -->
+    <section class="rtf-admin-v2-section">
+      <div class="rtf-admin-v2-section-heading">
+        <div>
+          <h2>Store Overview</h2>
+          <p>Your store's key figures at a glance.</p>
+        </div>
+        <span class="rtf-admin-v2-live">DATABASE OVERVIEW</span>
+      </div>
+      <div class="rtf-admin-v2-stats">
+        <a href="{% url 'admin:store_product_changelist' %}"
+           class="rtf-admin-v2-stat">
+          <div class="rtf-admin-v2-stat-top">
+            <span class="rtf-admin-v2-stat-icon">P</span>
+            <span class="rtf-admin-v2-stat-label">CATALOGUE</span>
+          </div>
+          <strong>{{ dashboard_stats.total_products|default:0 }}</strong>
+          <span class="rtf-admin-v2-stat-name">Total Products</span>
+          <span class="rtf-admin-v2-stat-footer">
+            Manage products <span>→</span>
+          </span>
+        </a>
+        <a href="{% url 'admin:store_order_changelist' %}"
+           class="rtf-admin-v2-stat">
+          <div class="rtf-admin-v2-stat-top">
+            <span class="rtf-admin-v2-stat-icon">O</span>
+            <span class="rtf-admin-v2-stat-label">SALES</span>
+          </div>
+          <strong>{{ dashboard_stats.total_orders|default:0 }}</strong>
+          <span class="rtf-admin-v2-stat-name">Total Orders</span>
+          <span class="rtf-admin-v2-stat-footer">
+            Manage orders <span>→</span>
+          </span>
+        </a>
+        <a href="{% url 'admin:auth_user_changelist' %}?is_staff__exact=0&amp;is_superuser__exact=0"
+           class="rtf-admin-v2-stat">
+          <div class="rtf-admin-v2-stat-top">
+            <span class="rtf-admin-v2-stat-icon">C</span>
+            <span class="rtf-admin-v2-stat-label">COMMUNITY</span>
+          </div>
+          <strong>{{ dashboard_stats.total_customers|default:0 }}</strong>
+          <span class="rtf-admin-v2-stat-name">Registered Customers</span>
+          <span class="rtf-admin-v2-stat-footer">
+            Manage customers <span>→</span>
+          </span>
+        </a>
+        <a href="{% url 'admin:store_category_changelist' %}"
+           class="rtf-admin-v2-stat">
+          <div class="rtf-admin-v2-stat-top">
+            <span class="rtf-admin-v2-stat-icon">#</span>
+            <span class="rtf-admin-v2-stat-label">ORGANISATION</span>
+          </div>
+          <strong>{{ dashboard_stats.total_categories|default:0 }}</strong>
+          <span class="rtf-admin-v2-stat-name">Product Categories</span>
+          <span class="rtf-admin-v2-stat-footer">
+            Manage categories <span>→</span>
+          </span>
+        </a>
+      </div>
+    </section>
+    <!-- INVENTORY OVERVIEW -->
+    <section class="rtf-admin-v2-section">
+      <div class="rtf-admin-v2-section-heading">
+        <div>
+          <h2>Inventory Overview</h2>
+          <p>Monitor stock availability and identify products requiring attention.</p>
+        </div>
+        <a href="{% url 'inventory_dashboard' %}"
+           class="rtf-admin-v2-section-link">
+          Open Inventory <span>→</span>
+        </a>
+      </div>
+      <div class="rtf-admin-v2-inventory">
+        <a href="{% url 'inventory_dashboard' %}"
+           class="rtf-admin-v2-inventory-card">
+          <span class="rtf-admin-v2-inventory-icon">I</span>
+          <div>
+            <small>INVENTORY TRACKING</small>
+            <strong>{{ dashboard_stats.tracked_products|default:0 }}</strong>
+            <span>Tracked Products</span>
+          </div>
+          <span class="rtf-admin-v2-card-arrow">→</span>
+        </a>
+        <a href="{% url 'inventory_dashboard' %}?status=low"
+           class="rtf-admin-v2-inventory-card warning">
+          <span class="rtf-admin-v2-inventory-icon">!</span>
+          <div>
+            <small>STOCK ALERT</small>
+            <strong>{{ dashboard_stats.low_stock_products|default:0 }}</strong>
+            <span>Low Stock Products</span>
+          </div>
+          <span class="rtf-admin-v2-card-arrow">→</span>
+        </a>
+        <a href="{% url 'inventory_dashboard' %}?status=out"
+           class="rtf-admin-v2-inventory-card danger">
+          <span class="rtf-admin-v2-inventory-icon">0</span>
+          <div>
+            <small>AVAILABILITY ALERT</small>
+            <strong>{{ dashboard_stats.out_of_stock_products|default:0 }}</strong>
+            <span>Out of Stock</span>
+          </div>
+          <span class="rtf-admin-v2-card-arrow">→</span>
+        </a>
+      </div>
+    </section>
+    <!-- MANAGEMENT WORKSPACE -->
+    <section class="rtf-admin-v2-bottom-grid">
+      <!-- SALES ANALYTICS -->
+      <div class="rtf-admin-v2-panel">
+        <div class="rtf-admin-v2-panel-heading">
+          <div>
+            <h2>Sales Analytics</h2>
+            <p>Store performance overview</p>
+          </div>
+          <span class="rtf-admin-v2-coming-soon">COMING SOON</span>
+        </div>
+        <div class="rtf-admin-v2-analytics">
+          <div class="rtf-admin-v2-analytics-icon">
+            <span>↗</span>
+          </div>
+          <h3>Sales reporting is coming</h3>
+          <p>
+            Once checkout and payment tracking are connected,
+            this space can display revenue, sales trends and
+            order performance.
+          </p>
+        </div>
+      </div>
+      <!-- QUICK MANAGEMENT -->
+      <div class="rtf-admin-v2-panel">
+        <div class="rtf-admin-v2-panel-heading">
+          <div>
+            <h2>Quick Management</h2>
+            <p>Shortcuts to essential store operations.</p>
+          </div>
+        </div>
+        <div class="rtf-admin-v2-quick-links">
+          <a href="{% url 'admin:store_product_add' %}">
+            <span class="rtf-admin-v2-quick-icon">+</span>
+            <span>Add New Product</span>
+            <strong>→</strong>
+          </a>
+          <a href="{% url 'admin:store_category_add' %}">
+            <span class="rtf-admin-v2-quick-icon">#</span>
+            <span>Add New Category</span>
+            <strong>→</strong>
+          </a>
+          <a href="{% url 'admin:store_order_changelist' %}">
+            <span class="rtf-admin-v2-quick-icon">O</span>
+            <span>View Orders</span>
+            <strong>→</strong>
+          </a>
+          <a href="{% url 'admin:auth_user_changelist' %}?is_staff__exact=0&amp;is_superuser__exact=0">
+            <span class="rtf-admin-v2-quick-icon">C</span>
+            <span>Manage Customers</span>
+            <strong>→</strong>
+          </a>
+          <a href="{% url 'inventory_dashboard' %}">
+            <span class="rtf-admin-v2-quick-icon">I</span>
+            <span>Manage Inventory</span>
+            <strong>→</strong>
+          </a>
+          <a href="{% url 'admin:store_stockmovement_changelist' %}">
+            <span class="rtf-admin-v2-quick-icon">H</span>
+            <span>Stock Movement History</span>
+            <strong>→</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
 {% endblock %}

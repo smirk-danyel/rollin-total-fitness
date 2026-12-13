@@ -60,11 +60,65 @@ class Product(models.Model):
     # Add sale stuff
     is_sale = models.BooleanField(default=False)
     sale_price = models.DecimalField(default=0, decimal_places=2, max_digits=6)
+    # Inventory management
+    track_inventory = models.BooleanField(default=False)
+
+    stock_quantity = models.PositiveIntegerField(default=0)
+
+    low_stock_threshold = models.PositiveIntegerField(default=5)
 
     def __str__(self):
             return self.name
 
 
+# Inventory stock movement history
+class StockMovement(models.Model):
+
+    MOVEMENT_TYPES = [
+        ('RESTOCK', 'Restock'),
+        ('SALE', 'Sale'),
+        ('ADJUSTMENT', 'Stock Adjustment'),
+        ('RETURN', 'Customer Return'),
+        ('DAMAGE', 'Damaged Stock'),
+    ]
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.PROTECT,
+        related_name='stock_movements'
+    )
+
+    movement_type = models.CharField(
+        max_length=20,
+        choices=MOVEMENT_TYPES,
+        default='ADJUSTMENT'
+    )
+
+    # Positive values add stock; negative values remove stock.
+    quantity_change = models.IntegerField()
+
+    stock_before = models.PositiveIntegerField()
+    stock_after = models.PositiveIntegerField()
+
+    reason = models.CharField(max_length=255)
+
+    created_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='stock_movements'
+    )
+
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at']
+        verbose_name = 'Stock Movement'
+        verbose_name_plural = 'Stock Movements'
+
+    def __str__(self):
+        return f"{self.product.name} - {self.get_movement_type_display()}"
 
 # Customer orders
 class Order(models.Model):
@@ -78,3 +132,33 @@ class Order(models.Model):
 
     def __str__(self):
         return f"{self.product.name} - {self.customer}"
+
+
+
+# Customer Wishlist
+class WishlistItem(models.Model):
+    user = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name='wishlist_items'
+    )
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.CASCADE,
+        related_name='wishlisted_by'
+    )
+
+    added_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-added_at']
+        constraints = [
+            models.UniqueConstraint(
+                fields=['user', 'product'],
+                name='unique_user_wishlist_product'
+            )
+        ]
+
+    def __str__(self):
+        return f"{self.user.username} - {self.product.name}"

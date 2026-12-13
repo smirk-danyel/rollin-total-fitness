@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+{% block title %}My Wishlist | Rollin Total Fitness{% endblock %}
+{% block meta_description %}
+    View your saved fitness supplements and products at Rollin Total Fitness.
+{% endblock %}
+{% block content %}
+    <main class="wishlist-page">
+        <div class="wishlist-shell">
+            <!-- WISHLIST HEADER -->
+            <section class="wishlist-heading">
+                <div>
+                    <span class="wishlist-eyebrow">YOUR COLLECTION</span>
+                    <h1>My Wishlist</h1>
+                    <p>
+                        {{ wishlist_items|length }}
+                        saved product{{ wishlist_items|length|pluralize }}
+                    </p>
+                </div>
+            </section>
+            {% if wishlist_items %}
+                <!-- SAVED PRODUCTS -->
+                <section class="wishlist-grid">
+                    {% for item in wishlist_items %}
+                        <article class="wishlist-card">
+                            <!-- PRODUCT IMAGE -->
+                            <a href="{% url 'product' item.product.id %}" class="wishlist-image">
+                                {% if item.product.is_sale and item.product.sale_price > 0 %}
+                                    <span class="wishlist-sale-badge">SALE</span>
+                                {% endif %}
+                                {% if item.product.image %}
+                                    <img src="{{ item.product.image.url }}"
+                                         alt="{{ item.product.name }}"
+                                         loading="lazy">
+                                {% else %}
+                                    <i class="bi bi-image"></i>
+                                {% endif %}
+                            </a>
+                            <!-- PRODUCT DETAILS -->
+                            <div class="wishlist-info">
+                                <p class="wishlist-category">{{ item.product.category.name }}</p>
+                                <h3>{{ item.product.name }}</h3>
+                                <!-- PRICING -->
+                                <div class="wishlist-bottom">
+                                    <div class="wishlist-pricing">
+                                        {% if item.product.is_sale and item.product.sale_price > 0 %}
+                                            <span class="wishlist-old-price">
+                                                KSh {{ item.product.price|floatformat:0 }}
+                                            </span>
+                                            <strong>KSh {{ item.product.sale_price|floatformat:0 }}</strong>
+                                        {% else %}
+                                            <strong>KSh {{ item.product.price|floatformat:0 }}</strong>
+                                        {% endif %}
+                                    </div>
+                                    <!-- PRODUCT ACTIONS -->
+                                    <div class="wishlist-actions">
+                                        <!-- REMOVE FROM WISHLIST -->
+                                        <form method="post" action="{% url 'wishlist_remove' item.product.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit"
+                                                    class="wishlist-heart-button"
+                                                    aria-label="Remove {{ item.product.name }} from wishlist"
+                                                    title="Remove from wishlist">
+                                                <i class="bi bi-heart-fill"></i>
+                                            </button>
+                                        </form>
+                                        <!-- ADD TO CART -->
+                                        <form method="post"
+                                              action="{% url 'cart_add' %}"
+                                              class="wishlist-cart-form">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="product_id" value="{{ item.product.id }}">
+                                            <input type="hidden" name="quantity" value="1">
+                                            <input type="hidden" name="action" value="post">
+                                            <button type="submit"
+                                                    class="wishlist-cart-button"
+                                                    aria-label="Add {{ item.product.name }} to cart"
+                                                    title="Add to cart">
+                                                <i class="bi bi-bag-plus"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                                <!-- ACTION FEEDBACK -->
+                                <p class="wishlist-action-message" aria-live="polite"></p>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </section>
+            {% else %}
+                <!-- EMPTY WISHLIST -->
+                <section class="wishlist-empty">
+                    <i class="bi bi-heart"></i>
+                    <h2>Your wishlist is empty</h2>
+                    <p>
+                        You haven't saved any products yet.
+                        Explore our collection and save products
+                        you'd love to come back to.
+                    </p>
+                    <a href="{% url 'category_summary' %}" class="wishlist-shop-button">
+                        Explore Products
+                        <i class="bi bi-arrow-right"></i>
+                    </a>
+                </section>
+            {% endif %}
+        </div>
+    </main>
+    <!-- ADD TO CART INTERACTION -->
+    <script>
+document.querySelectorAll(".wishlist-cart-form").forEach(form => {
+
+    form.addEventListener("submit", async function(e) {
+
+        e.preventDefault();
+
+        const button = form.querySelector("button");
+        const message = form.closest(".wishlist-card")
+                            .querySelector(".wishlist-action-message");
+
+        const originalIcon = button.innerHTML;
+
+        button.disabled = true;
+        button.innerHTML = '<i class="bi bi-hourglass-split"></i>';
+
+        try {
+
+            const response = await fetch(form.action, {
+                method: "POST",
+                body: new FormData(form),
+                headers: {
+                    "X-Requested-With": "XMLHttpRequest"
+                }
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to add product to cart.");
+            }
+
+            const data = await response.json();
+
+            const cartQuantity = document.getElementById("cart_quantity");
+
+            if (cartQuantity) {
+                cartQuantity.textContent = data.qty;
+            }
+
+            message.textContent = "Added to cart successfully.";
+            message.classList.add("success");
+
+            button.innerHTML = '<i class="bi bi-check-lg"></i>';
+
+        } catch (error) {
+
+            message.textContent = "Unable to add product. Please try again.";
+            message.classList.add("error");
+
+            button.innerHTML = originalIcon;
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
+});
+    </script>
+{% endblock %}

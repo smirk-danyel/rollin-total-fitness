@@ -1,0 +1,322 @@
+{% extends "base.html" %}
+{% block title %}Inventory | Rollin Total Fitness{% endblock %}
+{% block content %}
+    <main class="rtf-inv-v2">
+        <div class="rtf-inv-main">
+            <!-- PAGE HEADING -->
+            <section class="rtf-inv-heading">
+                <div>
+                    <h1>Product Inventory</h1>
+                    <p>Manage products, monitor stock levels and keep your store organised.</p>
+                </div>
+                <div class="rtf-inv-heading-actions">
+                    <a href="{% url 'management_product_add' %}" class="rtf-inv-add-button">
+                        <i class="bi bi-plus-lg"></i> Add Product
+                    </a>
+                    <a href="{% url 'management_stock_history' %}"
+                       class="rtf-inv-outline-button">
+                        <i class="bi bi-clock-history"></i> Stock History
+                    </a>
+                </div>
+            </section>
+            <!-- SUMMARY CARDS -->
+            <section class="rtf-inv-summary">
+                <article class="rtf-inv-summary-card">
+                    <div>
+                        <small>Total Products</small>
+                        <strong>{{ total_products }}</strong>
+                        <span>Products in catalogue</span>
+                    </div>
+                </article>
+                <article class="rtf-inv-summary-card">
+                    <div>
+                        <small>Tracked Products</small>
+                        <strong>{{ tracked_products }}</strong>
+                        <span>Inventory enabled</span>
+                    </div>
+                </article>
+                <article class="rtf-inv-summary-card warning">
+                    <div>
+                        <small>Low Stock</small>
+                        <strong>{{ low_stock_count }}</strong>
+                        <span>Reorder attention needed</span>
+                    </div>
+                </article>
+                <article class="rtf-inv-summary-card danger">
+                    <div>
+                        <small>Out of Stock</small>
+                        <strong>{{ out_of_stock_count }}</strong>
+                        <span>Zero available units</span>
+                    </div>
+                </article>
+            </section>
+            <!-- INVENTORY WORKSPACE -->
+            <section class="rtf-inv-workspace">
+                <!-- FILTER SIDEBAR -->
+                <aside class="rtf-inv-sidebar">
+                    <div class="rtf-inv-sidebar-heading">
+                        <h2><i class="bi bi-sliders"></i> Filters</h2>
+                        <a href="{% url 'inventory_dashboard' %}">Reset</a>
+                    </div>
+                    <form method="get" class="rtf-inv-filter-form">
+                        <!-- PRODUCT STATUS -->
+                        <div class="rtf-inv-filter-group">
+                            <label>PRODUCT STATUS</label>
+                            <div class="rtf-inv-status-options">
+                                <button type="submit"
+                                        name="status"
+                                        value="all"
+                                        class="{% if selected_status == 'all' %}selected{% endif %}">
+                                    All Products
+                                    <span>{{ total_products }}</span>
+                                </button>
+                                <button type="submit"
+                                        name="status"
+                                        value="healthy"
+                                        class="{% if selected_status == 'healthy' %}selected{% endif %}">
+                                    In Stock
+                                    <span>{{ tracked_products }}</span>
+                                </button>
+                                <button type="submit"
+                                        name="status"
+                                        value="low"
+                                        class="{% if selected_status == 'low' %}selected{% endif %}">
+                                    Low Stock
+                                    <span>{{ low_stock_count }}</span>
+                                </button>
+                                <button type="submit"
+                                        name="status"
+                                        value="out"
+                                        class="{% if selected_status == 'out' %}selected{% endif %}">
+                                    Out of Stock
+                                    <span>{{ out_of_stock_count }}</span>
+                                </button>
+                                <button type="submit"
+                                        name="status"
+                                        value="untracked"
+                                        class="{% if selected_status == 'untracked' %}selected{% endif %}">
+                                    Untracked
+                                    <span>{{ untracked_count }}</span>
+                                </button>
+                            </div>
+                        </div>
+                        <!-- CATEGORY -->
+                        <div class="rtf-inv-filter-group">
+                            <label for="inventory-category">CATEGORY</label>
+                            <select name="category" id="inventory-category" class="rtf-inv-select">
+                                <option value="">All Categories</option>
+                                {% for category in categories %}
+                                    <option value="{{ category.id }}"
+                                            {% if selected_category == category.id|stringformat:"s" %}selected{% endif %}>
+                                        {{ category.name }}
+                                    </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <!-- SEARCH -->
+                        <div class="rtf-inv-filter-group">
+                            <label for="sidebar-search">PRODUCT SEARCH</label>
+                            <input type="search"
+                                   name="q"
+                                   id="sidebar-search"
+                                   value="{{ search_query }}"
+                                   placeholder="Product name...">
+                        </div>
+                        <button type="submit" class="rtf-inv-apply-filter">
+                            Apply Filters <i class="bi bi-arrow-right"></i>
+                        </button>
+                        <a href="{% url 'inventory_dashboard' %}" class="rtf-inv-clear-filter">Clear all filters</a>
+                    </form>
+                    <!-- INVENTORY SHORTCUTS -->
+                    <div class="rtf-inv-sidebar-shortcuts">
+                        <span>QUICK ACCESS</span>
+                        <a href="{% url 'management_product_add' %}">
+                            <i class="bi bi-plus-circle"></i>
+                            Add New Product
+                        </a>
+                        <a href="{% url 'management_stock_history' %}">
+                            <i class="bi bi-clock-history"></i>
+                            Movement History
+                        </a>
+                        <a href="{% url 'admin:index' %}">
+                            <i class="bi bi-grid"></i>
+                            Admin Dashboard
+                        </a>
+                    </div>
+                </aside>
+                <!-- PRODUCT AREA -->
+                <div class="rtf-inv-products-area">
+                    <div class="rtf-inv-products-toolbar">
+                        <div>
+                            <h2>Products</h2>
+                            <p>{{ products|length }} products matching your filters</p>
+                        </div>
+                        <form method="get" class="rtf-inv-search-bar">
+                            {% if selected_category %}
+                                <input type="hidden" name="category" value="{{ selected_category }}">
+                            {% endif %}
+                            {% if selected_status %}
+                                <input type="hidden" name="status" value="{{ selected_status }}">
+                            {% endif %}
+                            <i class="bi bi-search"></i>
+                            <input type="search"
+                                   name="q"
+                                   value="{{ search_query }}"
+                                   placeholder="Search products...">
+                            <button type="submit">Search</button>
+                        </form>
+                    </div>
+                    <!-- PRODUCT GRID -->
+                    <div class="rtf-inv-product-grid">
+                        {% for product in products %}
+                            <article class="rtf-inv-product-card">
+                                <div class="rtf-inv-product-image">
+                                    {% if product.image %}
+                                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                                    {% else %}
+                                        <div class="rtf-inv-no-image">
+                                            <i class="bi bi-image"></i>
+                                            <span>No product image</span>
+                                        </div>
+                                    {% endif %}
+                                    <span class="rtf-inv-product-id">SKU #{{ product.id }}</span>
+                                    <a href="{% url 'management_product_edit' product.id %}"
+                                       class="rtf-inv-product-menu"
+                                       title="Edit product">
+                                        <i class="bi bi-three-dots"></i>
+                                    </a>
+                                </div>
+                                <div class="rtf-inv-product-info">
+                                    <div class="rtf-inv-product-title">
+                                        <h3>{{ product.name }}</h3>
+                                        <p>{{ product.category.name }}</p>
+                                    </div>
+                                    <div class="rtf-inv-product-stock">
+                                        {% if not product.track_inventory %}
+                                            <span class="rtf-inv-stock-icon neutral">
+                                                <i class="bi bi-box"></i>
+                                            </span>
+                                            <span>Inventory not tracked</span>
+                                        {% elif product.stock_quantity == 0 %}
+                                            <span class="rtf-inv-stock-icon danger">
+                                                <i class="bi bi-x-circle"></i>
+                                            </span>
+                                            <strong>0 units available</strong>
+                                            <span class="rtf-inv-badge danger">Out of stock</span>
+                                        {% elif product.stock_quantity <= product.low_stock_threshold %}
+                                            <span class="rtf-inv-stock-icon warning">
+                                                <i class="bi bi-box-seam"></i>
+                                            </span>
+                                            <strong>{{ product.stock_quantity }} units in stock</strong>
+                                            <span class="rtf-inv-badge warning">Low stock</span>
+                                        {% else %}
+                                            <span class="rtf-inv-stock-icon success">
+                                                <i class="bi bi-box-seam"></i>
+                                            </span>
+                                            <strong>{{ product.stock_quantity }} units in stock</strong>
+                                            <span class="rtf-inv-badge success">In stock</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="rtf-inv-product-pricing">
+                                        <div>
+                                            <small>RETAIL PRICE</small>
+                                            {% if product.is_sale %}
+                                                <strong>KSh {{ product.sale_price|floatformat:2 }}</strong>
+                                                <del>KSh {{ product.price|floatformat:2 }}</del>
+                                            {% else %}
+                                                <strong>KSh {{ product.price|floatformat:2 }}</strong>
+                                            {% endif %}
+                                        </div>
+                                        <div>
+                                            <small>REORDER LEVEL</small>
+                                            {% if product.track_inventory %}
+                                                <strong>{{ product.low_stock_threshold }} units</strong>
+                                            {% else %}
+                                                <strong>—</strong>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    <div class="rtf-inv-product-actions">
+                                        {% if product.track_inventory %}
+                                            <a href="{% url 'inventory_adjust' product.id %}">
+                                                <i class="bi bi-sliders"></i>
+                                                Adjust Stock
+                                            </a>
+                                        {% else %}
+                                            <a href="{% url 'management_product_edit' product.id %}">
+                                                <i class="bi bi-toggle-on"></i>
+                                                Enable Tracking
+                                            </a>
+                                        {% endif %}
+                                        <a href="{% url 'management_product_edit' product.id %}"
+                                           class="rtf-inv-edit-link"
+                                           title="Edit product">
+                                            <i class="bi bi-pencil-square"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </article>
+                        {% empty %}
+                            <div class="rtf-inv-empty">
+                                <i class="bi bi-search"></i>
+                                <h3>No products found</h3>
+                                <p>Try changing your search or filters.</p>
+                                <a href="{% url 'inventory_dashboard' %}">Reset Filters</a>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <!-- RECENT STOCK ACTIVITY -->
+                    <section class="rtf-inv-activity">
+                        <div class="rtf-inv-activity-heading">
+                            <div>
+                                <span class="rtf-inv-eyebrow">INVENTORY MONITORING</span>
+                                <h2>Recent Stock Activity</h2>
+                                <p>Latest recorded inventory movements.</p>
+                            </div>
+                            <a href="{% url 'management_stock_history' %}">
+                                View Full History
+                                <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="rtf-inv-activity-table-wrap">
+                            <table class="rtf-inv-activity-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Product</th>
+                                        <th>Movement</th>
+                                        <th>Change</th>
+                                        <th>Stock After</th>
+                                        <th>Recorded By</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for movement in recent_movements %}
+                                        <tr>
+                                            <td>{{ movement.created_at|date:"d M Y, H:i" }}</td>
+                                            <td>
+                                                <strong>{{ movement.product.name }}</strong>
+                                            </td>
+                                            <td>{{ movement.get_movement_type_display }}</td>
+                                            <td class="{% if movement.quantity_change > 0 %}positive{% else %}negative{% endif %}">
+                                                {% if movement.quantity_change > 0 %}+{% endif %}{{ movement.quantity_change }}
+                                            </td>
+                                            <td>{{ movement.stock_after }} units</td>
+                                            <td>{{ movement.created_by.username|default:"System" }}</td>
+                                        </tr>
+                                    {% empty %}
+                                        <tr>
+                                            <td colspan="6" class="rtf-inv-no-activity">
+                                                No stock movements recorded yet.
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+                </div>
+            </section>
+        </div>
+    </main>
+{% endblock %}

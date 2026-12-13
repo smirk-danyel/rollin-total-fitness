@@ -68,6 +68,7 @@ TEMPLATES = [
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
                 'store.context_processors.admin_dashboard_stats',
+                'store.context_processors.wishlist_context',
                 'cart.context_processors.cart',
             ],
         },

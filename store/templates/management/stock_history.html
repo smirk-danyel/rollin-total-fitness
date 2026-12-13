@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Stock History | Rollin Total Fitness{% endblock %}
+{% block content %}
+    <main class="rtf-inv-v2">
+        <div class="rtf-inv-main">
+            <section class="rtf-inv-heading">
+                <div>
+                    <h1>Stock Movement History</h1>
+                    <p>Review every recorded inventory addition, removal and adjustment.</p>
+                </div>
+                <a href="{% url 'inventory_dashboard' %}" class="rtf-inv-outline-button">
+                    <i class="bi bi-arrow-left"></i> Back to Inventory
+                </a>
+            </section>
+            <section class="rtf-inv-summary">
+                <article class="rtf-inv-summary-card">
+                    <div>
+                        <small>Total Movements</small>
+                        <strong>{{ total_movements }}</strong>
+                        <span>Recorded inventory activities</span>
+                    </div>
+                </article>
+            </section>
+            <section class="rtf-inv-activity">
+                <div class="rtf-inv-activity-heading">
+                    <div>
+                        <h2>Inventory Records</h2>
+                        <p>{{ movements|length }} matching records</p>
+                    </div>
+                </div>
+                <form method="get" class="rtf-inv-search-bar">
+                    <i class="bi bi-search"></i>
+                    <input type="search"
+                           name="q"
+                           value="{{ search_query }}"
+                           placeholder="Search product, reason or staff member...">
+                    <select name="type" class="rtf-inv-select">
+                        <option value="">All Movement Types</option>
+                        {% for value, label in movement_types %}
+                            <option value="{{ value }}"
+                                    {% if selected_type == value %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit">Filter</button>
+                    <a href="{% url 'management_stock_history' %}"
+                       class="rtf-inv-clear-filter">Reset</a>
+                </form>
+                <div class="rtf-inv-activity-table-wrap">
+                    <table class="rtf-inv-activity-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Product</th>
+                                <th>Movement</th>
+                                <th>Quantity Change</th>
+                                <th>Previous Stock</th>
+                                <th>New Stock</th>
+                                <th>Recorded By</th>
+                                <th>Reason</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for movement in movements %}
+                                <tr>
+                                    <td>{{ movement.created_at|date:"d M Y, H:i" }}</td>
+                                    <td>
+                                        <strong>{{ movement.product.name }}</strong>
+                                    </td>
+                                    <td>{{ movement.get_movement_type_display }}</td>
+                                    <td class="{% if movement.quantity_change > 0 %}positive{% else %}negative{% endif %}">
+                                        {% if movement.quantity_change > 0 %}+{% endif %}
+                                        {{ movement.quantity_change }}
+                                    </td>
+                                    <td>{{ movement.stock_before }}</td>
+                                    <td>{{ movement.stock_after }}</td>
+                                    <td>{{ movement.created_by.username|default:"System" }}</td>
+                                    <td>{{ movement.reason }}</td>
+                                </tr>
+                            {% empty %}
+                                <tr>
+                                    <td colspan="8" class="rtf-inv-no-activity">No stock movements found.</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+{% endblock %}
