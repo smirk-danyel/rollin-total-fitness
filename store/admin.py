@@ -8,6 +8,7 @@ from .models import (
     Customer,
     Product,
     Order,
+    OrderItem,
     Profile,
     StockMovement,
 )
@@ -167,30 +168,67 @@ class CustomerAdmin(admin.ModelAdmin):
 
 
 # ORDER MANAGEMENT
+
+class OrderItemInline(admin.TabularInline):
+    model = OrderItem
+    extra = 0
+    can_delete = False
+
+    fields = (
+        "product",
+        "product_name",
+        "quantity",
+        "unit_price",
+        "line_total",
+    )
+
+    readonly_fields = (
+        "product",
+        "product_name",
+        "quantity",
+        "unit_price",
+        "line_total",
+    )
+
+
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
 
     list_display = (
-        "product",
-        "customer",
-        "quantity",
-        "date",
+        "order_number",
+        "customer_name",
+        "phone",
+        "total",
         "status",
+        "payment_status",
+        "created_at",
     )
 
-    list_filter = ("status", "date")
+    list_filter = (
+        "status",
+        "payment_status",
+        "created_at",
+    )
 
     search_fields = (
-        "product__name",
-        "customer__first_name",
-        "customer__last_name",
+        "customer_name",
+        "email",
         "phone",
     )
 
-    list_editable = ("status",)
-    ordering = ("-date",)
-    date_hierarchy = "date"
+    readonly_fields = (
+        "subtotal",
+        "delivery_fee",
+        "total",
+        "created_at",
+        "updated_at",
+    )
 
+    inlines = (OrderItemInline,)
+
+    ordering = ("-created_at",)
+
+    date_hierarchy = "created_at"
 
 # PROFILE MANAGEMENT
 admin.site.register(Profile)

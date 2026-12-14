@@ -75,3 +75,8 @@ class Cart:
 
         self.session['session_key'] = self.cart
         self.session.modified = True
+
+    def clear(self):
+        self.cart = {}
+        self.session['session_key'] = {}
+        self.session.modified = True

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmation | Rollin Total Fitness{% endblock %}
+{% block content %}
+    <main class="rtf-checkout-page">
+        <div class="container">
+            <section class="rtf-order-success">
+                <div class="rtf-order-success-icon">
+                    <i class="bi bi-check-lg"></i>
+                </div>
+                <p class="rtf-checkout-eyebrow">ROLLIN TOTAL FITNESS</p>
+                <h1>Order Received</h1>
+                <p>
+                    Thank you for shopping with us. Your order has been
+                    received and is awaiting confirmation.
+                </p>
+                <div class="rtf-order-number">
+                    <span>Order Number</span>
+                    <strong>{{ order.order_number }}</strong>
+                </div>
+                <div class="rtf-order-status">
+                    <div>
+                        <span>Order Status</span>
+                        <strong>{{ order.get_status_display }}</strong>
+                    </div>
+                    <div>
+                        <span>Payment Status</span>
+                        <strong>{{ order.get_payment_status_display }}</strong>
+                    </div>
+                </div>
+                <div class="rtf-order-confirmation-items">
+                    <h2>Order Summary</h2>
+                    {% for item in order_items %}
+                        <div class="rtf-order-confirmation-item">
+                            <div>
+                                <strong>{{ item.product_name }}</strong>
+                                <span>Quantity: {{ item.quantity }}</span>
+                            </div>
+                            <strong>KSh {{ item.line_total|floatformat:2 }}</strong>
+                        </div>
+                    {% endfor %}
+                    <div class="rtf-checkout-total">
+                        <span>Products total</span>
+                        <strong>KSh {{ order.subtotal|floatformat:2 }}</strong>
+                    </div>
+                    <p class="rtf-checkout-summary-note">
+                        Delivery charges and payment arrangements will be
+                        confirmed separately.
+                    </p>
+                </div>
+                <a href="{% url 'home' %}" class="rtf-cart-checkout">
+                    Continue Shopping
+                    <i class="bi bi-arrow-right"></i>
+                </a>
+            </section>
+        </div>
+    </main>
+{% endblock %}

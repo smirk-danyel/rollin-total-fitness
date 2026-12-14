@@ -1,7 +1,10 @@
+from decimal import Decimal
+
 from django.db import models
-import datetime
 from django.contrib.auth.models import User
+from django.core.validators import MinValueValidator
 from django.db.models.signals import post_save
+from django.utils import timezone
 
 # Create customerprofile
 class Profile(models.Model):
@@ -120,18 +123,158 @@ class StockMovement(models.Model):
     def __str__(self):
         return f"{self.product.name} - {self.get_movement_type_display()}"
 
+
 # Customer orders
 class Order(models.Model):
-    product = models.ForeignKey(Product, on_delete=models.CASCADE)
-    customer = models.ForeignKey(Customer, on_delete=models.CASCADE)
-    quantity = models.IntegerField(default=1)
-    address = models.CharField(max_length=100, default='', blank=False)
-    phone = models.CharField(max_length=10, default='', blank=False)
-    date = models.DateField(default=datetime.datetime.today)
-    status = models.BooleanField(default=False)
+
+    STATUS_CHOICES = [
+        ('PENDING', 'Pending'),
+        ('CONFIRMED', 'Confirmed'),
+        ('PROCESSING', 'Processing'),
+        ('SHIPPED', 'Shipped'),
+        ('DELIVERED', 'Delivered'),
+        ('CANCELLED', 'Cancelled'),
+    ]
+
+    PAYMENT_STATUS_CHOICES = [
+        ('PENDING', 'Pending'),
+        ('PAID', 'Paid'),
+        ('FAILED', 'Failed'),
+        ('REFUNDED', 'Refunded'),
+    ]
+
+    # Registered customers can be linked to their account.
+    # Guest orders are also supported.
+    user = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name='orders'
+    )
+
+    # Customer details captured when the order is placed.
+    customer_name = models.CharField(max_length=100)
+    email = models.EmailField(max_length=100)
+    phone = models.CharField(max_length=20)
+
+    # Delivery information
+    address1 = models.CharField(max_length=150)
+    address2 = models.CharField(max_length=150, blank=True)
+    city = models.CharField(max_length=50)
+    county = models.CharField(max_length=50)
+    postcode = models.CharField(max_length=20, blank=True)
+    delivery_notes = models.TextField(blank=True)
+
+    # Financial details
+    subtotal = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
+
+    delivery_fee = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
+
+    total = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
+
+    # Order and payment tracking
+    status = models.CharField(
+        max_length=20,
+        choices=STATUS_CHOICES,
+        default='PENDING'
+    )
+
+    payment_status = models.CharField(
+        max_length=20,
+        choices=PAYMENT_STATUS_CHOICES,
+        default='PENDING'
+    )
+
+    payment_method = models.CharField(max_length=30, blank=True)
+    payment_reference = models.CharField(max_length=100, blank=True)
+
+    created_at = models.DateTimeField(
+        default=timezone.now,
+        editable=False
+    )
+
+    updated_at = models.DateTimeField(
+        default=timezone.now
+    )
+
+    @property
+    def order_number(self):
+        if self.pk:
+            return f"RTF-{self.pk:06d}"
+        return "New order"
+
+    def save(self, *args, **kwargs):
+        self.updated_at = timezone.now()
+        super().save(*args, **kwargs)
 
     def __str__(self):
-        return f"{self.product.name} - {self.customer}"
+        return f"{self.order_number} - {self.customer_name}"
+
+    class Meta:
+        ordering = ['-created_at']
+
+
+# Individual products belonging to an order
+class OrderItem(models.Model):
+
+    order = models.ForeignKey(
+        Order,
+        on_delete=models.CASCADE,
+        related_name='items'
+    )
+
+    product = models.ForeignKey(
+        Product,
+        on_delete=models.PROTECT,
+        related_name='order_items'
+    )
+
+    # Preserve the product name and price at purchase time.
+    product_name = models.CharField(max_length=100, blank=True)
+
+    quantity = models.PositiveIntegerField(
+        default=1,
+        validators=[MinValueValidator(1)]
+    )
+
+    unit_price = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
+
+    line_total = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal('0.00')
+    )
+
+    def save(self, *args, **kwargs):
+        if not self.product_name and self.product_id:
+            self.product_name = self.product.name
+
+        self.line_total = self.unit_price * self.quantity
+
+        super().save(*args, **kwargs)
+
+    def __str__(self):
+        return f"{self.product_name} x {self.quantity}"
+
+    class Meta:
+        ordering = ['id']
 
 
 
