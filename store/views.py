@@ -41,17 +41,14 @@ def get_wishlist_product_ids(user):
 
 
 def search(request):
-    searched = ""
+    searched = request.GET.get("searched", "").strip()
     search_results = Product.objects.none()
 
-    if request.method == "POST":
-        searched = request.POST.get("searched", "").strip()
-
-        if searched:
-            search_results = Product.objects.filter(
-                models.Q(name__icontains=searched)
-                | models.Q(category__name__icontains=searched)
-            ).distinct()
+    if searched:
+        search_results = Product.objects.filter(
+            models.Q(name__icontains=searched)
+            | models.Q(category__name__icontains=searched)
+        ).distinct()
 
     hero_product = (
         Product.objects.filter(name__iexact="Mutant Mass Extreme")

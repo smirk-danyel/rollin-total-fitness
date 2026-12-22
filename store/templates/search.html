@@ -20,8 +20,7 @@
                             and find products that support your training routine.
                         </p>
                         <!-- SEARCH FORM -->
-                        <form method="post" action="{% url 'search' %}" class="search-form">
-                            {% csrf_token %}
+                       <form method="get" action="{% url 'search' %}" class="search-form">
                             <label for="product-search" class="visually-hidden">Search for products</label>
                             <div class="search-input-wrapper">
                                 <i class="bi bi-search"></i>
@@ -58,55 +57,97 @@
                 </div>
             </div>
         </section>
-        {% if searched %}
+                     {% if searched %}
             <section class="search-results-section">
                 <div class="container px-4 px-lg-5">
+
                     <div class="search-results-heading">
                         <div>
                             <p class="search-results-eyebrow">YOUR SEARCH</p>
                             <h2>Matching products</h2>
                         </div>
-                        <span class="search-results-count">
-                            {{ search_results|length }}
-                            result{{ search_results|length|pluralize }}
-                        </span>
-                    </div>
-                    {% if search_results %}
-                        <div class="row gx-4 gy-4 row-cols-2 row-cols-md-3 row-cols-xl-4">
-                            {% for product in search_results %}
-                                <div class="col">
-                                    <article class="search-result-card">
-                                        <a href="{% url 'product' product.id %}" class="search-result-image">
-                                            {% if product.image %}
-                                                <img src="{{ product.image.url }}"
-                                                     alt="{{ product.name }}"
-                                                     loading="lazy">
-                                            {% else %}
-                                                <i class="bi bi-box-seam"></i>
-                                            {% endif %}
-                                        </a>
-                                        <div class="search-result-info">
-                                            <h3>{{ product.name }}</h3>
-                                            <div class="search-result-price">
-                                                {% if product.is_sale and product.sale_price > 0 %}
-                                                    <span class="search-old-price">
-                                                        KSh {{ product.price|floatformat:2 }}
-                                                    </span>
-                                                    <strong>KSh {{ product.sale_price|floatformat:2 }}</strong>
-                                                {% else %}
-                                                    <strong>KSh {{ product.price|floatformat:2 }}</strong>
-                                                {% endif %}
-                                            </div>
-                                            <a href="{% url 'product' product.id %}" class="search-result-link">
-                                                View Product
 
-                                            </a>
-                                        </div>
-                                    </article>
-                                </div>
-                            {% endfor %}
+                       <div class="search-results-actions">
+  <div class="search-results-actions">
+    <span class="search-results-count">
+        {{ search_results|length }}
+        result{{ search_results|length|pluralize }}
+    </span>
+
+    <a href="{% url 'search' %}" class="search-clear-link">
+        Clear Search
+    </a>
+</div>
+
+    <a href="{% url 'search' %}" class="search-clear-link">
+        Clear Search
+    </a>
+</div>
+                    </div>
+
+                    {% if search_results %}
+
+                        <div class="search-results-toolbar">
+                            <span>Sort products</span>
+
+                            <select id="search-sort" class="search-sort-select">
+                                <option value="default">Default order</option>
+                                <option value="price-asc">Price: Low to High</option>
+                                <option value="price-desc">Price: High to Low</option>
+                                <option value="name-asc">Name: A–Z</option>
+                                <option value="name-desc">Name: Z–A</option>
+                            </select>
                         </div>
+
+                        <div class="search-products is-grid" id="search-products">
+
+                            {% for product in search_results %}
+                                <article class="search-result-card"
+                                         data-product-name="{{ product.name|lower }}"
+                                         data-product-price="{% if product.is_sale and product.sale_price > 0 %}{{ product.sale_price }}{% else %}{{ product.price }}{% endif %}">
+
+                                    <a href="{% url 'product' product.id %}"
+                                       class="search-result-image">
+                                        {% if product.image %}
+                                            <img src="{{ product.image.url }}"
+                                                 alt="{{ product.name }}"
+                                                 loading="lazy">
+                                        {% else %}
+                                            <i class="bi bi-box-seam"></i>
+                                        {% endif %}
+                                    </a>
+
+                                    <div class="search-result-info">
+                                        <h3>{{ product.name }}</h3>
+
+                                        <div class="search-result-price">
+                                            {% if product.is_sale and product.sale_price > 0 %}
+                                                <span class="search-old-price">
+                                                    KSh {{ product.price|floatformat:2 }}
+                                                </span>
+                                                <strong>
+                                                    KSh {{ product.sale_price|floatformat:2 }}
+                                                </strong>
+                                            {% else %}
+                                                <strong>
+                                                    KSh {{ product.price|floatformat:2 }}
+                                                </strong>
+                                            {% endif %}
+                                        </div>
+
+                                        <a href="{% url 'product' product.id %}"
+                                           class="search-result-link">
+                                            View Product
+                                        </a>
+                                    </div>
+
+                                </article>
+                            {% endfor %}
+
+                        </div>
+
                     {% else %}
+
                         <div class="search-no-results">
                             <i class="bi bi-search"></i>
                             <h3>No matching products found</h3>
@@ -115,9 +156,111 @@
                                 Try another product name or search term.
                             </p>
                         </div>
+
                     {% endif %}
+
                 </div>
             </section>
         {% endif %}
     </main>
+   <script>
+    document.addEventListener("DOMContentLoaded", function () {
+            // Automatically clear search results when the input is emptied.
+        const searchInput = document.getElementById("product-search");
+        const resultsSection = document.querySelector(".search-results-section");
+
+        function clearSearchIfEmpty() {
+            if (searchInput && searchInput.value.trim() === "") {
+
+                // Remove the previous search query from the browser URL.
+                window.history.replaceState(
+                    {},
+                    document.title,
+                    window.location.pathname
+                );
+
+                // Hide previous search results immediately.
+                if (resultsSection) {
+                    resultsSection.hidden = true;
+                }
+
+                const queryFeedback = document.querySelector(".search-query-result");
+
+                if (queryFeedback) {
+                    queryFeedback.hidden = true;
+                }
+            }
+        }
+
+        if (searchInput) {
+            searchInput.addEventListener("input", clearSearchIfEmpty);
+            searchInput.addEventListener("search", clearSearchIfEmpty);
+        }
+        const productsContainer = document.getElementById("search-products");
+        const sortSelect = document.getElementById("search-sort");
+
+        if (!productsContainer || !sortSelect) {
+            return;
+        }
+
+        const products = Array.from(
+            productsContainer.querySelectorAll(".search-result-card")
+        );
+
+        // Remember the original order so Default Order can restore it.
+        products.forEach(function (product, index) {
+            product.dataset.originalIndex = index;
+        });
+
+        function sortProducts(sortOption) {
+            const sortedProducts = [...products];
+
+            sortedProducts.sort(function (a, b) {
+                const priceA = Number(a.dataset.productPrice);
+                const priceB = Number(b.dataset.productPrice);
+
+                const nameA = a.dataset.productName || "";
+                const nameB = b.dataset.productName || "";
+
+                switch (sortOption) {
+                    case "price-asc":
+                        return priceA - priceB;
+
+                    case "price-desc":
+                        return priceB - priceA;
+
+                    case "name-asc":
+                        return nameA.localeCompare(nameB, undefined, {
+                            sensitivity: "base",
+                            numeric: true
+                        });
+
+                    case "name-desc":
+                        return nameB.localeCompare(nameA, undefined, {
+                            sensitivity: "base",
+                            numeric: true
+                        });
+
+                    default:
+                        return Number(a.dataset.originalIndex) -
+                               Number(b.dataset.originalIndex);
+                }
+            });
+
+            const fragment = document.createDocumentFragment();
+
+            sortedProducts.forEach(function (product) {
+                fragment.appendChild(product);
+            });
+
+            productsContainer.appendChild(fragment);
+        }
+
+        sortSelect.addEventListener("change", function () {
+            sortProducts(sortSelect.value);
+        });
+    });
+</script>
+
+
 {% endblock %}
