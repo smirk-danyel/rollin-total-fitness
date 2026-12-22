@@ -1,33 +1,37 @@
 from decimal import Decimal
 
-from django.db import models
 from django.contrib.auth.models import User
 from django.core.validators import MinValueValidator
+from django.db import models
 from django.db.models.signals import post_save
 from django.utils import timezone
 
+
 # Create customerprofile
 class Profile(models.Model):
-     user = models.OneToOneField(User, on_delete=models.CASCADE)
-     date_modified = models.DateTimeField(auto_now=True)
-     phone = models.CharField(max_length=20, blank=True)
-     address1 = models.CharField(max_length=100, blank=True)
-     address2 = models.CharField(max_length=100, blank=True)
-     city = models.CharField(max_length=50, blank=True)
-     county = models.CharField(max_length=50, blank=True)
-     postcode = models.CharField(max_length=20, blank=True)
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
+    date_modified = models.DateTimeField(auto_now=True)
+    phone = models.CharField(max_length=20, blank=True)
+    address1 = models.CharField(max_length=100, blank=True)
+    address2 = models.CharField(max_length=100, blank=True)
+    city = models.CharField(max_length=50, blank=True)
+    county = models.CharField(max_length=50, blank=True)
+    postcode = models.CharField(max_length=20, blank=True)
 
-     def __str__(self):
-         return self.user.username
+    def __str__(self):
+        return self.user.username
+
 
 # Create a user profile by default when user signs up
 def create_profile(sender, instance, created, **kwargs):
-     if created:
-             user_profile = Profile(user=instance)
-             user_profile.save()
+    if created:
+        user_profile = Profile(user=instance)
+        user_profile.save()
+
 
 # Automate the profile thing
 post_save.connect(create_profile, sender=User)
+
 
 # Categories of products
 class Category(models.Model):
@@ -37,29 +41,28 @@ class Category(models.Model):
         return self.name
 
     class Meta:
-        verbose_name_plural = 'categories'
+        verbose_name_plural = "categories"
 
 
 # Customers
 class Customer(models.Model):
-    first_name =  models.CharField(max_length=50)
-    last_name =  models.CharField(max_length=50)
-    phone =  models.CharField(max_length=10)
-    email =  models.EmailField(max_length=100)
-    password =  models.CharField(max_length=100)
-
+    first_name = models.CharField(max_length=50)
+    last_name = models.CharField(max_length=50)
+    phone = models.CharField(max_length=10)
+    email = models.EmailField(max_length=100)
+    password = models.CharField(max_length=100)
 
     def __str__(self):
-            return f'{self.first_name} {self.last_name}'
+        return f"{self.first_name} {self.last_name}"
 
 
 # All of our products
 class Product(models.Model):
-    name =  models.CharField(max_length=100)
+    name = models.CharField(max_length=100)
     price = models.DecimalField(default=0, decimal_places=2, max_digits=6)
     category = models.ForeignKey(Category, on_delete=models.CASCADE, default=1)
-    description =  models.CharField(max_length=250, default='', blank=True, null=True)
-    image = models.ImageField(upload_to='uploads/product/')
+    description = models.CharField(max_length=250, default="", blank=True, null=True)
+    image = models.ImageField(upload_to="uploads/product/")
     # Add sale stuff
     is_sale = models.BooleanField(default=False)
     sale_price = models.DecimalField(default=0, decimal_places=2, max_digits=6)
@@ -71,30 +74,26 @@ class Product(models.Model):
     low_stock_threshold = models.PositiveIntegerField(default=5)
 
     def __str__(self):
-            return self.name
+        return self.name
 
 
 # Inventory stock movement history
 class StockMovement(models.Model):
-
     MOVEMENT_TYPES = [
-        ('RESTOCK', 'Restock'),
-        ('SALE', 'Sale'),
-        ('ADJUSTMENT', 'Stock Adjustment'),
-        ('RETURN', 'Customer Return'),
-        ('DAMAGE', 'Damaged Stock'),
+        ("RESTOCK", "Restock"),
+        ("SALE", "Sale"),
+        ("CANCEL", "Order Cancellation"),
+        ("ADJUSTMENT", "Stock Adjustment"),
+        ("RETURN", "Customer Return"),
+        ("DAMAGE", "Damaged Stock"),
     ]
 
     product = models.ForeignKey(
-        Product,
-        on_delete=models.PROTECT,
-        related_name='stock_movements'
+        Product, on_delete=models.PROTECT, related_name="stock_movements"
     )
 
     movement_type = models.CharField(
-        max_length=20,
-        choices=MOVEMENT_TYPES,
-        default='ADJUSTMENT'
+        max_length=20, choices=MOVEMENT_TYPES, default="ADJUSTMENT"
     )
 
     # Positive values add stock; negative values remove stock.
@@ -110,15 +109,15 @@ class StockMovement(models.Model):
         on_delete=models.SET_NULL,
         null=True,
         blank=True,
-        related_name='stock_movements'
+        related_name="stock_movements",
     )
 
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['-created_at']
-        verbose_name = 'Stock Movement'
-        verbose_name_plural = 'Stock Movements'
+        ordering = ["-created_at"]
+        verbose_name = "Stock Movement"
+        verbose_name_plural = "Stock Movements"
 
     def __str__(self):
         return f"{self.product.name} - {self.get_movement_type_display()}"
@@ -126,31 +125,26 @@ class StockMovement(models.Model):
 
 # Customer orders
 class Order(models.Model):
-
     STATUS_CHOICES = [
-        ('PENDING', 'Pending'),
-        ('CONFIRMED', 'Confirmed'),
-        ('PROCESSING', 'Processing'),
-        ('SHIPPED', 'Shipped'),
-        ('DELIVERED', 'Delivered'),
-        ('CANCELLED', 'Cancelled'),
+        ("PENDING", "Pending"),
+        ("CONFIRMED", "Confirmed"),
+        ("PROCESSING", "Processing"),
+        ("SHIPPED", "Shipped"),
+        ("DELIVERED", "Delivered"),
+        ("CANCELLED", "Cancelled"),
     ]
 
     PAYMENT_STATUS_CHOICES = [
-        ('PENDING', 'Pending'),
-        ('PAID', 'Paid'),
-        ('FAILED', 'Failed'),
-        ('REFUNDED', 'Refunded'),
+        ("PENDING", "Pending"),
+        ("PAID", "Paid"),
+        ("FAILED", "Failed"),
+        ("REFUNDED", "Refunded"),
     ]
 
     # Registered customers can be linked to their account.
     # Guest orders are also supported.
     user = models.ForeignKey(
-        User,
-        on_delete=models.SET_NULL,
-        null=True,
-        blank=True,
-        related_name='orders'
+        User, on_delete=models.SET_NULL, null=True, blank=True, related_name="orders"
     )
 
     # Customer details captured when the order is placed.
@@ -168,47 +162,46 @@ class Order(models.Model):
 
     # Financial details
     subtotal = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        default=Decimal('0.00')
+        max_digits=10, decimal_places=2, default=Decimal("0.00")
     )
 
     delivery_fee = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        default=Decimal('0.00')
+        max_digits=10, decimal_places=2, default=Decimal("0.00")
     )
 
     total = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        default=Decimal('0.00')
+        max_digits=10, decimal_places=2, default=Decimal("0.00")
     )
 
     # Order and payment tracking
-    status = models.CharField(
-        max_length=20,
-        choices=STATUS_CHOICES,
-        default='PENDING'
-    )
+    status = models.CharField(max_length=20, choices=STATUS_CHOICES, default="PENDING")
 
     payment_status = models.CharField(
-        max_length=20,
-        choices=PAYMENT_STATUS_CHOICES,
-        default='PENDING'
+        max_length=20, choices=PAYMENT_STATUS_CHOICES, default="PENDING"
     )
 
     payment_method = models.CharField(max_length=30, blank=True)
     payment_reference = models.CharField(max_length=100, blank=True)
 
-    created_at = models.DateTimeField(
-        default=timezone.now,
-        editable=False
+    # Manual refund tracking
+    refund_reference = models.CharField(max_length=100, blank=True)
+
+    refunded_at = models.DateTimeField(
+        null=True,
+        blank=True,
     )
 
-    updated_at = models.DateTimeField(
-        default=timezone.now
+    refunded_by = models.ForeignKey(
+        User,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="processed_refunds",
     )
+
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+
+    updated_at = models.DateTimeField(default=timezone.now)
 
     @property
     def order_number(self):
@@ -224,42 +217,28 @@ class Order(models.Model):
         return f"{self.order_number} - {self.customer_name}"
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
 
 
 # Individual products belonging to an order
 class OrderItem(models.Model):
-
-    order = models.ForeignKey(
-        Order,
-        on_delete=models.CASCADE,
-        related_name='items'
-    )
+    order = models.ForeignKey(Order, on_delete=models.CASCADE, related_name="items")
 
     product = models.ForeignKey(
-        Product,
-        on_delete=models.PROTECT,
-        related_name='order_items'
+        Product, on_delete=models.PROTECT, related_name="order_items"
     )
 
     # Preserve the product name and price at purchase time.
     product_name = models.CharField(max_length=100, blank=True)
 
-    quantity = models.PositiveIntegerField(
-        default=1,
-        validators=[MinValueValidator(1)]
-    )
+    quantity = models.PositiveIntegerField(default=1, validators=[MinValueValidator(1)])
 
     unit_price = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        default=Decimal('0.00')
+        max_digits=10, decimal_places=2, default=Decimal("0.00")
     )
 
     line_total = models.DecimalField(
-        max_digits=10,
-        decimal_places=2,
-        default=Decimal('0.00')
+        max_digits=10, decimal_places=2, default=Decimal("0.00")
     )
 
     def save(self, *args, **kwargs):
@@ -274,32 +253,26 @@ class OrderItem(models.Model):
         return f"{self.product_name} x {self.quantity}"
 
     class Meta:
-        ordering = ['id']
-
+        ordering = ["id"]
 
 
 # Customer Wishlist
 class WishlistItem(models.Model):
     user = models.ForeignKey(
-        User,
-        on_delete=models.CASCADE,
-        related_name='wishlist_items'
+        User, on_delete=models.CASCADE, related_name="wishlist_items"
     )
 
     product = models.ForeignKey(
-        Product,
-        on_delete=models.CASCADE,
-        related_name='wishlisted_by'
+        Product, on_delete=models.CASCADE, related_name="wishlisted_by"
     )
 
     added_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
-        ordering = ['-added_at']
+        ordering = ["-added_at"]
         constraints = [
             models.UniqueConstraint(
-                fields=['user', 'product'],
-                name='unique_user_wishlist_product'
+                fields=["user", "product"], name="unique_user_wishlist_product"
             )
         ]
 

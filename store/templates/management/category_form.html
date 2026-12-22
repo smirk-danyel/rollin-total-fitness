@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if is_edit %}Edit Category{% else %}Add Category{% endif %} | Rollin Total Fitness
+{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main rtf-product-form-page">
+
+        {% include "management/partials/navigation.html" %}
+
+        <a href="{% url 'management_categories' %}" class="rtf-product-form-back">
+             Back to Categories
+        </a>
+
+        <!-- PAGE HEADING -->
+        <header class="rtf-inv-heading">
+            <div>
+                <h1>
+                    {% if is_edit %}Edit Category{% else %}Add New Category{% endif %}
+                </h1>
+                <p>
+                    {% if is_edit %}
+                        Update the name of this product category.
+                    {% else %}
+                        Create a new category to organise your product catalogue.
+                    {% endif %}
+                </p>
+            </div>
+        </header>
+
+        <!-- CATEGORY FORM -->
+        <form method="post" class="rtf-product-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="rtf-product-form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <section class="rtf-product-form-panel">
+
+                <div class="rtf-product-form-heading">
+                    <h2>Category Information</h2>
+                    <p>Enter a name for your product category.</p>
+                </div>
+
+                <div class="rtf-product-form-grid">
+                    <div class="rtf-product-field full-width">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {{ form.name.errors }}
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- FORM ACTIONS -->
+            <div class="rtf-product-form-actions">
+
+                <a href="{% url 'management_categories' %}"
+                   class="rtf-product-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="rtf-product-save">
+                    <i class="bi bi-check2-circle"></i>
+                    {% if is_edit %}Save Changes{% else %}Create Category{% endif %}
+                </button>
+
+            </div>
+        </form>
+
+    </div>
+</main>
+{% endblock %}

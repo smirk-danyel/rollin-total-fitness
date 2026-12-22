@@ -3,13 +3,14 @@
 {% block content %}
     <main class="rtf-inv-v2">
         <div class="rtf-inv-main">
+            {% include "management/partials/navigation.html" %}
             <section class="rtf-inv-heading">
                 <div>
                     <h1>Stock Movement History</h1>
                     <p>Review every recorded inventory addition, removal and adjustment.</p>
                 </div>
                 <a href="{% url 'inventory_dashboard' %}" class="rtf-inv-outline-button">
-                    <i class="bi bi-arrow-left"></i> Back to Inventory
+                    Back to Inventory
                 </a>
             </section>
             <section class="rtf-inv-summary">

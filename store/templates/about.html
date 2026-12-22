@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}About Us | Rollin Total Fitness Eldoret{% endblock %}
 {% block meta_description %}
   Learn about Rollin Total Fitness, your Eldoret destination for sports supplements and practical fitness guidance.
@@ -29,13 +30,9 @@
           <div class="about-product-ring"></div>
           <!-- CENTRAL PRODUCT -->
           <div class="about-center-product">
-            {% if hero_product and hero_product.image %}
-              <img src="{{ hero_product.image.url }}"
-                   alt="{{ hero_product.name }}"
-                   class="about-center-image" />
-            {% else %}
-              <i class="bi bi-box-seam about-product-placeholder"></i>
-            {% endif %}
+           <img src="{% static 'assets/about-page-header.webp' %}"
+     alt="Rollin Total Fitness"
+     class="about-center-image" />
             {% if hero_product %}
               <div class="about-center-label">{{ hero_product.name }}</div>
             {% endif %}

@@ -1,0 +1,45 @@
+
+<nav class="rtf-management-nav" aria-label="Management navigation">
+
+  <a href="{% url 'management_dashboard' %}"
+   class="{% if request.resolver_match.url_name == 'management_dashboard' %}active{% endif %}">
+    Dashboard
+</a>
+
+<a href="{% url 'inventory_dashboard' %}"
+   class="{% if request.resolver_match.url_name == 'inventory_dashboard' %}active{% endif %}">
+    <i class="bi bi-box-seam"></i>
+    Inventory
+</a>
+
+    <a href="{% url 'management_products' %}"
+       class="{% if request.resolver_match.url_name == 'management_products' or request.resolver_match.url_name == 'management_product_add' or request.resolver_match.url_name == 'management_product_edit' %}active{% endif %}">
+        <i class="bi bi-box-seam"></i>
+        Products
+    </a>
+
+    <a href="{% url 'management_categories' %}"
+       class="{% if request.resolver_match.url_name == 'management_categories' or request.resolver_match.url_name == 'management_category_add' or request.resolver_match.url_name == 'management_category_edit' %}active{% endif %}">
+        <i class="bi bi-tags"></i>
+        Categories
+    </a>
+
+    <a href="{% url 'management_orders' %}"
+       class="{% if request.resolver_match.url_name == 'management_orders' or request.resolver_match.url_name == 'management_order_detail' %}active{% endif %}">
+        <i class="bi bi-receipt"></i>
+        Orders
+    </a>
+
+    <a href="{% url 'management_customers' %}"
+       class="{% if request.resolver_match.url_name == 'management_customers' or request.resolver_match.url_name == 'management_customer_detail' %}active{% endif %}">
+        <i class="bi bi-people"></i>
+        Customers
+    </a>
+
+    <a href="{% url 'management_stock_history' %}"
+       class="{% if request.resolver_match.url_name == 'management_stock_history' %}active{% endif %}">
+        <i class="bi bi-clock-history"></i>
+        Stock History
+    </a>
+
+</nav>

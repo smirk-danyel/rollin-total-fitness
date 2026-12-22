@@ -5,7 +5,7 @@
         <div class="rtf-adjust-v2-container">
             <!-- BACK NAVIGATION -->
             <a href="{% url 'inventory_dashboard' %}" class="rtf-adjust-v2-back">
-                <i class="bi bi-arrow-left"></i>
+
                 Back to Inventory
             </a>
             <!-- PAGE HEADING -->
@@ -33,7 +33,7 @@
                         <span class="rtf-adjust-v2-label">SELECTED PRODUCT</span>
                         <h2>{{ product.name }}</h2>
                         <p>{{ product.category.name }} <span>·</span> SKU #{{ product.id }}</p>
-                        <a href="{% url 'admin:store_product_change' product.id %}">
+                        <a href="{% url 'management_product_edit' product.id %}">
                             <i class="bi bi-pencil-square"></i>
                             Edit product details
                         </a>
@@ -61,7 +61,7 @@
                         <div class="rtf-adjust-v2-field">
                             <label for="action">Movement Type</label>
                             <div class="rtf-adjust-v2-input-wrap">
-                                <i class="bi bi-arrow-left-right"></i>
+
                                 <select name="action" id="action" required>
                                     <option value="">Select movement type</option>
                                     <option value="restock">Restock — add new stock</option>

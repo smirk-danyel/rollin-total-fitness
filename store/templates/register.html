@@ -1,47 +1,44 @@
-{% extends 'base.html' %} {% block content %}
 
-<!-- Header-->
-<header class="bg-dark py-5">
-  <div class="container px-4 px-lg-5 my-5">
-    <div class="text-center text-white">
-      <h1 class="display-4 fw-bolder">Register</h1>
-      <p class="lead fw-normal text-white-50 mb-0">
-        Register For a User Account
-      </p>
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="rtf-register-page">
+
+    <div class="rtf-register-header">
+        <div class="container">
+            <h1>Create Your Account</h1>
+            <p>Join Rollin Total Fitness and take your fitness journey further.</p>
+        </div>
     </div>
-  </div>
-</header>
 
-<div class="container">
-  <div class="row">
-    <center>
-      <div class="col-8">
-       <br>
+    <div class="container rtf-register-container">
+        <div class="rtf-register-card">
 
+            <div class="rtf-register-intro">
+                <h2>Get Started</h2>
+                <p>Fill in your details to create your account.</p>
+            </div>
 
+            <form method="POST" action="{% url 'register' %}" class="rtf-register-form">
+                {% csrf_token %}
 
-<form method="POST" action="{% url 'register' %}">
-    {% csrf_token %}
+                {{ form.as_p }}
 
-    {{ form.as_p }}
-    <br/><br/>
-    <button type="submit" class="btn btn-secondary">Register</button>
+                <button type="submit" class="rtf-register-button">
+                    Create Account
+                </button>
+            </form>
 
+            <div class="rtf-register-footer">
+                <p>Already have an account?
+                    <a href="{% url 'login' %}">Log in</a>
+                </p>
+            </div>
 
-</form>
+        </div>
+    </div>
 
-        <p align="justify">
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-            <br>
-        </p>
-       </p>
-      </div>
-    </center>
-  </div>
-</div>
+</section>
 
 {% endblock %}

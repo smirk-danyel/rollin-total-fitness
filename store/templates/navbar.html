@@ -11,6 +11,19 @@
         <small>TOTAL FITNESS <span>• ELDORET</span></small>
       </span>
     </a>
+    <!-- MOBILE CART ICON -->
+<a href="{% url 'cart_summary' %}"
+   class="site-mobile-cart"
+   aria-label="Shopping cart, {{ cart|length }} items">
+
+  <i class="bi bi-cart3"></i>
+
+  {% if cart|length > 0 %}
+    <span class="site-mobile-cart-count">
+      {{ cart|length }}
+    </span>
+  {% endif %}
+</a>
     <!-- MOBILE MENU -->
     <button class="navbar-toggler"
             type="button"
@@ -55,25 +68,25 @@
               <hr class="dropdown-divider">
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Creatines' %}">Creatines</a>
+              <a class="dropdown-item" href="{% url 'category' 2 %}">Creatine</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Proteins' %}">Proteins</a>
+              <a class="dropdown-item" href="{% url 'category' 1 %}">Protein</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Pre-Workout' %}">Pre-Workout</a>
+              <a class="dropdown-item" href="{% url 'category' 3 %}">Pre-Workout</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Mass-Gainer' %}">Mass Gainer</a>
+              <a class="dropdown-item" href="{% url 'category' 4 %}">Mass Gainer</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Amino-Acids' %}">Amino Acids</a>
+              <a class="dropdown-item" href="{% url 'category' 5 %}">Amino Acid</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Test-Boosters' %}">Test Boosters</a>
+              <a class="dropdown-item" href="{% url 'category' 6 %}">Test Booster</a>
             </li>
             <li>
-              <a class="dropdown-item" href="{% url 'category' 'Wellness' %}">Wellness</a>
+              <a class="dropdown-item" href="{% url 'category' 7 %}">Wellness</a>
             </li>
           </ul>
         </li>
@@ -122,12 +135,14 @@
                href="{% url 'register' %}">Register</a>
           </li>
         {% endif %}
-        <!-- ADMIN -->
-        {% if user.is_authenticated and user.is_staff %}
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'admin:index' %}">Admin</a>
-          </li>
-        {% endif %}
+       <!-- MANAGEMENT -->
+{% if user.is_authenticated and user.is_staff %}
+  <li class="nav-item">
+    <a class="nav-link" href="{% url 'management_dashboard' %}">
+       Management
+    </a>
+  </li>
+{% endif %}
       </ul>
       <!-- CART -->
       <div class="site-cart-wrapper">

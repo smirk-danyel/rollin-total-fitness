@@ -3,6 +3,7 @@
 {% block content %}
     <main class="rtf-inv-v2">
         <div class="rtf-inv-main">
+            {% include "management/partials/navigation.html" %}
             <!-- PAGE HEADING -->
             <section class="rtf-inv-heading">
                 <div>
@@ -79,7 +80,7 @@
                             </select>
                         </div>
                         <button type="submit" class="rtf-inv-apply-filter">
-                            Apply Filters <i class="bi bi-arrow-right"></i>
+                            Apply Filters
                         </button>
                         <a href="{% url 'management_products' %}" class="rtf-inv-clear-filter">Clear all filters</a>
                     </form>
@@ -93,7 +94,7 @@
                             <i class="bi bi-box-seam"></i>
                             Manage Inventory
                         </a>
-                        <a href="{% url 'management_stock_history' %}">
+                        <a href="{% url 'management_categories' %}">
                             <i class="bi bi-tags"></i>
                             Manage Categories
                         </a>

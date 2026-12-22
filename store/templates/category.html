@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}{{ category.name }} Supplements | Rollin Total Fitness{% endblock %}
 {% block meta_description %}
   Explore {{ category.name }} supplements at Rollin Total Fitness in Eldoret, Kenya.
@@ -13,29 +14,49 @@
             <p class="catalog-eyebrow">ROLLIN TOTAL FITNESS • ELDORET</p>
             <h1>
               {{ category.name }}
-              <span>Supplements</span>
             </h1>
             <p>
               Explore our {{ category.name }} collection and discover
               the products available at Rollin Total Fitness.
             </p>
           </div>
-          <!-- CATEGORY PRODUCT SHOWCASE -->
-          <div class="catalog-showcase">
-            {% for product in products|slice:":3" %}
-              <div class="catalog-showcase-product catalog-showcase-product-{{ forloop.counter }}">
-                {% if product.image %}
-                  <img src="{{ product.image.url }}" alt="{{ product.name }}" />
-                {% else %}
-                  <i class="bi bi-box-seam"></i>
-                {% endif %}
-              </div>
-            {% endfor %}
-            <div class="catalog-showcase-label">
-              <span>EXPLORE THE COLLECTION</span>
-              <strong>{{ category.name|upper }}</strong>
-            </div>
-          </div>
+         <!-- CATEGORY PRODUCT SHOWCASE -->
+<div class="catalog-showcase">
+
+
+    <!-- MOBILE PRESENTATION SLIDER -->
+<div class="catalog-mobile-slider-card home-promo-card"
+     role="img"
+     aria-label="Featured supplement products">
+
+    <div class="catalog-mobile-slide catalog-slide-1">
+        <img src="{% static 'assets/catalog-slideshow/slideshow 1.jpeg' %}"
+             class="home-promo-image" alt="">
+    </div>
+
+    <div class="catalog-mobile-slide catalog-slide-2">
+        <img src="{% static 'assets/catalog-slideshow/slideshow 2.jpeg' %}"
+             class="home-promo-image" alt="">
+    </div>
+
+    <div class="catalog-mobile-slide catalog-slide-3">
+        <img src="{% static 'assets/catalog-slideshow/slideshow 3.jpeg' %}"
+             class="home-promo-image" alt="">
+    </div>
+
+    <div class="catalog-mobile-slide catalog-slide-4">
+        <img src="{% static 'assets/catalog-slideshow/slideshow 4.jpeg' %}"
+             class="home-promo-image" alt="">
+    </div>
+
+    <div class="catalog-mobile-slide catalog-slide-5">
+        <img src="{% static 'assets/catalog-slideshow/slideshow 5.jpeg' %}"
+             class="home-promo-image" alt="">
+    </div>
+
+</div>
+
+</div>
         </div>
       </div>
     </section>
@@ -46,7 +67,7 @@
           <!-- SIDEBAR -->
           <aside class="col-lg-3">
             <form method="get"
-                  action="{% url 'category' category.name %}"
+                  action="{% url 'category' category.id %}"
                   class="catalog-sidebar">
               <!-- CATEGORY NAVIGATION -->
               <div class="catalog-filter-heading">
@@ -55,7 +76,7 @@
               </div>
               <div class="catalog-category-list">
                 {% for category_item in categories %}
-                  <a href="{% url 'category' category_item.name %}"
+                  <a href="{% url 'category' category_item.id %}"
                      class="catalog-category-link {% if category_item.id == category.id %}active{% endif %}">
                     {{ category_item.name }}
                     {% if category_item.id == category.id %}
@@ -119,7 +140,7 @@
               </div>
               <!-- SORTING -->
               <form method="get"
-                    action="{% url 'category' category.name %}"
+                    action="{% url 'category' category.id %}"
                     class="catalog-sort-form">
                 <input type="hidden" name="price" value="{{ selected_price }}" />
                 {% if sale_only %}
@@ -214,7 +235,7 @@
                       There are currently no products matching
                       your selected filters in this category.
                     </p>
-                    <a href="{% url 'category' category.name %}"
+                    <a href="{% url 'category' category.id %}"
                        class="btn catalog-filter-button">Reset Filters</a>
                   </div>
                 </div>

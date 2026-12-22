@@ -1,0 +1,257 @@
+
+{% extends "base.html" %}
+
+{% block title %}Order Management | Rollin Total Fitness{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main">
+        {% include "management/partials/navigation.html" %}
+
+        <!-- PAGE HEADING -->
+        <section class="rtf-inv-heading">
+            <div>
+                <h1>Order Management</h1>
+                <p>View customer orders, monitor payments and track fulfilment.</p>
+            </div>
+
+            <div class="rtf-inv-heading-actions">
+                <a href="{% url 'inventory_dashboard' %}" class="rtf-inv-outline-button">
+                    <i class="bi bi-box-seam"></i> Inventory
+                </a>
+                <a href="{% url 'management_products' %}" class="rtf-inv-add-button">
+                    <i class="bi bi-grid"></i> Products
+                </a>
+            </div>
+        </section>
+
+        <!-- ORDER SUMMARY -->
+        <section class="rtf-inv-summary">
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Total Orders</small>
+                    <strong>{{ total_orders }}</strong>
+                    <span>All recorded orders</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card warning">
+                <div>
+                    <small>Pending Orders</small>
+                    <strong>{{ pending_orders }}</strong>
+                    <span>Awaiting processing</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Paid Orders</small>
+                    <strong>{{ paid_orders }}</strong>
+                    <span>Payment confirmed</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card danger">
+                <div>
+                    <small>Pending Payments</small>
+                    <strong>{{ unpaid_orders }}</strong>
+                    <span>Payment not confirmed</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ORDERS WORKSPACE -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">STORE OPERATIONS</span>
+                    <h2>Customer Orders</h2>
+                    <p>{{ page_obj.paginator.count }} orders matching your filters.</p>
+                </div>
+            </div>
+
+            <!-- SEARCH AND FILTERS -->
+            <form method="get" class="rtf-inv-search-bar">
+
+                <input type="search"
+                       name="q"
+                       value="{{ search_query }}"
+                       placeholder="Search order number, customer, email or phone...">
+
+                <select name="status" class="rtf-inv-select">
+                    <option value="">All Order Statuses</option>
+                    {% for value, label in status_choices %}
+                        <option value="{{ value }}"
+                            {% if selected_status == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <select name="payment_status" class="rtf-inv-select">
+                    <option value="">All Payment Statuses</option>
+                    {% for value, label in payment_status_choices %}
+                        <option value="{{ value }}"
+                            {% if selected_payment == value %}selected{% endif %}>
+                            {{ label }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Apply Filters</button>
+
+                <a href="{% url 'management_orders' %}"
+                   class="rtf-inv-clear-filter">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- ORDERS TABLE -->
+            <div class="rtf-inv-activity-table-wrap">
+                <table class="rtf-inv-activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Customer</th>
+                            <th>Date</th>
+                            <th>Items</th>
+                            <th>Total</th>
+                            <th>Order Status</th>
+                            <th>Payment</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+                            <tr>
+
+                                <!-- ORDER NUMBER -->
+                                <td>
+    <strong>
+        <a href="{% url 'management_order_detail' order.id %}">
+            {{ order.order_number }}
+        </a>
+    </strong>
+</td>
+
+                                <!-- CUSTOMER DETAILS -->
+                                <td>
+                                    <strong>{{ order.customer_name }}</strong>
+                                    <br>
+                                    <small>{{ order.phone }}</small>
+                                    <br>
+                                    <small>{{ order.email }}</small>
+                                </td>
+
+                                <!-- ORDER DATE -->
+                                <td>
+                                    {{ order.created_at|date:"d M Y" }}
+                                    <br>
+                                    <small>{{ order.created_at|date:"H:i" }}</small>
+                                </td>
+
+                                <!-- ORDER ITEMS -->
+                                <td>
+                                    <details>
+                                        <summary>
+                                            {{ order.items.count }} item{{ order.items.count|pluralize }}
+                                        </summary>
+                                        <div>
+                                            {% for item in order.items.all %}
+                                                <p>
+                                                    {{ item.product_name }}
+                                                    × {{ item.quantity }}
+                                                    <br>
+                                                    <small>
+                                                        KSh {{ item.line_total|floatformat:2 }}
+                                                    </small>
+                                                </p>
+                                            {% endfor %}
+                                        </div>
+                                    </details>
+                                </td>
+
+                                <!-- TOTAL -->
+                                <td>
+                                    <strong>KSh {{ order.total|floatformat:2 }}</strong>
+                                </td>
+
+                                <!-- ORDER STATUS -->
+                                <td>
+                                    {% if order.status == "PENDING" %}
+                                        <span class="rtf-inv-badge warning">Pending</span>
+                                    {% elif order.status == "CANCELLED" %}
+                                        <span class="rtf-inv-badge danger">Cancelled</span>
+                                    {% elif order.status == "DELIVERED" %}
+                                        <span class="rtf-inv-badge success">Delivered</span>
+                                    {% else %}
+                                        <span class="rtf-inv-badge">{{ order.get_status_display }}</span>
+                                    {% endif %}
+                                </td>
+
+                                <!-- PAYMENT STATUS -->
+                                <td>
+                                    {% if order.payment_status == "PAID" %}
+                                        <span class="rtf-inv-badge success">Paid</span>
+                                    {% elif order.payment_status == "FAILED" %}
+                                        <span class="rtf-inv-badge danger">Failed</span>
+                                    {% elif order.payment_status == "REFUNDED" %}
+                                        <span class="rtf-inv-badge warning">Refunded</span>
+                                    {% else %}
+                                        <span class="rtf-inv-badge warning">Pending</span>
+                                    {% endif %}
+
+                                    {% if order.payment_method %}
+                                        <br>
+                                        <small>{{ order.payment_method }}</small>
+                                    {% endif %}
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="7" class="rtf-inv-no-activity">
+                                    No orders found. Try changing your filters.
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- PAGINATION -->
+            {% if page_obj.has_other_pages %}
+                <div class="rtf-inv-pagination">
+
+                    {% if page_obj.has_previous %}
+                        <a href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&payment_status={{ selected_payment|urlencode }}&page={{ page_obj.previous_page_number }}">
+                             Previous
+                        </a>
+                    {% endif %}
+
+                    <span>
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+
+                    {% if page_obj.has_next %}
+                        <a href="?q={{ search_query|urlencode }}&status={{ selected_status|urlencode }}&payment_status={{ selected_payment|urlencode }}&page={{ page_obj.next_page_number }}">
+                            Next
+                        </a>
+                    {% endif %}
+
+                </div>
+            {% endif %}
+
+        </section>
+
+    </div>
+</main>
+{% endblock %}

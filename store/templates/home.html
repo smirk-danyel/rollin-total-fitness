@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Shop Gym Supplements in Eldoret, Kenya | Rollin Total Fitness{% endblock %}
 {% block meta_description %}
   Shop proteins, creatines, pre-workouts and gym supplements at Rollin Total Fitness in Eldoret, Kenya.
@@ -11,18 +12,55 @@
         <div class="row align-items-stretch g-3">
           <!-- LEFT: MAIN HERO -->
           <div class="col-lg-8">
-            <div class="home-hero-card">
-              <div class="home-hero-content">
-                <h1>
-                  Make every workout
-                  <span>count.</span>
-                </h1>
-                <div class="home-hero-actions">
-                  <a href="#shop-products" class="btn btn-dark">Explore Products</a>
-                  <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
-                </div>
-              </div>
-            </div>
+           <div class="home-hero-card">
+
+  <!-- BACKGROUND SLIDESHOW -->
+ <div class="home-hero-slides" aria-hidden="true">
+
+  <!-- FIRST: IMAGE 3 -->
+  <div class="home-hero-slide home-hero-slide-3 is-active">
+    <img src="{% static 'assets/home-hero-slides/home-header.jpeg' %}" alt="">
+  </div>
+
+  <!-- SECOND: IMAGE 5 -->
+  <div class="home-hero-slide home-hero-slide-5">
+    <img src="{% static 'assets/home-hero-slides/header-background.jpeg' %}" alt="">
+  </div>
+
+  <!-- THIRD: IMAGE 4 -->
+  <div class="home-hero-slide home-hero-slide-4">
+    <img src="{% static 'assets/home-hero-slides/home-about-header-3.jpeg' %}" alt="">
+  </div>
+
+  <!-- FOURTH: IMAGE 2 -->
+  <div class="home-hero-slide home-hero-slide-2">
+    <img src="{% static 'assets/home-hero-slides/about-header.jpeg' %}" alt="">
+  </div>
+
+  <!-- FIFTH: IMAGE 1 -->
+  <div class="home-hero-slide home-hero-slide-1">
+    <img src="{% static 'assets/home-hero-slides/about-header-2.jpeg' %}" alt="">
+  </div>
+
+</div>
+
+  <!-- DARK OVERLAY -->
+  <div class="home-hero-overlay"></div>
+
+  <!-- FIXED HEADING AND BUTTONS -->
+  <div class="home-hero-content">
+    <h1>
+      Fuel your
+      <span>FITNESS.</span>
+    </h1>
+
+    <div class="home-hero-actions">
+      <a href="#shop-products" class="btn btn-dark">Explore Products</a>
+      <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
+    </div>
+  </div>
+
+</div>
           </div>
           <!-- RIGHT: POPULAR PRODUCT CARDS -->
           <div class="col-lg-4">
@@ -171,7 +209,7 @@
         </div>
         <div class="home-category-grid">
           {% for category in categories %}
-            <a href="{% url 'category' category.name %}" class="home-category-card">
+            <a href="{% url 'category' category.id %}" class="home-category-card">
               {% if category.featured_product %}
                 <span class="home-category-image-wrap">
                   <img src="{{ category.featured_product.image.url }}"
@@ -426,5 +464,27 @@
       </div>
     </section>
   </main>
-  <script></script>
+    <script>
+document.addEventListener("DOMContentLoaded", function () {
+    const slides = document.querySelectorAll(
+        ".home-hero-slides .home-hero-slide"
+    );
+
+    if (slides.length < 2) return;
+
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        return;
+    }
+
+    let currentSlide = 0;
+
+    setInterval(function () {
+        slides[currentSlide].classList.remove("is-active");
+
+        currentSlide = (currentSlide + 1) % slides.length;
+
+        slides[currentSlide].classList.add("is-active");
+    }, 6000);
+});
+</script>
 {% endblock %}

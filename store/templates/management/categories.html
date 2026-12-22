@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+
+{% block title %}Category Management | Rollin Total Fitness{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main">
+
+        {% include "management/partials/navigation.html" %}
+
+        <!-- PAGE HEADING -->
+        <section class="rtf-inv-heading">
+            <div>
+                <h1>Category Management</h1>
+                <p>Organise your product catalogue and manage your store categories.</p>
+            </div>
+
+            <div class="rtf-inv-heading-actions">
+                <a href="{% url 'management_category_add' %}"
+                   class="rtf-inv-add-button">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Category
+                </a>
+            </div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="rtf-inv-summary">
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Total Categories</small>
+                    <strong>{{ total_categories }}</strong>
+                    <span>Available product categories</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Total Products</small>
+                    <strong>{{ total_products }}</strong>
+                    <span>Products in your catalogue</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Matching Categories</small>
+                    <strong>{{ categories|length }}</strong>
+                    <span>Based on current search</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- CATEGORY LIST -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">PRODUCT ORGANISATION</span>
+                    <h2>Your Categories</h2>
+                    <p>View, search and update your product categories.</p>
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+            <form method="get" class="rtf-inv-search-bar">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search categories..."
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="{% url 'management_categories' %}"
+                   class="rtf-inv-clear-filter">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- CATEGORY TABLE -->
+            <div class="rtf-inv-activity-table-wrap">
+
+                <table class="rtf-inv-activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Products</th>
+                            <th>Category ID</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for category in categories %}
+                            <tr>
+                                <td>
+                                    <strong>{{ category.name }}</strong>
+                                </td>
+
+                                <td>
+                                    {{ category.product_count }}
+                                    product{{ category.product_count|pluralize }}
+                                </td>
+
+                                <td>#{{ category.id }}</td>
+
+                                <td>
+                                    <a href="{% url 'management_category_edit' category.id %}"
+                                       class="rtf-inv-outline-button">
+                                        <i class="bi bi-pencil-square"></i>
+                                        Edit
+                                    </a>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="4" class="rtf-inv-no-activity">
+                                    No categories found.
+                                    Try another search or create a new category.
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+{% endblock %}

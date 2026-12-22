@@ -1,0 +1,234 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Details | Rollin Total Fitness{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main">
+
+        {% include "management/partials/navigation.html" %}
+
+        <!-- PAGE HEADING -->
+        <section class="rtf-inv-heading">
+            <div>
+                <h1>Customer Details</h1>
+                <p>Review customer information, account activity and order history.</p>
+            </div>
+
+            <div>
+                <a href="{% url 'management_customers' %}"
+                   class="rtf-inv-outline-button">
+
+                    Back to Customers
+                </a>
+            </div>
+        </section>
+
+        <!-- CUSTOMER PROFILE -->
+        <section class="rtf-inv-activity">
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">CUSTOMER PROFILE</span>
+                    <h2>{{ customer.get_full_name|default:customer.username }}</h2>
+                    <p>@{{ customer.username }}</p>
+                </div>
+            </div>
+
+            <div class="rtf-order-detail-info">
+
+                <div>
+                    <small>Email Address</small>
+                    <strong>{{ customer.email|default:"Not provided" }}</strong>
+                </div>
+
+                <div>
+                    <small>Phone Number</small>
+                    <strong>{{ profile.phone|default:"Not provided" }}</strong>
+                </div>
+
+                <div>
+                    <small>Location</small>
+                    <strong>
+                        {% if profile %}
+                            {{ profile.city|default:"" }}
+                            {% if profile.city and profile.county %}, {% endif %}
+                            {{ profile.county|default:"" }}
+                            {% if not profile.city and not profile.county %}
+                                Not provided
+                            {% endif %}
+                        {% else %}
+                            Not provided
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div>
+                    <small>Account Status</small>
+                    <strong>
+                        {% if customer.is_active %}
+                            Active
+                        {% else %}
+                            Inactive
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div>
+                    <small>Date Registered</small>
+                    <strong>{{ customer.date_joined|date:"d M Y, H:i" }}</strong>
+                </div>
+
+                <div>
+                    <small>Last Login</small>
+                    <strong>
+                        {% if customer.last_login %}
+                            {{ customer.last_login|date:"d M Y, H:i" }}
+                        {% else %}
+                            Never logged in
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CUSTOMER STATISTICS -->
+        <section class="rtf-inv-summary">
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Total Orders</small>
+                    <strong>{{ total_orders }}</strong>
+                    <span>Orders placed by this account</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Paid Orders</small>
+                    <strong>{{ paid_orders }}</strong>
+                    <span>Successfully recorded payments</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Total Paid</small>
+                    <strong>KSh {{ total_paid|floatformat:2 }}</strong>
+                    <span>Value of paid orders</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- ORDER HISTORY -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">CUSTOMER ACTIVITY</span>
+                    <h2>Order History</h2>
+                    <p>Orders associated with this registered customer account.</p>
+                </div>
+            </div>
+
+            <div class="rtf-inv-activity-table-wrap">
+
+                <table class="rtf-inv-activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Order</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Payment</th>
+                            <th>Order Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for order in orders %}
+                            <tr>
+                                <td>
+                                    <strong>{{ order.order_number }}</strong>
+                                </td>
+
+                                <td>
+                                    {{ order.created_at|date:"d M Y" }}
+                                </td>
+
+                                <td>
+                                    KSh {{ order.total|floatformat:2 }}
+                                </td>
+
+                                <td>
+                                    {{ order.get_payment_status_display }}
+                                </td>
+
+                                <td>
+                                    {{ order.get_status_display }}
+                                </td>
+
+                                <td>
+                                    <a href="{% url 'management_order_detail' order.id %}"
+                                       class="rtf-inv-outline-button">
+                                        View Order
+                                    </a>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="rtf-inv-no-activity">
+                                    This customer has not placed any orders yet.
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PAGINATION -->
+            {% if page_obj.has_other_pages %}
+                <nav aria-label="Customer order pagination">
+                    <ul class="pagination justify-content-center mt-4">
+
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.previous_page_number }}">
+                                    Previous
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        <li class="page-item disabled">
+                            <span class="page-link">
+                                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                            </span>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.next_page_number }}">
+                                    Next
+                                </a>
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </nav>
+            {% endif %}
+
+        </section>
+
+    </div>
+</main>
+{% endblock %}

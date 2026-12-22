@@ -1,0 +1,348 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ order.order_number }} | Order Management{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main">
+        {% include "management/partials/navigation.html" %}
+
+        <a href="{% url 'management_orders' %}" class="rtf-inv-outline-button">
+            Back to Orders
+        </a>
+
+        <section class="rtf-inv-heading">
+            <div>
+                <span class="rtf-inv-eyebrow">ORDER DETAILS</span>
+                <h1>{{ order.order_number }}</h1>
+                <p>Placed on {{ order.created_at|date:"d F Y, H:i" }}</p>
+            </div>
+        </section>
+
+        <!-- ORDER STATUS -->
+        <section class="rtf-inv-summary">
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Order Status</small>
+                    <strong>{{ order.get_status_display }}</strong>
+                    <span>Last updated {{ order.updated_at|date:"d M Y, H:i" }}</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Payment Status</small>
+                    <strong>{{ order.get_payment_status_display }}</strong>
+                    <span>{{ order.payment_method|default:"Payment method not recorded" }}</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Order Total</small>
+                    <strong>KSh {{ order.total|floatformat:2 }}</strong>
+                    <span>Including delivery fee</span>
+                </div>
+            </article>
+        </section>
+
+                <!-- UPDATE ORDER STATUS -->
+        <section class="rtf-inv-activity">
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <h2>Update Order Status</h2>
+                    <p>Move this order to its next processing stage.</p>
+                </div>
+            </div>
+
+            {% if available_statuses %}
+                <form method="post"
+                      action="{% url 'management_order_update_status' order.id %}">
+                    {% csrf_token %}
+
+                    <div class="rtf-order-detail-info">
+                        <label for="order-status">Next order status</label>
+
+                        <select name="status"
+                                id="order-status"
+                                class="rtf-inv-select"
+                                required>
+                            {% for value, label in available_statuses %}
+                                <option value="{{ value }}">{{ label }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <button type="submit" class="rtf-inv-add-button">
+                            <i class="bi bi-check2-circle"></i>
+                            Update Order
+                        </button>
+                    </div>
+                </form>
+            {% else %}
+                <p>This order has no further status transitions available.</p>
+            {% endif %}
+        </section>
+
+        <!-- CANCEL ORDER -->
+{% if order.status == "PENDING" or order.status == "CONFIRMED" or order.status == "PROCESSING" %}
+    {% if order.payment_status != "PAID" %}
+        <section class="rtf-inv-activity">
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <h2>Cancel Order</h2>
+                    <p>
+                        Cancelling this order will restore the inventory
+                        deducted when it was placed.
+                    </p>
+                </div>
+            </div>
+
+            <form method="post"
+                  action="{% url 'management_order_cancel' order.id %}"
+                  onsubmit="return confirm('Are you sure you want to cancel this order? Recorded stock deductions will be restored.');">
+
+                {% csrf_token %}
+
+                <button type="submit" class="rtf-inv-outline-button">
+                    <i class="bi bi-x-circle"></i>
+                    Cancel Order
+                </button>
+            </form>
+        </section>
+    {% endif %}
+{% endif %}
+
+        <!-- CUSTOMER AND DELIVERY INFORMATION -->
+        <section class="rtf-inv-workspace">
+
+            <div class="rtf-inv-activity">
+                <div class="rtf-inv-activity-heading">
+                    <h2>Customer Information</h2>
+                </div>
+
+                <div class="rtf-order-detail-info">
+                    <p><strong>Name:</strong> {{ order.customer_name }}</p>
+                    <p><strong>Email:</strong> {{ order.email }}</p>
+                    <p><strong>Phone:</strong> {{ order.phone }}</p>
+                    <p><strong>Account:</strong>
+                        {% if order.user %}
+                            {{ order.user.username }}
+                        {% else %}
+                            Guest checkout
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+
+            <div class="rtf-inv-activity">
+                <div class="rtf-inv-activity-heading">
+                    <h2>Delivery Information</h2>
+                </div>
+
+                <div class="rtf-order-detail-info">
+                    <p><strong>Address:</strong> {{ order.address1 }}</p>
+
+                    {% if order.address2 %}
+                        <p>{{ order.address2 }}</p>
+                    {% endif %}
+
+                    <p><strong>City:</strong> {{ order.city }}</p>
+                    <p><strong>County:</strong> {{ order.county }}</p>
+
+                    {% if order.postcode %}
+                        <p><strong>Postcode:</strong> {{ order.postcode }}</p>
+                    {% endif %}
+
+                    <p><strong>Delivery instructions:</strong>
+                        {{ order.delivery_notes|default:"No additional instructions" }}
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ORDERED PRODUCTS -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <h2>Ordered Products</h2>
+                    <p>{{ order_items|length }} product lines</p>
+                </div>
+            </div>
+
+            <div class="rtf-inv-activity-table-wrap">
+                <table class="rtf-inv-activity-table">
+                    <thead>
+                        <tr>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Unit Price</th>
+                            <th>Line Total</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        {% for item in order_items %}
+                            <tr>
+                                <td><strong>{{ item.product_name }}</strong></td>
+                                <td>{{ item.quantity }}</td>
+                                <td>KSh {{ item.unit_price|floatformat:2 }}</td>
+                                <td><strong>KSh {{ item.line_total|floatformat:2 }}</strong></td>
+                            </tr>
+                        {% empty %}
+                            <tr>
+                                <td colspan="4">No products recorded for this order.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- FINANCIAL SUMMARY -->
+            <div class="rtf-order-detail-info">
+                <p><strong>Subtotal:</strong> KSh {{ order.subtotal|floatformat:2 }}</p>
+                <p><strong>Delivery:</strong> KSh {{ order.delivery_fee|floatformat:2 }}</p>
+                <h3>Total: KSh {{ order.total|floatformat:2 }}</h3>
+            </div>
+
+        </section>
+<!-- PAYMENT INFORMATION -->
+<section class="rtf-inv-activity">
+    <div class="rtf-inv-activity-heading">
+        <h2>Payment Information</h2>
+    </div>
+
+    <div class="rtf-order-detail-info">
+        <p>
+            <strong>Payment method:</strong>
+            {{ order.payment_method|default:"Not recorded" }}
+        </p>
+
+        <p>
+            <strong>Payment reference:</strong>
+            {{ order.payment_reference|default:"Not recorded" }}
+        </p>
+
+        <p>
+            <strong>Payment status:</strong>
+            {{ order.get_payment_status_display }}
+        </p>
+
+        {% if order.payment_status == "REFUNDED" %}
+            <hr>
+
+            <h3>Refund Record</h3>
+
+            <p>
+                <strong>Refund reference:</strong>
+                {{ order.refund_reference }}
+            </p>
+
+            <p>
+                <strong>Refund recorded:</strong>
+                {{ order.refunded_at|date:"d M Y, H:i" }}
+            </p>
+
+            <p>
+                <strong>Processed by:</strong>
+                {{ order.refunded_by.username|default:"Unknown" }}
+            </p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- MANUAL M-PESA REFUND -->
+{% if order.payment_status == "PAID" and order.payment_method|lower == "m-pesa" and order.status != "CANCELLED" %}
+    <section class="rtf-inv-activity">
+        <div class="rtf-inv-activity-heading">
+            <div>
+                <h2>Record M-Pesa Refund</h2>
+                <p>
+                    Only record a refund after confirming that
+                    the money has actually been returned.
+                </p>
+            </div>
+        </div>
+
+        <form method="post"
+              action="{% url 'management_order_mark_refunded' order.id %}"
+              onsubmit="return confirm('Have you verified that the M-Pesa refund was successfully sent?');">
+
+            {% csrf_token %}
+
+            <div class="rtf-order-detail-info">
+                <label for="refund-reference">
+                    M-Pesa Refund Transaction Code
+                </label>
+
+                <input
+                    type="text"
+                    name="refund_reference"
+                    id="refund-reference"
+                    maxlength="100"
+                    required
+                    autocomplete="off"
+                    placeholder="Enter refund transaction code"
+                    class="form-control"
+                >
+
+                <button type="submit" class="rtf-inv-add-button">
+
+                    Record Verified Refund
+                </button>
+            </div>
+        </form>
+    </section>
+{% endif %}
+        <!-- MANUAL M-PESA PAYMENT VERIFICATION -->
+{% if order.status != "CANCELLED" and order.payment_status != "PAID" and order.payment_status != "REFUNDED" %}
+    <section class="rtf-inv-activity">
+        <div class="rtf-inv-activity-heading">
+            <div>
+                <h2>Verify M-Pesa Payment</h2>
+                <p>
+                    Confirm that the payment has actually been received
+                    in the business M-Pesa account before recording it.
+                </p>
+            </div>
+        </div>
+
+        <form method="post"
+              action="{% url 'management_order_mark_paid' order.id %}">
+            {% csrf_token %}
+
+            <div class="rtf-order-detail-info">
+                <label for="payment-reference">
+                    M-Pesa Transaction Code
+                </label>
+
+                <input
+                    type="text"
+                    name="payment_reference"
+                    id="payment-reference"
+                    maxlength="100"
+                    required
+                    placeholder="e.g. QAB12CD34E"
+                    autocomplete="off"
+                    class="form-control"
+                >
+
+                <small>
+                    Only enter the transaction code after independently
+                    verifying the payment.
+                </small>
+
+                <button type="submit" class="rtf-inv-add-button">
+                    <i class="bi bi-check-circle"></i>
+                    Confirm Verified Payment
+                </button>
+            </div>
+        </form>
+    </section>
+{% endif %}
+
+    </div>
+</main>
+{% endblock %}

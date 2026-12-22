@@ -1,0 +1,210 @@
+
+{% extends "base.html" %}
+
+{% block title %}Customer Management | Rollin Total Fitness{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main">
+
+        {% include "management/partials/navigation.html" %}
+
+        <!-- PAGE HEADING -->
+        <section class="rtf-inv-heading">
+            <div>
+                <h1>Customer Management</h1>
+                <p>View registered customers and manage their store relationships.</p>
+            </div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="rtf-inv-summary">
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Registered Customers</small>
+                    <strong>{{ total_customers }}</strong>
+                    <span>Customer accounts in your store</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Customers with Orders</small>
+                    <strong>{{ customers_with_orders }}</strong>
+                    <span>Accounts with at least one order</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Customers without Orders</small>
+                    <strong>{{ customers_without_orders }}</strong>
+                    <span>Accounts yet to place an order</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Matching Customers</small>
+                    <strong>{{ matching_customers }}</strong>
+                    <span>Based on your current search</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- CUSTOMER DIRECTORY -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">CUSTOMER RELATIONSHIPS</span>
+                    <h2>Customer Directory</h2>
+                    <p>Search and review registered customer accounts.</p>
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+            <form method="get" class="rtf-inv-search-bar">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search by name, username, email or phone..."
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="{% url 'management_customers' %}"
+                   class="rtf-inv-clear-filter">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- CUSTOMER TABLE -->
+            <div class="rtf-inv-activity-table-wrap">
+
+                <table class="rtf-inv-activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Customer</th>
+                            <th>Contact Information</th>
+                            <th>Location</th>
+                            <th>Date Joined</th>
+                            <th>Orders</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for customer in customers %}
+                            <tr>
+
+                                <!-- CUSTOMER -->
+                                <td>
+                                    <a href="{% url 'management_customer_detail' customer.id %}"
+   class="rtf-inv-table-link">
+    <strong>
+        {{ customer.get_full_name|default:customer.username }}
+    </strong>
+</a>
+                                    <br>
+                                    <small>@{{ customer.username }}</small>
+                                </td>
+
+                                <!-- CONTACT -->
+                                <td>
+                                    <div>{{ customer.email|default:"No email provided" }}</div>
+                                    <small>
+                                        {{ customer.profile.phone|default:"No phone provided" }}
+                                    </small>
+                                </td>
+
+                                <!-- LOCATION -->
+                                <td>
+                                    {% if customer.profile.city or customer.profile.county %}
+                                        {{ customer.profile.city }}
+                                        {% if customer.profile.city and customer.profile.county %},{% endif %}
+                                        {{ customer.profile.county }}
+                                    {% else %}
+                                        Not provided
+                                    {% endif %}
+                                </td>
+
+                                <!-- REGISTRATION DATE -->
+                                <td>
+                                    {{ customer.date_joined|date:"d M Y" }}
+                                </td>
+
+                                <!-- ORDER COUNT -->
+                                <td>
+                                    {{ customer.order_count }}
+                                    order{{ customer.order_count|pluralize }}
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="5" class="rtf-inv-no-activity">
+                                    {% if search_query %}
+                                        No customers matched your search.
+                                        Try another name, email or phone number.
+                                    {% else %}
+                                        No registered customers yet.
+                                        Customer accounts will appear here when people register.
+                                    {% endif %}
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <!-- PAGINATION -->
+            {% if page_obj.has_other_pages %}
+                <nav aria-label="Customer directory pagination">
+                    <ul class="pagination justify-content-center mt-4">
+
+                        {% if page_obj.has_previous %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.previous_page_number }}&q={{ search_query|urlencode }}">
+                                    Previous
+                                </a>
+                            </li>
+                        {% endif %}
+
+                        <li class="page-item disabled">
+                            <span class="page-link">
+                                Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                            </span>
+                        </li>
+
+                        {% if page_obj.has_next %}
+                            <li class="page-item">
+                                <a class="page-link"
+                                   href="?page={{ page_obj.next_page_number }}&q={{ search_query|urlencode }}">
+                                    Next
+                                </a>
+                            </li>
+                        {% endif %}
+
+                    </ul>
+                </nav>
+            {% endif %}
+
+        </section>
+
+    </div>
+</main>
+{% endblock %}

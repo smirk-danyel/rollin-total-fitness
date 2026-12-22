@@ -1,0 +1,315 @@
+{% extends "base.html" %}
+
+{% block title %}Management Dashboard | Rollin Total Fitness{% endblock %}
+
+{% block content %}
+
+<main class="rtf-inv-v2 rtf-management-dashboard">
+    <div class="rtf-inv-main">
+
+        {% include "management/partials/navigation.html" %}
+
+        <!-- PAGE HEADING -->
+        <section class="rtf-inv-heading">
+            <div>
+                <span class="rtf-inv-eyebrow">STORE OVERVIEW</span>
+                <h1>Management Dashboard</h1>
+                <p>Overview of your store's performance and operations.</p>
+            </div>
+
+            <div class="rtf-inv-heading-actions">
+                <a href="{% url 'inventory_dashboard' %}"
+                   class="rtf-inv-outline-button">
+                    <i class="bi bi-box-seam"></i> Inventory
+                </a>
+
+                <a href="{% url 'management_products' %}"
+                   class="rtf-inv-add-button">
+                    <i class="bi bi-grid"></i> Manage Products
+                </a>
+            </div>
+        </section>
+
+
+        <!-- BUSINESS SUMMARY -->
+        <section class="rtf-inv-summary">
+
+            <article class="rtf-inv-summary-card">
+
+
+                <div>
+                    <small>Total Revenue</small>
+                    <strong>KSh {{ total_revenue|floatformat:2 }}</strong>
+                    <span>{{ total_paid_orders }} paid orders</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card warning">
+
+
+                <div>
+                    <small>Total Orders</small>
+                    <strong>{{ total_orders }}</strong>
+                    <span>{{ unpaid_orders }} awaiting payment</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+
+
+                <div>
+                    <small>Customers</small>
+                    <strong>{{ total_customers }}</strong>
+                    <span>Registered customer accounts</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card danger">
+
+
+                <div>
+                    <small>Total Products</small>
+                    <strong>{{ total_products }}</strong>
+                    <span>
+                        {{ low_stock_products }} low stock ·
+                        {{ out_of_stock_products }} out of stock
+                    </span>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- ORDER OVERVIEW -->
+        <section class="rtf-inv-activity rtf-dashboard-order-overview">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">ORDER STATUS</span>
+                    <h2>Order Overview</h2>
+                    <p>Current fulfilment status across all orders.</p>
+                </div>
+
+                <a href="{% url 'management_orders' %}">
+                    View All Orders
+                </a>
+            </div>
+
+            <div class="rtf-dashboard-order-grid">
+
+                <div class="rtf-dashboard-order-stat warning">
+                    <span>Pending</span>
+                    <strong>{{ pending_orders }}</strong>
+                </div>
+
+                <div class="rtf-dashboard-order-stat">
+                    <span>Confirmed</span>
+                    <strong>{{ confirmed_orders }}</strong>
+                </div>
+
+                <div class="rtf-dashboard-order-stat">
+                    <span>Processing</span>
+                    <strong>{{ processing_orders }}</strong>
+                </div>
+
+                <div class="rtf-dashboard-order-stat">
+                    <span>Shipped</span>
+                    <strong>{{ shipped_orders }}</strong>
+                </div>
+
+                <div class="rtf-dashboard-order-stat success">
+                    <span>Delivered</span>
+                    <strong>{{ delivered_orders }}</strong>
+                </div>
+
+                <div class="rtf-dashboard-order-stat danger">
+                    <span>Cancelled</span>
+                    <strong>{{ cancelled_orders }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECENT ORDERS -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">LATEST TRANSACTIONS</span>
+                    <h2>Recent Orders</h2>
+                    <p>The five most recently placed orders.</p>
+                </div>
+
+                <a href="{% url 'management_orders' %}">
+                    View All Orders
+                </a>
+            </div>
+
+            {% if recent_orders %}
+                <div class="rtf-inv-activity-table-wrap">
+                    <table class="rtf-inv-activity-table rtf-dashboard-orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>ORDER</th>
+                                <th>CUSTOMER</th>
+                                <th>DATE</th>
+                                <th>ORDER STATUS</th>
+                                <th>PAYMENT</th>
+                                <th>TOTAL</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for order in recent_orders %}
+                                <tr>
+                                    <td>
+                                        <strong>
+                                            <a href="{% url 'management_order_detail' order.id %}">
+                                                {{ order.order_number }}
+                                            </a>
+                                        </strong>
+                                    </td>
+
+                                    <td>
+                                        <strong>{{ order.customer_name }}</strong>
+                                        <br>
+                                        <small>{{ order.phone }}</small>
+                                    </td>
+
+                                    <td>
+                                        {{ order.created_at|date:"d M Y" }}
+                                        <br>
+                                        <small>{{ order.created_at|date:"H:i" }}</small>
+                                    </td>
+
+                                    <td>
+                                        {% if order.status == "PENDING" %}
+                                            <span class="rtf-inv-badge warning">Pending</span>
+                                        {% elif order.status == "CANCELLED" %}
+                                            <span class="rtf-inv-badge danger">Cancelled</span>
+                                        {% elif order.status == "DELIVERED" %}
+                                            <span class="rtf-inv-badge success">Delivered</span>
+                                        {% else %}
+                                            <span class="rtf-inv-badge">
+                                                {{ order.get_status_display }}
+                                            </span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        {% if order.payment_status == "PAID" %}
+                                            <span class="rtf-inv-badge success">Paid</span>
+                                        {% elif order.payment_status == "FAILED" %}
+                                            <span class="rtf-inv-badge danger">Failed</span>
+                                        {% elif order.payment_status == "REFUNDED" %}
+                                            <span class="rtf-inv-badge warning">Refunded</span>
+                                        {% else %}
+                                            <span class="rtf-inv-badge warning">Pending</span>
+                                        {% endif %}
+                                    </td>
+
+                                    <td>
+                                        <strong>KSh {{ order.total|floatformat:2 }}</strong>
+                                    </td>
+
+                                    <td>
+                                        <a href="{% url 'management_order_detail' order.id %}"
+                                           class="rtf-dashboard-view-link">
+                                            View
+                                        </a>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+            {% else %}
+                <div class="rtf-inv-no-activity">
+                    <i class="bi bi-receipt"></i>
+                    <p>No orders have been placed yet.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+
+        <!-- RECENT STOCK ACTIVITY -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">INVENTORY TRACKING</span>
+                    <h2>Recent Stock Activity</h2>
+                    <p>The latest recorded inventory movements.</p>
+                </div>
+
+                <a href="{% url 'management_stock_history' %}">
+                    View Stock History
+                </a>
+            </div>
+
+            {% if recent_movements %}
+                <div class="rtf-inv-activity-table-wrap">
+                    <table class="rtf-inv-activity-table">
+
+                        <thead>
+                            <tr>
+                                <th>PRODUCT</th>
+                                <th>MOVEMENT</th>
+                                <th>QUANTITY CHANGE</th>
+                                <th>STOCK AFTER</th>
+                                <th>REASON</th>
+                                <th>DATE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for movement in recent_movements %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ movement.product.name }}</strong>
+                                    </td>
+
+                                    <td>
+                                        {{ movement.get_movement_type_display }}
+                                    </td>
+
+                                    <td>
+                                        {{ movement.quantity_change }}
+                                    </td>
+
+                                    <td>
+                                        {{ movement.stock_after }}
+                                    </td>
+
+                                    <td>
+                                        {{ movement.reason|default:"—" }}
+                                    </td>
+
+                                    <td>
+                                        {{ movement.created_at|date:"d M Y, H:i" }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+
+                    </table>
+                </div>
+            {% else %}
+                <div class="rtf-inv-no-activity">
+                    <i class="bi bi-box-seam"></i>
+                    <p>No stock activity recorded yet.</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+    </div>
+</main>
+
+{% endblock %}
