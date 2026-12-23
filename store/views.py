@@ -260,9 +260,11 @@ def home(request):
     all_products = Product.objects.all()
 
     hero_creatine = (
-        all_products.filter(name__icontains="creatine", image__isnull=False)
+        all_products.filter(
+            name__iexact="Creatine Monohydrate",
+            image__icontains="applied-nutrition",
+        )
         .exclude(image="")
-        .order_by("id")
         .first()
     )
 
@@ -278,12 +280,15 @@ def home(request):
     categories = Category.objects.all().order_by("name")
 
     for category in categories:
-        category.featured_product = (
-            Product.objects.filter(category=category, image__isnull=False)
-            .exclude(image="")
-            .order_by("-id")
-            .first()
-        )
+        if category.name == "Pre-Workout" and hero_c4:
+            category.featured_product = hero_c4
+        else:
+            category.featured_product = (
+                Product.objects.filter(category=category, image__isnull=False)
+                .exclude(image="")
+                .order_by("-id")
+                .first()
+            )
 
     return render(
         request,
@@ -1098,6 +1103,115 @@ def management_order_update_status(request, order_id):
                 "That order status change is not permitted.",
             )
 
+        elif new_status == "CONFIRMED":
+            order_items = list(
+                order.items.select_related("product").order_by("product_id", "id")
+            )
+
+            product_ids = {item.product_id for item in order_items}
+
+            locked_products = {
+                product.pk: product
+                for product in Product.objects.select_for_update()
+                .filter(pk__in=product_ids)
+                .order_by("pk")
+            }
+
+            if len(locked_products) != len(product_ids):
+                messages.error(
+                    request,
+                    "One or more products are unavailable. Please review this order.",
+                )
+
+            else:
+                quantities = {}
+
+                for item in order_items:
+                    quantities[item.product_id] = (
+                        quantities.get(item.product_id, 0) + item.quantity
+                    )
+
+                tracked_quantities = {
+                    product_id: quantity
+                    for product_id, quantity in quantities.items()
+                    if locked_products[product_id].track_inventory
+                }
+
+                order_reason = f"Order {order.order_number}"
+
+                existing_movements = list(
+                    StockMovement.objects.select_for_update().filter(
+                        movement_type="SALE",
+                        reason=order_reason,
+                    )
+                )
+
+                recorded_quantities = {}
+
+                for movement in existing_movements:
+                    if movement.quantity_change >= 0:
+                        recorded_quantities["invalid"] = True
+                        break
+
+                    recorded_quantities[movement.product_id] = recorded_quantities.get(
+                        movement.product_id, 0
+                    ) + abs(movement.quantity_change)
+
+                if existing_movements and recorded_quantities != tracked_quantities:
+                    messages.error(
+                        request,
+                        "Existing stock movements do not match this order. "
+                        "Please review the inventory history before confirming.",
+                    )
+
+                else:
+                    stock_errors = []
+
+                    if not existing_movements:
+                        for product_id, quantity in tracked_quantities.items():
+                            product = locked_products[product_id]
+
+                            if quantity > product.stock_quantity:
+                                stock_errors.append(
+                                    f"{product.name}: only "
+                                    f"{product.stock_quantity} units remain."
+                                )
+
+                    if stock_errors:
+                        messages.error(
+                            request,
+                            "Cannot confirm this order. " + " ".join(stock_errors),
+                        )
+
+                    else:
+                        if not existing_movements:
+                            for product_id, quantity in tracked_quantities.items():
+                                product = locked_products[product_id]
+
+                                stock_before = product.stock_quantity
+                                stock_after = stock_before - quantity
+
+                                product.stock_quantity = stock_after
+                                product.save(update_fields=["stock_quantity"])
+
+                                StockMovement.objects.create(
+                                    product=product,
+                                    movement_type="SALE",
+                                    quantity_change=-quantity,
+                                    stock_before=stock_before,
+                                    stock_after=stock_after,
+                                    reason=order_reason,
+                                    created_by=request.user,
+                                )
+
+                        order.status = "CONFIRMED"
+                        order.save(update_fields=["status", "updated_at"])
+
+                        messages.success(
+                            request,
+                            f"{order.order_number} confirmed successfully.",
+                        )
+
         elif (
             new_status in ["PROCESSING", "SHIPPED", "DELIVERED"]
             and order.payment_status != "PAID"
@@ -1120,7 +1234,6 @@ def management_order_update_status(request, order_id):
         "management_order_detail",
         order_id=order_id,
     )
-
     # ==========================================
 
 
@@ -1222,8 +1335,7 @@ def management_order_cancel(request, order_id):
 
                     messages.success(
                         request,
-                        f"{order.order_number} was cancelled successfully. "
-                        "Recorded stock deductions have been restored.",
+                        f"{order.order_number} was cancelled successfully.",
                     )
 
     return redirect(

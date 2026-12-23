@@ -1,57 +1,331 @@
 {% extends "base.html" %}
+{% load static %}
 {% block title %}Order Confirmation | Rollin Total Fitness{% endblock %}
+
 {% block content %}
-    <main class="rtf-checkout-page">
-        <div class="container">
-            <section class="rtf-order-success">
+<main class="rtf-order-page">
+    <div class="container">
+
+        <!-- ORDER SUCCESS HEADER -->
+        {% if order.status == "CANCELLED" %}
+            <section class="rtf-order-hero rtf-order-hero-cancelled">
+                <div class="rtf-order-success-icon">
+                    <i class="bi bi-x-lg"></i>
+                </div>
+                <p class="rtf-checkout-eyebrow">ROLLIN TOTAL FITNESS</p>
+                <h1>Order Cancelled</h1>
+                <p>This order has been cancelled. Please contact our team if you need assistance.</p>
+            </section>
+        {% else %}
+            <section class="rtf-order-hero">
                 <div class="rtf-order-success-icon">
                     <i class="bi bi-check-lg"></i>
                 </div>
+
                 <p class="rtf-checkout-eyebrow">ROLLIN TOTAL FITNESS</p>
-                <h1>Order Received</h1>
+
+                <h1>
+                    {% if order.status == "DELIVERED" %}
+                        Your order has been delivered!
+                    {% elif order.status == "SHIPPED" %}
+                        Your order is on its way!
+                    {% elif order.status == "PROCESSING" %}
+                        Your order is being prepared!
+                    {% elif order.status == "CONFIRMED" %}
+                        Your order is confirmed!
+                    {% else %}
+                        Woohoo! Your order has been received.
+                    {% endif %}
+                </h1>
+
                 <p>
-                    Thank you for shopping with us. Your order has been
-                    received and is awaiting confirmation.
+                    {% if order.status == "DELIVERED" %}
+                        We hope you enjoy your purchase. Thank you for shopping with us!
+                    {% elif order.status == "SHIPPED" %}
+                        Your order has been shipped. Thank you for shopping with us!
+                    {% elif order.status == "PROCESSING" %}
+                        We're preparing your items for delivery.
+                    {% elif order.status == "CONFIRMED" %}
+                        Your order has been confirmed. We're getting it ready.
+                    {% else %}
+                        Thank you for shopping with us. Your order is awaiting confirmation.
+                    {% endif %}
                 </p>
-                <div class="rtf-order-number">
-                    <span>Order Number</span>
-                    <strong>{{ order.order_number }}</strong>
+            </section>
+        {% endif %}
+
+
+        <!-- ORDER PROGRESS TRACKER -->
+        {% if order.status != "CANCELLED" %}
+            <section class="rtf-order-progress"
+                     data-status="{{ order.status }}"
+                     aria-label="Order progress">
+
+                <div class="rtf-order-progress-track">
+                    <div class="rtf-order-progress-fill"></div>
                 </div>
-                <div class="rtf-order-status">
-                    <div>
-                        <span>Order Status</span>
-                        <strong>{{ order.get_status_display }}</strong>
+
+                <div class="rtf-order-progress-step
+                    {% if order.status != 'CANCELLED' %}is-complete{% endif %}
+                    {% if order.status == 'PENDING' %}is-current{% endif %}">
+                    <span class="rtf-progress-dot">
+                        <i class="bi bi-check-lg"></i>
+                    </span>
+                    <strong>Ordered</strong>
+                    <small>Order received</small>
+                </div>
+
+                <div class="rtf-order-progress-step
+                    {% if order.status == 'CONFIRMED' or order.status == 'PROCESSING' or order.status == 'SHIPPED' or order.status == 'DELIVERED' %}is-complete{% endif %}
+                    {% if order.status == 'CONFIRMED' %}is-current{% endif %}">
+                    <span class="rtf-progress-dot">
+                        <i class="bi bi-check-lg"></i>
+                    </span>
+                    <strong>Confirmed</strong>
+                    <small>Order approved</small>
+                </div>
+
+                <div class="rtf-order-progress-step
+                    {% if order.status == 'PROCESSING' or order.status == 'SHIPPED' or order.status == 'DELIVERED' %}is-complete{% endif %}
+                    {% if order.status == 'PROCESSING' %}is-current{% endif %}">
+                    <span class="rtf-progress-dot">
+                        <i class="bi bi-check-lg"></i>
+                    </span>
+                    <strong>Processing</strong>
+                    <small>Being prepared</small>
+                </div>
+
+                <div class="rtf-order-progress-step
+                    {% if order.status == 'SHIPPED' or order.status == 'DELIVERED' %}is-complete{% endif %}
+                    {% if order.status == 'SHIPPED' %}is-current{% endif %}">
+                    <span class="rtf-progress-dot">
+                        <i class="bi bi-check-lg"></i>
+                    </span>
+                    <strong>Shipped</strong>
+                    <small>On the way</small>
+                </div>
+
+                <div class="rtf-order-progress-step
+                    {% if order.status == 'DELIVERED' %}is-complete is-current{% endif %}">
+                    <span class="rtf-progress-dot">
+                        <i class="bi bi-check-lg"></i>
+                    </span>
+                    <strong>Delivered</strong>
+                    <small>Order completed</small>
+                </div>
+
+            </section>
+        {% endif %}
+
+
+        <!-- ORDER DETAILS CARD -->
+        <section class="rtf-order-details-card">
+
+            <div class="rtf-order-details-heading">
+                <div>
+                    <p class="rtf-section-eyebrow">YOUR PURCHASE</p>
+                    <h2>Order details</h2>
+                </div>
+
+                <div class="rtf-order-reference">
+                    <span>Confirmation number</span>
+                    <strong>{{ order.order_number }}</strong>
+                    <small>{{ order.created_at|date:"d M Y" }}</small>
+                </div>
+            </div>
+
+
+            <!-- ORDERED PRODUCTS -->
+            <div class="rtf-confirmation-products">
+
+                {% for item in order_items %}
+                    <div class="rtf-confirmation-product">
+
+                        <div class="rtf-confirmation-product-image">
+                            {% if item.product.image %}
+                                <img src="{{ item.product.image.url }}"
+                                     alt="{{ item.product_name }}"
+                                     loading="lazy">
+                            {% else %}
+                                <div class="rtf-product-image-placeholder">
+                                    <i class="bi bi-image"></i>
+                                </div>
+                            {% endif %}
+                        </div>
+
+                        <div class="rtf-confirmation-product-info">
+                            <h3>{{ item.product_name }}</h3>
+                            <span>Quantity: {{ item.quantity }}</span>
+                            <small>
+                                KSh {{ item.unit_price|floatformat:2 }} each
+                            </small>
+                        </div>
+
+                        <strong class="rtf-confirmation-product-price">
+                            KSh {{ item.line_total|floatformat:2 }}
+                        </strong>
+
                     </div>
-                    <div>
-                        <span>Payment Status</span>
+                {% endfor %}
+
+            </div>
+
+
+            <!-- CUSTOMER AND FINANCIAL DETAILS -->
+            <div class="rtf-order-information-grid">
+
+                <!-- DELIVERY INFORMATION -->
+                <section class="rtf-order-information">
+                    <div class="rtf-order-information-title">
+                        <i class="bi bi-geo-alt"></i>
+                        <h3>Delivery details</h3>
+                    </div>
+
+                    <strong>{{ order.customer_name }}</strong>
+
+                    <p>
+                        {{ order.address1 }}
+                        {% if order.address2 %}
+                            <br>{{ order.address2 }}
+                        {% endif %}
+                        <br>{{ order.city }}
+                        <br>{{ order.county }}
+                        {% if order.postcode %}
+                            <br>{{ order.postcode }}
+                        {% endif %}
+                    </p>
+
+                    <div class="rtf-order-contact-details">
+                        <span><i class="bi bi-telephone"></i> {{ order.phone }}</span>
+                        <span><i class="bi bi-envelope"></i> {{ order.email }}</span>
+                    </div>
+
+                    {% if order.delivery_notes %}
+                        <div class="rtf-delivery-notes">
+                            <strong>Delivery instructions</strong>
+                            <p>{{ order.delivery_notes }}</p>
+                        </div>
+                    {% endif %}
+                </section>
+
+
+                <!-- PAYMENT AND ORDER SUMMARY -->
+                <section class="rtf-order-information">
+
+                    <div class="rtf-order-information-title">
+                        <i class="bi bi-receipt"></i>
+                        <h3>Payment & summary</h3>
+                    </div>
+
+                    <div class="rtf-payment-status">
+                        <span>Payment status</span>
                         <strong>{{ order.get_payment_status_display }}</strong>
                     </div>
-                </div>
-                <div class="rtf-order-confirmation-items">
-                    <h2>Order Summary</h2>
-                    {% for item in order_items %}
-                        <div class="rtf-order-confirmation-item">
-                            <div>
-                                <strong>{{ item.product_name }}</strong>
-                                <span>Quantity: {{ item.quantity }}</span>
-                            </div>
-                            <strong>KSh {{ item.line_total|floatformat:2 }}</strong>
-                        </div>
-                    {% endfor %}
-                    <div class="rtf-checkout-total">
-                        <span>Products total</span>
-                        <strong>KSh {{ order.subtotal|floatformat:2 }}</strong>
-                    </div>
-                    <p class="rtf-checkout-summary-note">
-                        Delivery charges and payment arrangements will be
-                        confirmed separately.
-                    </p>
-                </div>
-                <a href="{% url 'home' %}" class="rtf-cart-checkout">
-                    Continue Shopping
 
-                </a>
-            </section>
-        </div>
-    </main>
+                    <div class="rtf-payment-method">
+                        <span>Payment method</span>
+                        <strong>
+                            {{ order.payment_method|default:"To be arranged" }}
+                        </strong>
+                    </div>
+
+                    {% if order.payment_reference %}
+                        <div class="rtf-payment-method">
+                            <span>Payment reference</span>
+                            <strong>{{ order.payment_reference }}</strong>
+                        </div>
+                    {% endif %}
+
+                    <div class="rtf-order-cost-breakdown">
+                        <div>
+                            <span>Subtotal</span>
+                            <strong>KSh {{ order.subtotal|floatformat:2 }}</strong>
+                        </div>
+
+                        <div>
+                            <span>Delivery</span>
+                            <strong>
+                                {% if order.delivery_fee %}
+                                    KSh {{ order.delivery_fee|floatformat:2 }}
+                                {% else %}
+                                    To be confirmed
+                                {% endif %}
+                            </strong>
+                        </div>
+                    </div>
+
+                    <div class="rtf-order-grand-total">
+                        <span>
+                            {% if order.delivery_fee %}
+                                Total
+                            {% else %}
+                                Total before delivery
+                            {% endif %}
+                        </span>
+                        <strong>KSh {{ order.total|floatformat:2 }}</strong>
+                    </div>
+
+                    {% if not order.delivery_fee %}
+                        <p class="rtf-order-summary-note">
+                            Delivery charges will be confirmed separately.
+                        </p>
+                    {% endif %}
+
+                </section>
+
+            </div>
+
+
+            <!-- ORDER STATUS INFORMATION -->
+            <div class="rtf-order-status-footer">
+                <span>Current order status</span>
+                <strong class="rtf-order-status-badge
+                    {% if order.status == 'CANCELLED' %}is-cancelled{% endif %}">
+                    {{ order.get_status_display }}
+                </strong>
+            </div>
+
+        </section>
+
+
+      <section class="rtf-order-shop-information">
+
+    <a href="{% url 'home' %}" class="rtf-order-brand">
+        <img src="{% get_media_prefix %}uploads/rollin-total-fitness%20logo.webp"
+             alt="Rollin Total Fitness"
+             class="brand-logo">
+
+        <span class="brand-copy">
+            <strong>ROLLIN</strong>
+            <small>TOTAL FITNESS <span>• ELDORET</span></small>
+        </span>
+    </a>
+
+    <p class="rtf-order-shop-tagline">
+        Your fitness journey matters to us.
+        We're glad to be part of it.
+    </p>
+
+</section>
+
+
+        <!-- ORDER ACTIONS -->
+        <section class="rtf-order-actions">
+
+            <a href="{{ whatsapp_url }}"
+               class="rtf-whatsapp-order"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="bi bi-whatsapp"></i>
+                Order via WhatsApp
+            </a>
+
+            <a href="{% url 'home' %}" class="rtf-continue-shopping">
+                Continue Shopping
+            </a>
+
+        </section>
+
+    </div>
+</main>
 {% endblock %}

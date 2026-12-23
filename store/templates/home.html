@@ -39,6 +39,100 @@
         </div>
       </div>
     </section>
+        <!-- POPULAR PICKS SECTION -->
+    {% if hero_creatine or hero_c4 %}
+    <section class="home-popular-section">
+      <div class="container px-4 px-lg-5">
+
+        <div class="home-popular-heading">
+          <div>
+            <p class="home-section-eyebrow">POPULAR PICKS</p>
+            <p>Explore some of our featured supplements.</p>
+          </div>
+        </div>
+
+        <div class="home-popular-grid">
+
+          <!-- CREATINE -->
+          {% if hero_creatine %}
+          <a href="{% url 'product' hero_creatine.id %}"
+             class="home-popular-card">
+
+            <div class="home-popular-image-wrap">
+              <img src="{{ hero_creatine.image.url }}"
+                   alt="{{ hero_creatine.name }}"
+                   class="home-popular-image"
+                   loading="lazy">
+            </div>
+
+            <div class="home-popular-info">
+              <div>
+                <p class="home-popular-category">
+                  {{ hero_creatine.category.name }}
+                </p>
+                <h3>{{ hero_creatine.name }}</h3>
+
+                <div class="home-popular-price">
+                  {% if hero_creatine.is_sale and hero_creatine.sale_price > 0 %}
+                    <span class="home-popular-old-price">
+                      KSh {{ hero_creatine.price|floatformat:0 }}
+                    </span>
+                    <strong>
+                      KSh {{ hero_creatine.sale_price|floatformat:0 }}
+                    </strong>
+                  {% else %}
+                    <strong>
+                      KSh {{ hero_creatine.price|floatformat:0 }}
+                    </strong>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </a>
+          {% endif %}
+
+          <!-- C4 PRE-WORKOUT -->
+          {% if hero_c4 %}
+          <a href="{% url 'product' hero_c4.id %}"
+             class="home-popular-card">
+
+            <div class="home-popular-image-wrap">
+              <img src="{{ hero_c4.image.url }}"
+                   alt="{{ hero_c4.name }}"
+                   class="home-popular-image"
+                   loading="lazy">
+            </div>
+
+            <div class="home-popular-info">
+              <div>
+                <p class="home-popular-category">
+                  {{ hero_c4.category.name }}
+                </p>
+                <h3>{{ hero_c4.name }}</h3>
+
+                <div class="home-popular-price">
+                  {% if hero_c4.is_sale and hero_c4.sale_price > 0 %}
+                    <span class="home-popular-old-price">
+                      KSh {{ hero_c4.price|floatformat:0 }}
+                    </span>
+                    <strong>
+                      KSh {{ hero_c4.sale_price|floatformat:0 }}
+                    </strong>
+                  {% else %}
+                    <strong>
+                      KSh {{ hero_c4.price|floatformat:0 }}
+                    </strong>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </a>
+          {% endif %}
+
+        </div>
+      </div>
+    </section>
+    {% endif %}
     <!-- PRODUCTS SECTION -->
     <section class="home-products py-5" id="shop-products">
       <div class="container px-4 px-lg-5">

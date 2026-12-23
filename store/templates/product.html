@@ -99,14 +99,35 @@
               <button type="button" id="quantity-plus" aria-label="Increase quantity">+</button>
             </div>
           </div>
-          <!-- Actions -->
-          <div class="rtf-detail-actions">
-            <button type="button"
-                    value="{{ product.id }}"
-                    class="rtf-add-cart-button"
-                    id="add-cart">Add to Cart</button>
-            <a href="{% url 'home' %}" class="rtf-continue-shopping">Continue Shopping</a>
-          </div>
+        <!-- Actions -->
+<div class="rtf-detail-actions">
+
+    <div class="rtf-detail-purchase-buttons">
+        <button type="button"
+        value="{{ product.id }}"
+        class="rtf-add-cart-button"
+        id="add-cart">
+    <i class="bi bi-cart-fill"></i>
+    Add to Cart
+</button>
+
+        <button type="button"
+                value="{{ product.id }}"
+                class="rtf-order-now-button"
+                id="order-now">
+            Order Now
+        </button>
+    </div>
+
+    <p id="rtf-product-action-feedback"
+       class="rtf-product-action-feedback"
+       aria-live="polite"></p>
+
+    <a href="{% url 'home' %}" class="rtf-continue-shopping">
+        Continue Shopping
+    </a>
+
+</div>
         </div>
       </div>
     </div>
@@ -136,39 +157,66 @@
     }
   });
 
-  // Add product to cart
-  $(document).on("click", "#add-cart", function (e) {
-    e.preventDefault();
-
+ // Add product to cart or proceed directly to checkout
+function addProductToCart(redirectToCheckout, button) {
     const quantity = Math.max(
-      1,
-      parseInt($("#product-quantity").val(), 10) || 1
+        1,
+        parseInt(quantityInput.value, 10) || 1
     );
 
+    const productId = button.value;
+    const feedback = document.getElementById(
+        "rtf-product-action-feedback"
+    );
+
+    button.disabled = true;
+    button.textContent = redirectToCheckout ? "Processing..." : "Adding...";
+
     $.ajax({
-      type: "POST",
-      url: "{% url 'cart_add' %}",
-      data: {
-        product_id: $("#add-cart").val(),
-        quantity: quantity,
-        csrfmiddlewaretoken: "{{ csrf_token }}",
-        action: "post"
-      },
+        type: "POST",
+        url: "{% url 'cart_add' %}",
+        data: {
+            product_id: productId,
+            quantity: quantity,
+            csrfmiddlewaretoken: "{{ csrf_token }}",
+            action: "post"
+        },
 
-      success: function (json) {
-        const cartQuantity = document.getElementById("cart_quantity");
+        success: function (json) {
+            const cartQuantity = document.getElementById("cart_quantity");
 
-        if (cartQuantity) {
-          cartQuantity.innerHTML = json.qty;
+            if (cartQuantity) {
+                cartQuantity.innerHTML = json.qty;
+            }
+
+            if (redirectToCheckout) {
+                window.location.href = "{% url 'checkout' %}";
+            } else {
+                location.reload();
+            }
+        },
+
+        error: function (xhr) {
+            const errorMessage =
+                xhr.responseJSON?.error ||
+                "Unable to add this product. Please try again.";
+
+            feedback.textContent = errorMessage;
+
+            button.disabled = false;
+            button.innerHTML = redirectToCheckout
+                ? "Order Now"
+                : '<i class="bi bi-cart-fill"></i> Add to Cart;'
         }
-
-        location.reload();
-      },
-
-      error: function (xhr, errmsg, err) {
-        console.error("Unable to add product to cart:", errmsg);
-      }
     });
-  });
+}
+
+$("#add-cart").on("click", function () {
+    addProductToCart(false, this);
+});
+
+$("#order-now").on("click", function () {
+    addProductToCart(true, this);
+});
   </script>
 {% endblock %}
