@@ -11,87 +11,30 @@
       <div class="container-fluid px-3 px-xl-4">
         <div class="row align-items-stretch g-3">
           <!-- LEFT: MAIN HERO -->
-          <div class="col-lg-8">
+          <div class="col-12">
            <div class="home-hero-card">
 
-  <!-- BACKGROUND SLIDESHOW -->
- <div class="home-hero-slides" aria-hidden="true">
+            <!-- SINGLE STATIC HERO IMAGE -->
+<img
+  class="home-hero-image"
+  src="{% static 'assets/Main.png' %}"
+  alt=""
+  fetchpriority="high"
+>
 
-  <!-- FIRST: IMAGE 3 -->
-  <div class="home-hero-slide home-hero-slide-3 is-active">
-    <img src="{% static 'assets/home-hero-slides/home-header.jpeg' %}" alt="">
+<!-- DARK OVERLAY -->
+<div class="home-hero-overlay" aria-hidden="true"></div>
+
+<!-- HERO CONTENT -->
+<div class="home-hero-content">
+  <div class="home-hero-actions">
+    <a href="#shop-products" class="btn btn-dark">Explore Products</a>
+    <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
   </div>
-
-  <!-- SECOND: IMAGE 5 -->
-  <div class="home-hero-slide home-hero-slide-5">
-    <img src="{% static 'assets/home-hero-slides/header-background.jpeg' %}" alt="">
-  </div>
-
-  <!-- THIRD: IMAGE 4 -->
-  <div class="home-hero-slide home-hero-slide-4">
-    <img src="{% static 'assets/home-hero-slides/home-about-header-3.jpeg' %}" alt="">
-  </div>
-
-  <!-- FOURTH: IMAGE 2 -->
-  <div class="home-hero-slide home-hero-slide-2">
-    <img src="{% static 'assets/home-hero-slides/about-header.jpeg' %}" alt="">
-  </div>
-
-  <!-- FIFTH: IMAGE 1 -->
-  <div class="home-hero-slide home-hero-slide-1">
-    <img src="{% static 'assets/home-hero-slides/about-header-2.jpeg' %}" alt="">
-  </div>
-
 </div>
 
-  <!-- DARK OVERLAY -->
-  <div class="home-hero-overlay"></div>
-
-  <!-- FIXED HEADING AND BUTTONS -->
-  <div class="home-hero-content">
-    <h1>
-      Fuel your
-      <span>FITNESS.</span>
-    </h1>
-
-    <div class="home-hero-actions">
-      <a href="#shop-products" class="btn btn-dark">Explore Products</a>
-      <a href="{% url 'category_summary' %}" class="btn btn-outline-dark">Browse Categories</a>
-    </div>
-  </div>
 
 </div>
-          </div>
-          <!-- RIGHT: POPULAR PRODUCT CARDS -->
-          <div class="col-lg-4">
-            <div class="home-promo-stack">
-              {% if hero_creatine %}
-                <a href="{% url 'product' hero_creatine.id %}"
-                   class="home-promo-card home-promo-creatine">
-                  <img src="/media/uploads/creatine%20popular%20items.jpeg"
-                       alt="Popular Creatine"
-                       class="home-promo-image">
-                  <div class="home-promo-content">
-                    <span class="home-promo-label">POPULAR ITEM</span>
-                    <h2>CREATINE</h2>
-                    <span class="home-promo-button">SHOP CREATINE</span>
-                  </div>
-                </a>
-              {% endif %}
-              {% if hero_c4 %}
-                <a href="{% url 'product' hero_c4.id %}"
-                   class="home-promo-card home-promo-c4">
-                  <img src="/media/uploads/c4%20popular%20items.jpeg"
-                       alt="Popular C4 Pre-Workout"
-                       class="home-promo-image">
-                  <div class="home-promo-content">
-                    <span class="home-promo-label">POPULAR ITEM</span>
-                    <h2>C4 PRE-WORKOUT</h2>
-                    <span class="home-promo-button">SHOP C4</span>
-                  </div>
-                </a>
-              {% endif %}
-            </div>
           </div>
         </div>
       </div>
@@ -464,27 +407,4 @@
       </div>
     </section>
   </main>
-    <script>
-document.addEventListener("DOMContentLoaded", function () {
-    const slides = document.querySelectorAll(
-        ".home-hero-slides .home-hero-slide"
-    );
-
-    if (slides.length < 2) return;
-
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-        return;
-    }
-
-    let currentSlide = 0;
-
-    setInterval(function () {
-        slides[currentSlide].classList.remove("is-active");
-
-        currentSlide = (currentSlide + 1) % slides.length;
-
-        slides[currentSlide].classList.add("is-active");
-    }, 6000);
-});
-</script>
 {% endblock %}
