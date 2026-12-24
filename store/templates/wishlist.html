@@ -75,7 +75,7 @@
                                                     class="wishlist-cart-button"
                                                     aria-label="Add {{ item.product.name }} to cart"
                                                     title="Add to cart">
-                                                <i class="bi bi-bag-plus"></i>
+                                                <i class="bi bi-cart-fill"></i>
                                             </button>
                                         </form>
                                     </div>
@@ -123,7 +123,7 @@ document.querySelectorAll(".wishlist-cart-form").forEach(form => {
 
         try {
 
-            const response = await fetch(form.action, {
+            const response = await fetch(form.getAttribute("action"), {
                 method: "POST",
                 body: new FormData(form),
                 headers: {

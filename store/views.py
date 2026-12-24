@@ -275,6 +275,11 @@ def home(request):
         .first()
     )
 
+    popular_products = [
+        all_products.filter(id=product_id).first()
+        for product_id in [10, 16, 36, 38, 39]
+    ]
+    popular_products = [product for product in popular_products if product]
     products = all_products.order_by("-id")[:4]
 
     categories = Category.objects.all().order_by("name")
@@ -297,6 +302,7 @@ def home(request):
             "products": products,
             "hero_creatine": hero_creatine,
             "hero_c4": hero_c4,
+            "popular_products": popular_products,
             "categories": categories,
             "wishlist_product_ids": get_wishlist_product_ids(request.user),
         },
@@ -348,7 +354,7 @@ def login_user(request):
 
 def logout_user(request):
     logout(request)
-    messages.success(request, ("You have been logged out!"))
+    messages.success(request, "You have been logged out!", extra_tags="danger")
     return redirect("home")
 
 
@@ -386,8 +392,118 @@ def customized_meal_plan(request):
 
 
 # ==========================================
-# CUSTOMER WISHLIST
+# CUSTOMER ORDER HISTORY
 # ==========================================
+
+
+@login_required(login_url="login")
+def customer_order_history(request):
+    # Only show orders belonging to the signed-in customer.
+    all_orders = (
+        Order.objects.filter(user=request.user)
+        .prefetch_related("items__product")
+        .order_by("-created_at", "-id")
+    )
+
+    total_orders = all_orders.count()
+
+    # Group orders to match the customer order page design.
+    shipping_statuses = [
+        "PENDING",
+        "CONFIRMED",
+        "PROCESSING",
+        "SHIPPED",
+    ]
+
+    status_groups = [
+        (
+            "SHIPPING",
+            "On Shipping",
+            all_orders.filter(status__in=shipping_statuses).count(),
+        ),
+        (
+            "ARRIVED",
+            "Arrived",
+            all_orders.filter(status="DELIVERED").count(),
+        ),
+        (
+            "CANCELLED",
+            "Cancelled",
+            all_orders.filter(status="CANCELLED").count(),
+        ),
+    ]
+
+    # Apply the selected order group.
+    selected_status = request.GET.get("status", "").upper()
+
+    orders = all_orders
+
+    if selected_status == "SHIPPING":
+        orders = orders.filter(status__in=shipping_statuses)
+    elif selected_status == "ARRIVED":
+        orders = orders.filter(status="DELIVERED")
+    elif selected_status == "CANCELLED":
+        orders = orders.filter(status="CANCELLED")
+    else:
+        selected_status = ""
+
+    # Paginate the filtered order history.
+    paginator = Paginator(orders, 10)
+    page_obj = paginator.get_page(request.GET.get("page"))
+
+    context = {
+        "orders": page_obj.object_list,
+        "page_obj": page_obj,
+        "total_orders": total_orders,
+        "selected_status": selected_status,
+        "status_groups": status_groups,
+    }
+
+    return render(
+        request,
+        "customer/order_history.html",
+        context,
+    )
+
+
+@login_required(login_url="login")
+def customer_order_detail(request, order_id):
+    # Only the owner of the order can access its details.
+    order = get_object_or_404(
+        Order.objects.prefetch_related("items__product"),
+        pk=order_id,
+        user=request.user,
+    )
+
+    order_items = order.items.all()
+
+    context = {
+        "order": order,
+        "order_items": order_items,
+    }
+
+    return render(
+        request,
+        "customer/order_detail.html",
+        context,
+    )
+
+
+@login_required(login_url="login")
+@require_POST
+def wishlist_add(request, product_id):
+    product = get_object_or_404(Product, id=product_id)
+
+    item, created = WishlistItem.objects.get_or_create(
+        user=request.user, product=product
+    )
+
+    if created:
+        messages.success(request, "Product added to your wishlist.")
+    else:
+        messages.info(request, "This product is already in your wishlist.")
+
+    return redirect(wishlist_return_url(request) or "wishlist")
 
 
 def wishlist(request):
@@ -417,23 +533,6 @@ def wishlist_return_url(request):
         return next_url
 
     return None
-
-
-@login_required(login_url="login")
-@require_POST
-def wishlist_add(request, product_id):
-    product = get_object_or_404(Product, id=product_id)
-
-    item, created = WishlistItem.objects.get_or_create(
-        user=request.user, product=product
-    )
-
-    if created:
-        messages.success(request, "Product added to your wishlist.")
-    else:
-        messages.info(request, "This product is already in your wishlist.")
-
-    return redirect(wishlist_return_url(request) or "wishlist")
 
 
 @login_required(login_url="login")

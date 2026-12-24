@@ -29,20 +29,34 @@
   </head>
   <body>
     {% include "navbar.html" %}
-    <!-- DJANGO MESSAGES -->
-    {% if messages %}
-      <div class="container px-4 px-lg-5 pt-3">
-        {% for message in messages %}
-          <div class="alert alert-info alert-dismissible fade show" role="alert">
-            {{ message }}
-            <button type="button"
-                    class="btn-close"
-                    data-bs-dismiss="alert"
-                    aria-label="Close"></button>
-          </div>
-        {% endfor %}
+   <!-- ROLLIN NOTIFICATIONS -->
+{% if messages %}
+  <div class="rtf-message-stack" aria-live="polite">
+    {% for message in messages %}
+      <div class="alert alert-dismissible fade show rtf-site-message {{ message.tags }}"
+           role="status">
+
+        <span class="rtf-message-icon">
+          {% if "success" in message.tags %}
+            <i class="bi bi-check-circle-fill"></i>
+          {% elif message.tags == "error" %}
+            <i class="bi bi-exclamation-circle-fill"></i>
+          {% else %}
+            <i class="bi bi-info-circle-fill"></i>
+          {% endif %}
+        </span>
+
+        <span class="rtf-message-text">{{ message }}</span>
+
+        <button type="button"
+                class="btn-close btn-close-white"
+                data-bs-dismiss="alert"
+                aria-label="Close"></button>
       </div>
-    {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+<!-- PAGE CONTENT -->
     <!-- PAGE CONTENT -->
     {% block content %}{% endblock %}
     <!-- FOOTER -->
@@ -50,7 +64,7 @@
       <div class="container px-4 px-lg-5">
         <div class="row gy-4">
           <!-- BRAND -->
-          <div class="col-lg-5 col-md-6">
+          <div class="col-lg-4 col-md-6">
             <a href="{% url 'home' %}" class="footer-brand">
               <img src="{% get_media_prefix %}uploads/rollin-total-fitness%20logo.webp"
                    alt="Rollin Total Fitness"
@@ -67,7 +81,7 @@
             </p>
           </div>
           <!-- QUICK LINKS -->
-          <div class="col-lg-3 col-md-6">
+          <div class="col-lg-2 col-md-6">
             <h5 class="footer-heading">EXPLORE</h5>
             <ul class="footer-links">
               <li>
@@ -85,7 +99,7 @@
             </ul>
           </div>
           <!-- ACCOUNT -->
-          <div class="col-lg-4 col-md-6">
+          <div class="col-lg-3 col-md-6">
             <h5 class="footer-heading">YOUR ACCOUNT</h5>
             <ul class="footer-links">
               {% if user.is_authenticated %}
@@ -105,6 +119,28 @@
               {% endif %}
             </ul>
           </div>
+          <!-- CONTACT US -->
+<div class="col-lg-3 col-md-6">
+  <h5 class="footer-heading">CONTACT US</h5>
+
+  <div class="footer-social-links">
+    <a href="https://www.instagram.com/rollintotalfitnesseldoret/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Visit our Instagram page">
+      <i class="bi bi-instagram"></i>
+      <span>Instagram</span>
+    </a>
+
+    <a href="https://wa.me/254729058670"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with us on WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+      <span>WhatsApp</span>
+    </a>
+  </div>
+</div>
         </div>
         <!-- FOOTER BOTTOM -->
         <div class="footer-bottom">

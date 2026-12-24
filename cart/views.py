@@ -140,7 +140,7 @@ def cart_delete(request):
 
     cart.delete(product=product_id)
 
-    messages.success(request, "Item removed from shopping cart.")
+    messages.success(request, "Item removed from shopping cart.", extra_tags="danger")
 
     return JsonResponse({"product": product_id})
 

@@ -1,0 +1,995 @@
+{% extends "base.html" %}
+
+{% block title %}My Orders | Rollin Total Fitness{% endblock %}
+
+{% block content %}
+
+<style>
+    .rtf-orders-page {
+        min-height: 80vh;
+        padding: 45px 20px 75px;
+        background: #fff;
+    }
+
+    .rtf-orders-container {
+        max-width: 1180px;
+        margin: 0 auto;
+    }
+
+    /* PAGE HEADING */
+
+    .rtf-orders-heading {
+        display: flex;
+        align-items: center;
+        gap: 25px;
+        margin-bottom: 35px;
+    }
+
+    .rtf-orders-heading::before,
+    .rtf-orders-heading::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: #dedede;
+    }
+
+    .rtf-orders-heading h1 {
+        margin: 0;
+        color: #252628;
+        font-size: 25px;
+        font-weight: 700;
+        text-align: center;
+        white-space: nowrap;
+    }
+
+    .rtf-orders-subheading {
+        margin: -20px 0 35px;
+        color: #888;
+        font-size: 12px;
+        text-align: center;
+    }
+
+    /* MAIN LAYOUT */
+
+    .rtf-orders-layout {
+        display: grid;
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 35px;
+        align-items: start;
+    }
+
+    /* STATUS SIDEBAR */
+
+  /* FLOATING STATUS SIDEBAR */
+
+/* FLOATING SIDEBAR CARD */
+
+.rtf-orders-sidebar {
+    position: relative;
+    padding: 22px 18px;
+    background: #fff;
+    border: 1px solid #dedede;
+    border-radius: 2px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+    animation: sidebarFloat 4s ease-in-out infinite;
+}
+
+/* Hide mobile toggle on desktop */
+.rtf-sidebar-toggle {
+    display: none;
+}
+
+@keyframes sidebarFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.rtf-sidebar-heading {
+    margin: 0 0 20px;
+    color: #252628;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rtf-sidebar-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    padding: 13px 12px;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.rtf-sidebar-link:hover {
+    border-color: #b3262d;
+    color: #b3262d;
+}
+
+.rtf-sidebar-link.active {
+    border-color: #b3262d;
+    background: #252628;
+    color: #fff;
+}
+
+.rtf-sidebar-count {
+    color: #999;
+    font-size: 11px;
+}
+
+.rtf-sidebar-link.active .rtf-sidebar-count {
+    color: #ddd;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rtf-orders-sidebar {
+        animation: none;
+    }
+}
+    
+
+    /* ORDER CONTENT */
+
+    .rtf-orders-content {
+        min-width: 0;
+    }
+
+    .rtf-orders-list-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        margin-bottom: 18px;
+    }
+
+    .rtf-orders-list-heading h2 {
+        margin: 0;
+        color: #252628;
+        font-size: 17px;
+        font-weight: 700;
+    }
+
+    .rtf-orders-list-heading span {
+        color: #888;
+        font-size: 12px;
+    }
+
+    /* ORDER PANEL */
+
+    .rtf-order-panel {
+        margin-bottom: 22px;
+        border: 1px solid #e2e2e2;
+        background: #fff;
+    }
+
+
+/* ORDER PANEL HEADER */
+
+.rtf-order-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #eaeaea;
+    background: #fff;
+}
+
+.rtf-order-reference {
+    color: #252628;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+}
+
+.rtf-order-date {
+    margin-top: 5px;
+    color: #999;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.rtf-order-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 27px;
+    padding: 5px 11px;
+    border: 1px solid currentColor;
+    border-radius: 2px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+    .status-pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+
+    .status-confirmed,
+    .status-processing {
+        background: #e8edf7;
+        color: #31569b;
+    }
+
+    .status-shipped {
+        background: #eee8f8;
+        color: #6242a5;
+    }
+
+    .status-delivered {
+        background: #e5f2e8;
+        color: #247344;
+    }
+
+    .status-cancelled {
+        background: #f8e7e7;
+        color: #a1252b;
+    }
+
+    /* DELIVERY ROUTE */
+
+   /* DELIVERY ROUTE */
+
+.rtf-order-route {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 19px 22px;
+    background: #fafafa;
+    border-bottom: 1px solid #eee;
+}
+
+.rtf-route-point {
+    position: relative;
+    min-width: 0;
+    padding-left: 16px;
+}
+
+.rtf-route-point::before {
+    content: "";
+    position: absolute;
+    top: 4px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #b3262d;
+}
+
+.rtf-route-point:last-child::before {
+    width: 8px;
+    height: 8px;
+    border: 2px solid #252628;
+    border-radius: 0;
+    background: #fff;
+}
+
+.rtf-route-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #999;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+}
+
+.rtf-route-value {
+    color: #333;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.rtf-route-connector {
+    flex: 1;
+    min-width: 30px;
+    height: 1px;
+    border-top: 1px dashed #bbb;
+}
+
+    .rtf-route-connector i {
+        position: absolute;
+        display: none;
+    }
+
+    /* ORDER PRODUCTS */
+
+.rtf-order-products {
+    padding: 16px 20px;
+    background: #fff;
+}
+
+.rtf-order-product {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 90px;
+    padding: 12px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.rtf-order-product:last-child {
+    border-bottom: none;
+}
+
+.rtf-product-image,
+.rtf-product-placeholder {
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    border: 1px solid #ededed;
+    background: #fafafa;
+}
+
+.rtf-product-image {
+    display: block;
+    object-fit: contain;
+    padding: 5px;
+}
+
+.rtf-product-placeholder {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #aaa;
+    font-size: 21px;
+}
+
+.rtf-product-information {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.rtf-product-name {
+    display: block;
+    color: #252628;
+    font-size: 13px;
+    font-weight: 650;
+    line-height: 1.45;
+}
+
+.rtf-product-quantity {
+    color: #888;
+    font-size: 11px;
+}
+
+.rtf-product-price {
+    min-width: 120px;
+    color: #252628;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
+}
+
+  /* ORDER FOOTER */
+
+.rtf-order-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 20px;
+    background: #f4f4f4;
+    border-top: 1px solid #e5e5e5;
+}
+
+.rtf-order-total-label {
+    display: block;
+    margin-bottom: 5px;
+    color: #888;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.rtf-order-total-value {
+    color: #252628;
+    font-size: 17px;
+    font-weight: 750;
+    letter-spacing: 0.2px;
+}
+
+.rtf-order-details-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 105px;
+    min-height: 37px;
+    padding: 9px 18px;
+    border: 1px solid #252628;
+    border-radius: 0;
+    background: #252628;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 650;
+    text-decoration: none;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.rtf-order-details-button:hover {
+    background: #b3262d;
+    border-color: #b3262d;
+    color: #fff;
+}
+
+    /* EMPTY STATE */
+
+    .rtf-orders-empty {
+        padding: 65px 20px;
+        border: 1px solid #e5e5e5;
+        text-align: center;
+    }
+
+    .rtf-orders-empty i {
+        color: #aaa;
+        font-size: 35px;
+    }
+
+    .rtf-orders-empty h3 {
+        margin: 15px 0 8px;
+        color: #252628;
+        font-size: 17px;
+    }
+
+    .rtf-orders-empty p {
+        color: #888;
+        font-size: 12px;
+    }
+
+    .rtf-orders-empty a {
+        display: inline-block;
+        margin-top: 12px;
+        padding: 10px 18px;
+        background: #252628;
+        color: white;
+        font-size: 11px;
+        text-decoration: none;
+    }
+
+    /* PAGINATION */
+
+    .rtf-orders-pagination {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        margin-top: 28px;
+    }
+
+    .rtf-orders-pagination a {
+        padding: 9px 14px;
+        border: 1px solid #ddd;
+        color: #444;
+        font-size: 11px;
+        text-decoration: none;
+    }
+
+    .rtf-orders-pagination a:hover {
+        border-color: #b3262d;
+        color: #b3262d;
+    }
+
+    .rtf-orders-pagination span {
+        color: #888;
+        font-size: 11px;
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 768px) {
+        .rtf-orders-page {
+            padding: 30px 13px 50px;
+        }
+
+        .rtf-orders-heading {
+            gap: 12px;
+            margin-bottom: 28px;
+        }
+
+        .rtf-orders-heading h1 {
+            font-size: 20px;
+        }
+
+        .rtf-orders-layout {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+      .rtf-orders-sidebar {
+    padding: 0;
+    border: 1px solid #dedede;
+    border-radius: 2px;
+    background: #fff;
+    border-bottom: 1px solid #dedede;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.07);
+}
+
+/* MOBILE HAMBURGER BUTTON */
+
+.rtf-sidebar-toggle {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    border: none;
+    background: #fff;
+    color: #252628;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.rtf-sidebar-toggle span {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.rtf-sidebar-toggle span i {
+    font-size: 20px;
+    color: #b3262d;
+}
+
+.rtf-sidebar-chevron {
+    font-size: 12px;
+    transition: transform 0.25s ease;
+}
+
+.rtf-orders-sidebar.is-open .rtf-sidebar-chevron {
+    transform: rotate(180deg);
+}
+
+/* COLLAPSIBLE FILTER OPTIONS */
+
+.rtf-sidebar-options {
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    padding: 0 14px;
+    transition:
+        max-height 0.35s ease,
+        opacity 0.25s ease,
+        padding 0.35s ease;
+}
+
+.rtf-orders-sidebar.is-open .rtf-sidebar-options {
+    max-height: 350px;
+    opacity: 1;
+    padding: 0 14px 14px;
+}
+
+.rtf-sidebar-heading {
+    margin: 5px 0 12px;
+    font-size: 12px;
+}
+
+.rtf-sidebar-link {
+    display: flex;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 11px 12px;
+    border: 1px solid #e5e5e5;
+    background: #fff;
+    color: #555;
+    font-size: 11px;
+}
+
+.rtf-sidebar-link.active {
+    border-color: #b3262d;
+    background: #252628;
+    color: #fff;
+}
+
+.rtf-sidebar-link.active .rtf-sidebar-count {
+    color: #ddd;
+}
+
+        .rtf-orders-list-heading h2 {
+            font-size: 15px;
+        }
+
+        .rtf-order-panel {
+            margin-bottom: 15px;
+        }
+
+      .rtf-order-panel-header {
+    padding: 13px;
+    gap: 10px;
+}
+
+.rtf-order-reference {
+    font-size: 12px;
+}
+
+.rtf-order-date {
+    font-size: 10px;
+}
+
+.rtf-order-status {
+    min-height: 24px;
+    padding: 4px 8px;
+    font-size: 8px;
+}
+
+        .rtf-order-route {
+    gap: 10px;
+    padding: 15px 13px;
+}
+
+.rtf-route-point {
+    padding-left: 13px;
+}
+.rtf-route-label {
+    font-size: 8px;
+}
+
+.rtf-route-value {
+    font-size: 10px;
+}
+
+.rtf-route-connector {
+    min-width: 15px;
+}
+
+      
+
+        .rtf-order-products {
+    padding: 10px 13px;
+}
+
+.rtf-order-product {
+    gap: 11px;
+    min-height: 72px;
+    padding: 10px 0;
+}
+
+.rtf-product-image,
+.rtf-product-placeholder {
+    width: 54px;
+    height: 54px;
+}
+
+.rtf-product-information {
+    gap: 5px;
+}
+
+.rtf-product-name {
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.rtf-product-quantity {
+    font-size: 10px;
+}
+
+.rtf-product-price {
+    min-width: auto;
+    font-size: 11px;
+}
+
+       .rtf-order-footer {
+    padding: 12px 13px;
+    gap: 10px;
+}
+
+.rtf-order-total-label {
+    font-size: 9px;
+    margin-bottom: 3px;
+}
+
+.rtf-order-total-value {
+    font-size: 15px;
+}
+
+.rtf-order-details-button {
+    min-width: 88px;
+    min-height: 34px;
+    padding: 8px 12px;
+    font-size: 10px;
+}
+    }
+
+    @media (max-width: 380px) {
+        .rtf-order-panel-header {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+
+        .rtf-order-product {
+            align-items: flex-start;
+        }
+
+        .rtf-product-price {
+            padding-top: 2px;
+        }
+
+        .rtf-order-footer {
+    padding: 10px;
+}
+
+.rtf-order-total-value {
+    font-size: 14px;
+}
+
+.rtf-order-details-button {
+    min-width: 80px;
+}
+    }
+</style>
+
+<main class="rtf-orders-page">
+    <div class="rtf-orders-container">
+
+        <!-- PAGE HEADING -->
+        <header class="rtf-orders-heading">
+            <h1>My Order Page</h1>
+        </header>
+
+        <p class="rtf-orders-subheading">
+            View and track your purchases.
+        </p>
+
+        <div class="rtf-orders-layout">
+
+          <!-- STATUS SIDEBAR -->
+<aside class="rtf-orders-sidebar" id="rtfOrderSidebar">
+
+    <!-- MOBILE HAMBURGER TOGGLE -->
+    <button
+        type="button"
+        class="rtf-sidebar-toggle"
+        id="rtfSidebarToggle"
+        aria-expanded="false"
+        aria-controls="rtfSidebarOptions">
+
+        <span>
+            <i class="bi bi-list"></i>
+            Filter Orders
+        </span>
+
+        <i class="bi bi-chevron-down rtf-sidebar-chevron"></i>
+    </button>
+
+    <!-- SIDEBAR OPTIONS -->
+    <div class="rtf-sidebar-options" id="rtfSidebarOptions">
+
+        <h2 class="rtf-sidebar-heading">Order Status</h2>
+
+        <a href="{% url 'customer_order_history' %}"
+           class="rtf-sidebar-link {% if not selected_status %}active{% endif %}">
+            All Orders
+            <span class="rtf-sidebar-count">{{ total_orders }}</span>
+        </a>
+
+        {% for group in status_groups %}
+            <a href="?status={{ group.0 }}"
+               class="rtf-sidebar-link {% if selected_status == group.0 %}active{% endif %}">
+                {{ group.1 }}
+                <span class="rtf-sidebar-count">{{ group.2 }}</span>
+            </a>
+        {% endfor %}
+
+    </div>
+
+</aside>
+
+            <!-- ORDER LIST -->
+            <section class="rtf-orders-content">
+
+                <div class="rtf-orders-list-heading">
+                    <h2>
+                        {% if selected_status == "SHIPPING" %}
+                            On Shipping
+                        {% elif selected_status == "ARRIVED" %}
+                            Arrived Orders
+                        {% elif selected_status == "CANCELLED" %}
+                            Cancelled Orders
+                        {% else %}
+                            Order History
+                        {% endif %}
+                    </h2>
+
+                    <span>
+                        {{ page_obj.paginator.count }}
+                        order{{ page_obj.paginator.count|pluralize }}
+                    </span>
+                </div>
+
+                {% for order in orders %}
+
+                    <article class="rtf-order-panel">
+
+                        <!-- ORDER HEADER -->
+                        <div class="rtf-order-panel-header">
+
+                            <div>
+                                <div class="rtf-order-reference">
+                                    Order #{{ order.order_number }}
+                                </div>
+
+                                <div class="rtf-order-date">
+                                    Placed on {{ order.created_at|date:"d M Y" }}
+                                </div>
+                            </div>
+
+                            <span class="rtf-order-status status-{{ order.status|lower }}">
+                                {{ order.get_status_display }}
+                            </span>
+
+                        </div>
+
+                        <!-- DELIVERY INFORMATION -->
+                        <div class="rtf-order-route">
+
+                            <div class="rtf-route-point">
+                                <span class="rtf-route-label">Order placed</span>
+                                <span class="rtf-route-value">
+                                    {{ order.created_at|date:"d M Y" }}
+                                </span>
+                            </div>
+
+                            <div class="rtf-route-connector"></div>
+
+                            <div class="rtf-route-point">
+                                <span class="rtf-route-label">Delivering to</span>
+                                <span class="rtf-route-value">
+                                    {{ order.city }}, {{ order.county }}
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <!-- ORDER PRODUCTS -->
+                        <div class="rtf-order-products">
+
+                            {% for item in order.items.all %}
+
+                                <div class="rtf-order-product">
+
+                                    {% if item.product and item.product.image %}
+                                        <img
+                                            src="{{ item.product.image.url }}"
+                                            alt="{{ item.product_name }}"
+                                            class="rtf-product-image"
+                                        >
+                                    {% else %}
+                                        <div class="rtf-product-placeholder">
+                                            <i class="bi bi-box-seam"></i>
+                                        </div>
+                                    {% endif %}
+
+                                    <div class="rtf-product-information">
+
+                                        <span class="rtf-product-name">
+                                            {{ item.product_name }}
+                                        </span>
+
+                                        <span class="rtf-product-quantity">
+    Qty: {{ item.quantity }}
+</span>
+
+                                    </div>
+
+                                    <span class="rtf-product-price">
+                                        KSh {{ item.line_total|floatformat:2 }}
+                                    </span>
+
+                                </div>
+
+                            {% empty %}
+
+                                <p>No products recorded for this order.</p>
+
+                            {% endfor %}
+
+                        </div>
+
+                        <!-- ORDER TOTAL AND ACTION -->
+                        <div class="rtf-order-footer">
+
+                            <div>
+                                <span class="rtf-order-total-label">
+                                    Total Amount
+                                </span>
+
+                                <strong class="rtf-order-total-value">
+                                    KSh {{ order.total|floatformat:2 }}
+                                </strong>
+                            </div>
+
+                            <a href="{% url 'customer_order_detail' order.id %}"
+                               class="rtf-order-details-button">
+                                Details
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                {% empty %}
+
+                    <div class="rtf-orders-empty">
+
+                        <i class="bi bi-bag"></i>
+
+                        <h3>No orders found</h3>
+
+                        <p>
+                            Your orders will appear here once you make a purchase.
+                        </p>
+
+                        <a href="{% url 'category_summary' %}">
+                            Explore Products
+                        </a>
+
+                    </div>
+
+                {% endfor %}
+
+                <!-- PAGINATION -->
+                {% if page_obj.has_other_pages %}
+                    <nav class="rtf-orders-pagination"
+                         aria-label="Order pagination">
+
+                        {% if page_obj.has_previous %}
+                            <a href="?{% if selected_status %}status={{ selected_status }}&{% endif %}page={{ page_obj.previous_page_number }}">
+                                Previous
+                            </a>
+                        {% endif %}
+
+                        <span>
+                            Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                        </span>
+
+                        {% if page_obj.has_next %}
+                            <a href="?{% if selected_status %}status={{ selected_status }}&{% endif %}page={{ page_obj.next_page_number }}">
+                                Next
+                            </a>
+                        {% endif %}
+
+                    </nav>
+                {% endif %}
+
+            </section>
+
+        </div>
+
+    </div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    const sidebar = document.getElementById("rtfOrderSidebar");
+    const toggle = document.getElementById("rtfSidebarToggle");
+
+    if (!sidebar || !toggle) return;
+
+    toggle.addEventListener("click", function () {
+        const isOpen = sidebar.classList.toggle("is-open");
+
+        toggle.setAttribute("aria-expanded", isOpen);
+    });
+});
+</script>
+{% endblock %}

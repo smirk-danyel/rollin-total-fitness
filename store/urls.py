@@ -105,6 +105,17 @@ urlpatterns = [
         views.management_customer_detail,
         name="management_customer_detail",
     ),
+    # Customer Order History
+    path(
+        "my-orders/",
+        views.customer_order_history,
+        name="customer_order_history",
+    ),
+    path(
+        "my-orders/<int:order_id>/",
+        views.customer_order_detail,
+        name="customer_order_detail",
+    ),
     # Customer Wishlist
     path("wishlist/", views.wishlist, name="wishlist"),
     path("wishlist/add/<int:product_id>/", views.wishlist_add, name="wishlist_add"),

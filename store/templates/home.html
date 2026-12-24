@@ -51,85 +51,23 @@
           </div>
         </div>
 
-        <div class="home-popular-grid">
+       
+<div class="home-popular-grid">
+  {% for product in popular_products %}
+  <a href="{% url 'product' product.id %}"
+     class="home-popular-card">
 
-          <!-- CREATINE -->
-          {% if hero_creatine %}
-          <a href="{% url 'product' hero_creatine.id %}"
-             class="home-popular-card">
+    <div class="home-popular-image-wrap">
+      <img src="{{ product.image.url }}"
+           alt="{{ product.name }}"
+           class="home-popular-image"
+           loading="lazy">
+    </div>
 
-            <div class="home-popular-image-wrap">
-              <img src="{{ hero_creatine.image.url }}"
-                   alt="{{ hero_creatine.name }}"
-                   class="home-popular-image"
-                   loading="lazy">
-            </div>
+  </a>
+  {% endfor %}
+</div>
 
-            <div class="home-popular-info">
-              <div>
-                <p class="home-popular-category">
-                  {{ hero_creatine.category.name }}
-                </p>
-                <h3>{{ hero_creatine.name }}</h3>
-
-                <div class="home-popular-price">
-                  {% if hero_creatine.is_sale and hero_creatine.sale_price > 0 %}
-                    <span class="home-popular-old-price">
-                      KSh {{ hero_creatine.price|floatformat:0 }}
-                    </span>
-                    <strong>
-                      KSh {{ hero_creatine.sale_price|floatformat:0 }}
-                    </strong>
-                  {% else %}
-                    <strong>
-                      KSh {{ hero_creatine.price|floatformat:0 }}
-                    </strong>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
-          </a>
-          {% endif %}
-
-          <!-- C4 PRE-WORKOUT -->
-          {% if hero_c4 %}
-          <a href="{% url 'product' hero_c4.id %}"
-             class="home-popular-card">
-
-            <div class="home-popular-image-wrap">
-              <img src="{{ hero_c4.image.url }}"
-                   alt="{{ hero_c4.name }}"
-                   class="home-popular-image"
-                   loading="lazy">
-            </div>
-
-            <div class="home-popular-info">
-              <div>
-                <p class="home-popular-category">
-                  {{ hero_c4.category.name }}
-                </p>
-                <h3>{{ hero_c4.name }}</h3>
-
-                <div class="home-popular-price">
-                  {% if hero_c4.is_sale and hero_c4.sale_price > 0 %}
-                    <span class="home-popular-old-price">
-                      KSh {{ hero_c4.price|floatformat:0 }}
-                    </span>
-                    <strong>
-                      KSh {{ hero_c4.sale_price|floatformat:0 }}
-                    </strong>
-                  {% else %}
-                    <strong>
-                      KSh {{ hero_c4.price|floatformat:0 }}
-                    </strong>
-                  {% endif %}
-                </div>
-              </div>
-            </div>
-          </a>
-          {% endif %}
-
-        </div>
       </div>
     </section>
     {% endif %}
@@ -244,7 +182,8 @@
             that support your fitness goals.
           </p>
         </div>
-        <div class="home-category-grid">
+       <div class="home-category-marquee">
+         <div class="home-category-grid">
           {% for category in categories %}
             <a href="{% url 'category' category.id %}" class="home-category-card">
               {% if category.featured_product %}
@@ -265,7 +204,8 @@
           {% empty %}
             <p class="home-category-empty">Categories will appear here soon.</p>
           {% endfor %}
-        </div>
+          </div>
+       </div>
       </div>
     </section>
     <!-- OUR MAIN SERVICES -->
@@ -464,8 +404,12 @@
                 Rupa's Mall, Rupa'z Fun &amp; Fitness Center
                 (Ground Floor), first shop on the left upon entry.
               </p>
-              <a href="https://rollintotalfitness.com/contact"
-                 class="home-location-link">Contact &amp; directions</a>
+             <a href="https://wa.me/254729058670?text=Hello%2C%20I%27d%20like%20directions%20to%20your%20Eldoret%20branch.%20Could%20you%20please%20help%20me%20locate%20your%20store%3F"
+   class="home-location-link"
+   target="_blank"
+   rel="noopener noreferrer">
+    Contact to Get Directions
+</a>
             </div>
             <div class="home-location-hours">
               <h3>Opening Hours</h3>
@@ -501,4 +445,14 @@
       </div>
     </section>
   </main>
+
+     <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/254729058670"
+       class="floating-whatsapp"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Chat with Rollin Total Fitness on WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
 {% endblock %}

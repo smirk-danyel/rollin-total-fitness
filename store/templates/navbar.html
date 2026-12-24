@@ -118,6 +118,13 @@
               <li>
                 <a class="dropdown-item" href="{% url 'update_info' user.pk %}">User Info</a>
               </li>
+              <li>
+    <a class="dropdown-item {% if request.resolver_match.url_name == 'customer_order_history' or request.resolver_match.url_name == 'customer_order_detail' %}active{% endif %}"
+       href="{% url 'customer_order_history' %}">
+        <i class="bi bi-bag-check me-2"></i>
+        My Orders
+    </a>
+</li>
             </ul>
           </li>
           <!-- LOGOUT -->

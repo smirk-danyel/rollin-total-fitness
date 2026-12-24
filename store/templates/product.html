@@ -1,12 +1,6 @@
 {% extends "base.html" %}
 {% block content %}
-  {% if messages %}
-    <div class="rtf-detail-messages">
-      {% for message in messages %}
-        <div class="alert alert-{{ message.tags }}" role="alert">{{ message }}</div>
-      {% endfor %}
-    </div>
-  {% endif %}
+
   <section class="rtf-product-detail">
     <div class="container">
       <a href="{% url 'home' %}" class="rtf-detail-back">
