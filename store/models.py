@@ -1,3 +1,4 @@
+import uuid
 from decimal import Decimal
 
 from django.contrib.auth.models import User
@@ -123,6 +124,35 @@ class StockMovement(models.Model):
         return f"{self.product.name} - {self.get_movement_type_display()}"
 
 
+# DELIVERY ZONES
+class DeliveryZone(models.Model):
+    name = models.CharField(max_length=100, unique=True)
+
+    areas_covered = models.TextField(
+        blank=True,
+        help_text="List the towns, estates or locations covered by this zone.",
+    )
+
+    fee = models.DecimalField(
+        max_digits=10,
+        decimal_places=2,
+        default=Decimal("0.00"),
+        validators=[MinValueValidator(Decimal("0.00"))],
+    )
+
+    is_active = models.BooleanField(default=True)
+
+    display_order = models.PositiveIntegerField(default=0)
+
+    class Meta:
+        ordering = ["display_order", "name"]
+        verbose_name = "Delivery Zone"
+        verbose_name_plural = "Delivery Zones"
+
+    def __str__(self):
+        return f"{self.name} - KSh {self.fee:,.2f}"
+
+
 # Customer orders
 class Order(models.Model):
     STATUS_CHOICES = [
@@ -139,6 +169,11 @@ class Order(models.Model):
         ("PAID", "Paid"),
         ("FAILED", "Failed"),
         ("REFUNDED", "Refunded"),
+    ]
+
+    DELIVERY_METHOD_CHOICES = [
+        ("DELIVERY", "Home Delivery"),
+        ("PICKUP", "Customer Pickup"),
     ]
 
     # Registered customers can be linked to their account.
@@ -159,6 +194,22 @@ class Order(models.Model):
     county = models.CharField(max_length=50)
     postcode = models.CharField(max_length=20, blank=True)
     delivery_notes = models.TextField(blank=True)
+    delivery_method = models.CharField(
+        max_length=10,
+        choices=DELIVERY_METHOD_CHOICES,
+        default="DELIVERY",
+    )
+
+    delivery_zone = models.ForeignKey(
+        DeliveryZone,
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
+        related_name="orders",
+    )
+
+    # Preserve the zone name even if its configuration changes.
+    delivery_zone_name = models.CharField(max_length=100, blank=True)
 
     # Financial details
     subtotal = models.DecimalField(
@@ -197,6 +248,13 @@ class Order(models.Model):
         null=True,
         blank=True,
         related_name="processed_refunds",
+    )
+
+    checkout_token = models.UUIDField(
+        null=True,
+        blank=True,
+        unique=True,
+        editable=False,
     )
 
     created_at = models.DateTimeField(default=timezone.now, editable=False)

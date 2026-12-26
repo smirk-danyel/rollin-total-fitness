@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+
+{% block title %}Delivery Zones | Rollin Total Fitness{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main">
+
+        {% include "management/partials/navigation.html" %}
+
+        <!-- PAGE HEADING -->
+        <section class="rtf-inv-heading">
+            <div>
+                <span class="rtf-inv-eyebrow">DELIVERY MANAGEMENT</span>
+                <h1>Delivery Zones</h1>
+                <p>Manage delivery estates, coverage areas and delivery charges.</p>
+            </div>
+
+            <div class="rtf-inv-heading-actions">
+                <a href="{% url 'management_delivery_zone_add' %}"
+                   class="rtf-inv-add-button">
+                    <i class="bi bi-plus-lg"></i>
+                    Add Delivery Zone
+                </a>
+            </div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="rtf-inv-summary">
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Total Zones</small>
+                    <strong>{{ total_zones }}</strong>
+                    <span>Configured delivery areas</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card">
+                <div>
+                    <small>Active Zones</small>
+                    <strong>{{ active_zones }}</strong>
+                    <span>Available to customers</span>
+                </div>
+            </article>
+
+            <article class="rtf-inv-summary-card warning">
+                <div>
+                    <small>Inactive Zones</small>
+                    <strong>{{ inactive_zones }}</strong>
+                    <span>Currently unavailable</span>
+                </div>
+            </article>
+
+        </section>
+
+        <!-- DELIVERY ZONE LIST -->
+        <section class="rtf-inv-activity">
+
+            <div class="rtf-inv-activity-heading">
+                <div>
+                    <span class="rtf-inv-eyebrow">DELIVERY SETTINGS</span>
+                    <h2>Your Delivery Areas</h2>
+                    <p>Update estate coverage, fees and availability.</p>
+                </div>
+            </div>
+
+            <!-- SEARCH -->
+            <form method="get" class="rtf-inv-search-bar">
+
+                <i class="bi bi-search"></i>
+
+                <input
+                    type="search"
+                    name="q"
+                    value="{{ search_query }}"
+                    placeholder="Search estates or covered areas..."
+                >
+
+                <button type="submit">Search</button>
+
+                <a href="{% url 'management_delivery_zones' %}"
+                   class="rtf-inv-clear-filter">
+                    Reset
+                </a>
+
+            </form>
+
+            <!-- ZONE TABLE -->
+            <div class="rtf-inv-activity-table-wrap">
+
+                <table class="rtf-inv-activity-table">
+
+                    <thead>
+                        <tr>
+                            <th>Delivery Area</th>
+                            <th>Areas Covered</th>
+                            <th>Delivery Fee</th>
+                            <th>Orders</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for zone in zones %}
+                            <tr>
+                                <td>
+                                    <strong>{{ zone.name }}</strong>
+                                </td>
+
+                                <td>
+                                    {% if zone.areas_covered %}
+                                        {{ zone.areas_covered|linebreaksbr }}
+                                    {% else %}
+                                        <span>Not specified</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <strong>
+                                        KSh {{ zone.fee|floatformat:2 }}
+                                    </strong>
+                                </td>
+
+                                <td>{{ zone.order_count }}</td>
+
+                                <td>
+                                    {% if zone.is_active %}
+                                        <span class="rtf-inv-badge rtf-zone-active">
+    Active
+</span>
+                                    {% else %}
+                                        <span class="rtf-inv-badge warning">
+                                            Inactive
+                                        </span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <div class="rtf-inv-heading-actions">
+
+                                        <a href="{% url 'management_delivery_zone_edit' zone.id %}"
+                                           class="rtf-inv-outline-button">
+                                            <i class="bi bi-pencil-square"></i>
+                                            Edit
+                                        </a>
+
+                                        <form method="post"
+                                              action="{% url 'management_delivery_zone_toggle' zone.id %}">
+                                            {% csrf_token %}
+
+                                            <button type="submit"
+        class="rtf-inv-outline-button rtf-zone-toggle-button">
+                                                {% if zone.is_active %}
+                                                    Deactivate
+                                                {% else %}
+                                                    Activate
+                                                {% endif %}
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% empty %}
+                            <tr>
+                                <td colspan="6" class="rtf-inv-no-activity">
+                                    No delivery zones found.
+                                    Add a new area or try another search.
+                                </td>
+                            </tr>
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </div>
+</main>
+{% endblock %}

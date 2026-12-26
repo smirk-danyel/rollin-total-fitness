@@ -1,12 +1,20 @@
+import uuid
 from decimal import Decimal
 from urllib.parse import quote
 
 from django.contrib import messages
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.http import Http404, JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
 
-from store.models import Order, OrderItem, Product, Profile, StockMovement
+from store.models import (
+    DeliveryZone,
+    Order,
+    OrderItem,
+    Product,
+    Profile,
+    StockMovement,
+)
 
 from .cart import Cart
 from .checkout_forms import CheckoutForm
@@ -188,7 +196,6 @@ def cart_update(request):
 
 def checkout(request):
     cart = Cart(request)
-
     checkout_items, subtotal = get_checkout_items(cart)
 
     if not checkout_items:
@@ -196,6 +203,14 @@ def checkout(request):
             request, "Your shopping cart is empty. Add products before checkout."
         )
         return redirect("cart_summary")
+
+    # Generate a unique token for this checkout session.
+    checkout_token = request.session.get("checkout_token")
+
+    if request.method == "GET" and not checkout_token:
+        checkout_token = str(uuid.uuid4())
+        request.session["checkout_token"] = checkout_token
+        request.session.modified = True
 
     # Prefill details for authenticated customers.
     initial = {}
@@ -221,110 +236,241 @@ def checkout(request):
                 }
             )
 
-    form = CheckoutForm(request.POST or None, initial=initial)
+    form = CheckoutForm(
+        request.POST or None,
+        initial={
+            **initial,
+            "checkout_token": checkout_token,
+        },
+    )
 
     if request.method == "POST" and form.is_valid():
-        order = None
+        submitted_token = form.cleaned_data["checkout_token"]
+        submitted_token_text = str(submitted_token)
 
-        # Re-fetch and lock products before checking stock and prices.
-        product_ids = [item["product"].id for item in checkout_items]
+        # Check whether this submission has already created an order.
+        existing_order = Order.objects.filter(checkout_token=submitted_token).first()
 
-        with transaction.atomic():
-            locked_products = list(
-                Product.objects.select_for_update()
-                .filter(id__in=product_ids)
-                .order_by("id")
+        if existing_order:
+            belongs_to_session = (
+                request.session.get("last_order_id") == existing_order.id
+                or request.session.get("checkout_token") == submitted_token_text
             )
 
-            if len(locked_products) != len(product_ids):
-                form.add_error(
-                    None,
-                    "One or more products are no longer available. "
-                    "Please review your cart.",
+            if belongs_to_session:
+                request.session["last_order_id"] = existing_order.id
+                request.session.pop("checkout_token", None)
+                request.session.modified = True
+
+                return redirect(
+                    "order_confirmation",
+                    order_id=existing_order.id,
                 )
 
-            else:
-                order_items_data = []
-                stock_errors = []
-                fresh_subtotal = Decimal("0.00")
+            messages.warning(
+                request,
+                "This checkout submission has already been used. "
+                "Please start checkout again.",
+            )
+            return redirect("checkout")
 
-                for product in locked_products:
-                    quantity = int(cart.cart.get(str(product.id), 0))
+        # Verify that the token belongs to the current session.
+        if submitted_token_text != request.session.get("checkout_token"):
+            messages.warning(
+                request,
+                "Your checkout session has expired. Please try again.",
+            )
+            return redirect("checkout")
 
-                    if quantity < 1:
-                        stock_errors.append(f"{product.name}: invalid quantity.")
-                        continue
+        order = None
+        product_ids = [item["product"].id for item in checkout_items]
 
-                    if product.track_inventory and quantity > product.stock_quantity:
-                        stock_errors.append(
-                            f"{product.name}: only "
-                            f"{product.stock_quantity} units remain."
-                        )
-                        continue
+        try:
+            with transaction.atomic():
+                # Lock products before checking current prices and availability.
+                locked_products = list(
+                    Product.objects.select_for_update()
+                    .filter(id__in=product_ids)
+                    .order_by("id")
+                )
 
-                    unit_price = get_product_price(product)
-                    line_total = unit_price * quantity
-
-                    order_items_data.append(
-                        {
-                            "product": product,
-                            "quantity": quantity,
-                            "unit_price": unit_price,
-                        }
-                    )
-
-                    fresh_subtotal += line_total
-
-                if stock_errors:
+                if len(locked_products) != len(product_ids):
                     form.add_error(
-                        None, "Please review your cart: " + " ".join(stock_errors)
+                        None,
+                        "One or more products are no longer available. "
+                        "Please review your cart.",
                     )
 
-                elif len(order_items_data) == len(product_ids):
-                    # Delivery is confirmed separately for now.
-                    delivery_fee = Decimal("0.00")
+                else:
+                    order_items_data = []
+                    stock_errors = []
+                    fresh_subtotal = Decimal("0.00")
 
-                    order = Order.objects.create(
-                        user=(request.user if request.user.is_authenticated else None),
-                        customer_name=form.cleaned_data["customer_name"],
-                        email=form.cleaned_data["email"],
-                        phone=form.cleaned_data["phone"],
-                        address1=form.cleaned_data["address1"],
-                        address2="",
-                        city=form.cleaned_data["city"],
-                        county=form.cleaned_data["county"],
-                        postcode=form.cleaned_data["postcode"],
-                        delivery_notes=form.cleaned_data["delivery_notes"],
-                        subtotal=fresh_subtotal,
-                        delivery_fee=delivery_fee,
-                        total=fresh_subtotal,
-                        status="PENDING",
-                        payment_status="PENDING",
-                    )
+                    for product in locked_products:
+                        quantity = int(cart.cart.get(str(product.id), 0))
 
-                    for item_data in order_items_data:
-                        product = item_data["product"]
-                        quantity = item_data["quantity"]
+                        if quantity < 1:
+                            stock_errors.append(f"{product.name}: invalid quantity.")
+                            continue
 
-                        OrderItem.objects.create(
-                            order=order,
-                            product=product,
-                            product_name=product.name,
-                            quantity=quantity,
-                            unit_price=item_data["unit_price"],
+                        if (
+                            product.track_inventory
+                            and quantity > product.stock_quantity
+                        ):
+                            stock_errors.append(
+                                f"{product.name}: only "
+                                f"{product.stock_quantity} units remain."
+                            )
+                            continue
+
+                        unit_price = get_product_price(product)
+
+                        order_items_data.append(
+                            {
+                                "product": product,
+                                "quantity": quantity,
+                                "unit_price": unit_price,
+                            }
                         )
 
-        if order:
-            # Clear the cart only after the transaction succeeds.
-            cart.clear()
+                        fresh_subtotal += unit_price * quantity
 
-            # Limit guest and customer confirmation access to this session.
-            request.session["last_order_id"] = order.id
+                    if stock_errors:
+                        form.add_error(
+                            None, "Please review your cart: " + " ".join(stock_errors)
+                        )
+
+                    elif len(order_items_data) == len(product_ids):
+                        delivery_method = form.cleaned_data["delivery_method"]
+                        selected_zone = form.cleaned_data.get("delivery_zone")
+
+                        delivery_zone = None
+                        delivery_zone_name = ""
+                        delivery_fee = Decimal("0.00")
+
+                        if delivery_method == "DELIVERY":
+                            if selected_zone:
+                                delivery_zone = (
+                                    DeliveryZone.objects.select_for_update()
+                                    .filter(
+                                        pk=selected_zone.pk,
+                                        is_active=True,
+                                    )
+                                    .first()
+                                )
+
+                            if delivery_zone is None:
+                                form.add_error(
+                                    "delivery_zone",
+                                    "This delivery area is no longer available. "
+                                    "Please select an active area.",
+                                )
+                            else:
+                                delivery_zone_name = delivery_zone.name
+                                delivery_fee = delivery_zone.fee
+
+                        # Create the order only after delivery has been validated.
+                        if delivery_method == "PICKUP" or delivery_zone is not None:
+                            is_delivery = delivery_method == "DELIVERY"
+
+                            order = Order.objects.create(
+                                checkout_token=submitted_token,
+                                user=(
+                                    request.user
+                                    if request.user.is_authenticated
+                                    else None
+                                ),
+                                customer_name=form.cleaned_data["customer_name"],
+                                email=form.cleaned_data["email"],
+                                phone=form.cleaned_data["phone"],
+                                address1=(
+                                    form.cleaned_data["address1"] if is_delivery else ""
+                                ),
+                                address2="",
+                                city=(form.cleaned_data["city"] if is_delivery else ""),
+                                county=(
+                                    form.cleaned_data["county"] if is_delivery else ""
+                                ),
+                                postcode=(
+                                    form.cleaned_data["postcode"] if is_delivery else ""
+                                ),
+                                delivery_notes=(
+                                    form.cleaned_data["delivery_notes"]
+                                    if is_delivery
+                                    else ""
+                                ),
+                                delivery_method=delivery_method,
+                                delivery_zone=delivery_zone,
+                                delivery_zone_name=delivery_zone_name,
+                                subtotal=fresh_subtotal,
+                                delivery_fee=delivery_fee,
+                                total=fresh_subtotal + delivery_fee,
+                                status="PENDING",
+                                payment_status="PENDING",
+                            )
+
+                            for item_data in order_items_data:
+                                product = item_data["product"]
+
+                                OrderItem.objects.create(
+                                    order=order,
+                                    product=product,
+                                    product_name=product.name,
+                                    quantity=item_data["quantity"],
+                                    unit_price=item_data["unit_price"],
+                                )
+
+        except IntegrityError:
+            # A concurrent request may already have used this unique token.
+            existing_order = Order.objects.filter(
+                checkout_token=submitted_token
+            ).first()
+
+            if existing_order is None:
+                raise
+
+            belongs_to_session = (
+                request.session.get("last_order_id") == existing_order.id
+                or request.session.get("checkout_token") == submitted_token_text
+            )
+
+            if not belongs_to_session:
+                messages.warning(
+                    request,
+                    "This checkout submission has already been used.",
+                )
+                return redirect("checkout")
+
+            request.session["last_order_id"] = existing_order.id
+            request.session.pop("checkout_token", None)
             request.session.modified = True
 
-            messages.success(request, "Your order has been placed successfully.")
+            messages.info(request, "Your order has already been placed.")
 
-            return redirect("order_confirmation", order_id=order.id)
+            return redirect(
+                "order_confirmation",
+                order_id=existing_order.id,
+            )
+
+        if order:
+            # Clear the cart only after the database transaction succeeds.
+            cart.clear()
+
+            request.session["last_order_id"] = order.id
+
+            # A future checkout must receive a fresh token.
+            request.session.pop("checkout_token", None)
+            request.session.modified = True
+
+            messages.success(
+                request,
+                "Your order has been placed successfully.",
+            )
+
+            return redirect(
+                "order_confirmation",
+                order_id=order.id,
+            )
 
     return render(
         request,
@@ -358,17 +504,28 @@ def order_confirmation(request, order_id):
         f"Phone: {order.phone}",
         f"Email: {order.email}",
         "",
-        "DELIVERY DETAILS",
-        f"Address: {order.address1}",
-        f"Town/City: {order.city}",
-        f"County: {order.county}",
+        "FULFILMENT DETAILS",
+        f"Method: {order.get_delivery_method_display()}",
     ]
 
-    if order.postcode:
-        message_lines.append(f"Postcode: {order.postcode}")
+    if order.delivery_method == "DELIVERY":
+        message_lines.extend(
+            [
+                f"Delivery Zone: {order.delivery_zone_name}",
+                f"Address: {order.address1}",
+                f"Town/City: {order.city}",
+                f"County: {order.county}",
+            ]
+        )
 
-    if order.delivery_notes:
-        message_lines.extend([f"Delivery Instructions: {order.delivery_notes}"])
+        if order.postcode:
+            message_lines.append(f"Postcode: {order.postcode}")
+
+        if order.delivery_notes:
+            message_lines.append(f"Delivery Instructions: {order.delivery_notes}")
+
+    else:
+        message_lines.append("Collection: Customer Pickup")
 
     message_lines.extend(
         [
@@ -382,18 +539,18 @@ def order_confirmation(request, order_id):
             f"- {item.product_name} x {item.quantity} = KSh {item.line_total:,.2f}"
         )
 
-    if item.product.image:
-        image_url = request.build_absolute_uri(item.product.image.url)
-        message_lines.append(f"Product Image: {image_url}")
+        if item.product.image:
+            image_url = request.build_absolute_uri(item.product.image.url)
+            message_lines.append(f"Product Image ({item.product_name}): {image_url}")
 
     message_lines.extend(
         [
             "",
             f"Subtotal: KSh {order.subtotal:,.2f}",
-            "Delivery Fee: To be confirmed",
-            f"Total Before Delivery: KSh {order.total:,.2f}",
+            f"Delivery Fee: KSh {order.delivery_fee:,.2f}",
+            f"Total: KSh {order.total:,.2f}",
             "",
-            "Please confirm my order, delivery fee and payment instructions.",
+            "Please confirm my order and share the payment instructions.",
             "Thank you!",
         ]
     )

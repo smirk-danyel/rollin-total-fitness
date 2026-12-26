@@ -32,7 +32,11 @@
             aria-controls="navbarSupportedContent"
             aria-expanded="false"
             aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
+     <span class="site-hamburger-icon" aria-hidden="true">
+    <span></span>
+    <span></span>
+    <span></span>
+</span>
     </button>
     <!-- NAVIGATION -->
     <div class="collapse navbar-collapse" id="navbarSupportedContent">
@@ -125,11 +129,26 @@
         My Orders
     </a>
 </li>
+          {% if user.is_authenticated and user.is_staff %}
+    <li><hr class="dropdown-divider"></li>
+    <li>
+        <a class="dropdown-item" href="{% url 'management_dashboard' %}">
+            <i class="bi bi-speedometer2 me-2"></i>
+            Management
+        </a>
+    </li>
+{% endif %}
+<li><hr class="dropdown-divider"></li>
+<li>
+    <form method="post" action="{% url 'logout' %}" class="m-0">
+        {% csrf_token %}
+        <button type="submit" class="dropdown-item profile-logout-button">
+            <i class="bi bi-box-arrow-right me-2"></i>
+            Logout
+        </button>
+    </form>
+</li>
             </ul>
-          </li>
-          <!-- LOGOUT -->
-          <li class="nav-item">
-            <a class="nav-link" href="{% url 'logout' %}">Logout</a>
           </li>
         {% else %}
           <!-- GUEST USERS -->
@@ -142,14 +161,7 @@
                href="{% url 'register' %}">Register</a>
           </li>
         {% endif %}
-       <!-- MANAGEMENT -->
-{% if user.is_authenticated and user.is_staff %}
-  <li class="nav-item">
-    <a class="nav-link" href="{% url 'management_dashboard' %}">
-       Management
-    </a>
-  </li>
-{% endif %}
+
       </ul>
       <!-- CART -->
       <div class="site-cart-wrapper">

@@ -1,218 +1,544 @@
 {% extends "base.html" %}
 {% block title %}Checkout | Rollin Total Fitness{% endblock %}
-{% block content %}
-    <main class="rtf-checkout-v2">
-        <div class="container">
-            <!-- TOP NAVIGATION -->
-            <div class="rtf-checkout-v2__topbar">
-                <a href="{% url 'cart_summary' %}" class="rtf-checkout-v2__back">
-                    Back to Cart
-                </a>
-                <span class="rtf-checkout-v2__secure">
-                    <i class="bi bi-shield-check"></i>
-                    Order Checkout
-                </span>
-            </div>
-            <!-- PAGE HEADING -->
-            <div class="rtf-checkout-v2__heading">
-                <p class="rtf-checkout-v2__eyebrow">ROLLIN TOTAL FITNESS</p>
-                <h1>Checkout</h1>
-                <p>Complete your details to place your order.</p>
-            </div>
-            <!-- PROGRESS INDICATOR -->
-            <div class="rtf-checkout-v2__progress">
-                <div class="rtf-checkout-v2__step active">
-                    <span>1</span>
-                    <strong>Shipping</strong>
-                </div>
-                <div class="rtf-checkout-v2__progress-line"></div>
-                <div class="rtf-checkout-v2__step">
-                    <span>2</span>
-                    <strong>Order</strong>
-                </div>
-                <div class="rtf-checkout-v2__progress-line"></div>
-                <div class="rtf-checkout-v2__step">
-                    <span>3</span>
-                    <strong>Confirmation</strong>
-                </div>
-            </div>
-            <!-- CHECKOUT CONTENT -->
-            <form method="post" class="rtf-checkout-v2__layout">
-                {% csrf_token %}
-                <!-- LEFT: CUSTOMER DETAILS -->
-                <section class="rtf-checkout-v2__form-column">
-                    {% if form.non_field_errors %}
-                        <div class="rtf-checkout-v2__error">
-                            {% for error in form.non_field_errors %}
-                                <p>{{ error }}</p>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
-                    <!-- CONTACT INFORMATION -->
-                    <div class="rtf-checkout-v2__form-section">
-                        <div class="rtf-checkout-v2__section-heading">
-                            <h2>Contact Information</h2>
-                            <p>We'll use these details to contact you about your order.</p>
-                        </div>
-                        <div class="rtf-checkout-v2__fields">
-                            <div class="rtf-checkout-v2__field full">
-                                <label for="{{ form.email.id_for_label }}">Email Address</label>
-                                {{ form.email }}
-                                {% for error in form.email.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                    <!-- SHIPPING ADDRESS -->
-                    <div class="rtf-checkout-v2__form-section">
-                        <div class="rtf-checkout-v2__section-heading">
-                            <h2>Shipping Address</h2>
-                            <p>Where should we deliver your order?</p>
-                        </div>
-                        <div class="rtf-checkout-v2__fields">
-                            <div class="rtf-checkout-v2__field full">
-                                <label for="{{ form.customer_name.id_for_label }}">Full Name</label>
-                                {{ form.customer_name }}
-                                {% for error in form.customer_name.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                            <div class="rtf-checkout-v2__field full">
-                                <label for="{{ form.phone.id_for_label }}">Phone Number</label>
-                                {{ form.phone }}
-                                {% for error in form.phone.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                            <div class="rtf-checkout-v2__field full">
-                                <label for="{{ form.address1.id_for_label }}">Delivery Address</label>
-                                {{ form.address1 }}
-                                <p class="rtf-checkout-v2__field-hint">
-                                    Include your house or building, street or area, and a nearby landmark.
-                                </p>
-                                {% for error in form.address1.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                            <div class="rtf-checkout-v2__field">
-                                <label for="{{ form.city.id_for_label }}">Town / City</label>
-                                {{ form.city }}
-                                {% for error in form.city.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                            <div class="rtf-checkout-v2__field">
-                                <label for="{{ form.county.id_for_label }}">County</label>
-                                {{ form.county }}
-                                {% for error in form.county.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                            <div class="rtf-checkout-v2__field full">
-                                <label for="{{ form.postcode.id_for_label }}">Postcode (Optional)</label>
-                                {{ form.postcode }}
-                                {% for error in form.postcode.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                            <div class="rtf-checkout-v2__field full">
-                                <label for="{{ form.delivery_notes.id_for_label }}">
-                                    Delivery Instructions (Optional)
-                                </label>
-                                {{ form.delivery_notes }}
-                                {% for error in form.delivery_notes.errors %}
-                                    <small>{{ error }}</small>
-                                {% endfor %}
-                            </div>
-                        </div>
-                    </div>
-                    <!-- DELIVERY NOTICE -->
-                    <div class="rtf-checkout-v2__notice">
-                        <i class="bi bi-info-circle"></i>
-                        <p>
-                            Delivery arrangements and any applicable charges
-                            will be confirmed with you separately.
-                        </p>
-                    </div>
-                    <button type="submit" class="rtf-checkout-v2__submit">
-                        Place Order
 
-                    </button>
-                    <p class="rtf-checkout-v2__form-footnote">
-                        Your order will be recorded as pending until confirmed.
-                    </p>
-                </section>
-                <!-- RIGHT: ORDER SUMMARY -->
-                <aside class="rtf-checkout-v2__summary">
-                    <div class="rtf-checkout-v2__summary-heading">
-                        <h2>Order Summary</h2>
-                        <span>
-                            {{ checkout_items|length }}
-                            Product{{ checkout_items|length|pluralize }}
-                        </span>
-                    </div>
-                    <div class="rtf-checkout-v2__products">
-                        {% for item in checkout_items %}
-                            <div class="rtf-checkout-v2__product">
-                                <div class="rtf-checkout-v2__product-image">
-                                    {% if item.product.image %}
-                                        <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
-                                    {% else %}
-                                        <i class="bi bi-image"></i>
-                                    {% endif %}
-                                </div>
-                                <div class="rtf-checkout-v2__product-details">
-                                    <h3>{{ item.product.name }}</h3>
-                                    <p>Quantity: {{ item.quantity }}</p>
-                                    <span>KSh {{ item.unit_price|floatformat:2 }} each</span>
-                                </div>
-                                <strong class="rtf-checkout-v2__product-total">
-                                    KSh {{ item.line_total|floatformat:2 }}
-                                </strong>
-                            </div>
+{% block content %}
+<main class="rtf-checkout-v2">
+    <div class="container">
+
+        <!-- TOP NAVIGATION -->
+        <div class="rtf-checkout-v2__topbar">
+            <a href="{% url 'cart_summary' %}" class="rtf-checkout-v2__back">
+                Back to Cart
+            </a>
+
+            <span class="rtf-checkout-v2__secure">
+                <i class="bi bi-shield-check"></i>
+                Order Checkout
+            </span>
+        </div>
+
+        <!-- PAGE HEADING -->
+        <div class="rtf-checkout-v2__heading">
+            <p class="rtf-checkout-v2__eyebrow">ROLLIN TOTAL FITNESS</p>
+            <h1>Checkout</h1>
+            <p>Complete your details to place your order.</p>
+        </div>
+
+        <!-- PROGRESS INDICATOR -->
+        <div class="rtf-checkout-v2__progress">
+            <div class="rtf-checkout-v2__step active">
+                <span>1</span>
+                <strong>Shipping</strong>
+            </div>
+
+            <div class="rtf-checkout-v2__progress-line"></div>
+
+            <div class="rtf-checkout-v2__step">
+                <span>2</span>
+                <strong>Order</strong>
+            </div>
+
+            <div class="rtf-checkout-v2__progress-line"></div>
+
+            <div class="rtf-checkout-v2__step">
+                <span>3</span>
+                <strong>Confirmation</strong>
+            </div>
+        </div>
+
+        <!-- CHECKOUT CONTENT -->
+        <form method="post" class="rtf-checkout-v2__layout">
+            {% csrf_token %}
+            {{ form.checkout_token }}
+
+            <!-- LEFT: CUSTOMER DETAILS -->
+            <section class="rtf-checkout-v2__form-column">
+
+                <!-- FORM ERRORS -->
+                {% if form.non_field_errors %}
+                    <div class="rtf-checkout-v2__error">
+                        {% for error in form.non_field_errors %}
+                            <p>{{ error }}</p>
                         {% endfor %}
                     </div>
-                    <!-- PRICE BREAKDOWN -->
-                    <div class="rtf-checkout-v2__price-breakdown">
-                        <div class="rtf-checkout-v2__price-row">
-                            <span>Subtotal</span>
-                            <strong>KSh {{ subtotal|floatformat:2 }}</strong>
-                        </div>
-                        <div class="rtf-checkout-v2__price-row">
-                            <span>Delivery</span>
-                            <span class="rtf-checkout-v2__pending">To be confirmed</span>
-                        </div>
+                {% endif %}
+
+                <!-- CONTACT INFORMATION -->
+                <div class="rtf-checkout-v2__form-section">
+
+                    <div class="rtf-checkout-v2__section-heading">
+                        <h2>Contact Information</h2>
+                        <p>
+                            We'll use these details to contact you about your order.
+                        </p>
                     </div>
-                    <!-- TOTAL -->
-                    <div class="rtf-checkout-v2__grand-total">
-                        <div>
-                            <strong>Items Total</strong>
-                            <small>Before delivery charges</small>
+
+                    <div class="rtf-checkout-v2__fields">
+
+                        <!-- DELIVERY METHOD -->
+                        <div class="rtf-checkout-v2__field full">
+                            <label>
+                                How would you like to receive your order?
+                            </label>
+
+                            <div class="rtf-checkout-v2__delivery-method">
+                                {{ form.delivery_method }}
+                            </div>
+
+                            {% for error in form.delivery_method.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
                         </div>
-                        <strong>KSh {{ subtotal|floatformat:2 }}</strong>
+
+                        <!-- DELIVERY ZONE -->
+                        <div
+                            class="rtf-checkout-v2__field full"
+                            id="delivery-zone-field"
+                        >
+                            <label for="{{ form.delivery_zone.id_for_label }}">
+                                Select Delivery Area
+                            </label>
+
+                            {{ form.delivery_zone }}
+
+                            <p class="rtf-checkout-v2__field-hint">
+                                Select your delivery area to see the applicable fee.
+                            </p>
+
+                            {% for error in form.delivery_zone.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- EMAIL -->
+                        <div class="rtf-checkout-v2__field full">
+                            <label for="{{ form.email.id_for_label }}">
+                                Email Address
+                            </label>
+
+                            {{ form.email }}
+
+                            {% for error in form.email.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
                     </div>
-                    <p class="rtf-checkout-v2__summary-note">
-                        Delivery charges and payment arrangements will be
-                        communicated before your order is finalised.
+                </div>
+
+                <!-- SHIPPING / PICKUP DETAILS -->
+                <div class="rtf-checkout-v2__form-section">
+
+                    <div class="rtf-checkout-v2__section-heading">
+                        <h2>Delivery or Pickup Details</h2>
+                        <p>
+                            Provide your details so we can prepare your order.
+                        </p>
+                    </div>
+
+                    <div class="rtf-checkout-v2__fields">
+
+                        <!-- PICKUP NOTICE -->
+                        <div
+                            class="rtf-checkout-v2__field full"
+                            id="pickup-note"
+                            hidden
+                        >
+                            <p>
+                                You've selected customer pickup.
+                                No delivery address or delivery fee is required.
+                            </p>
+                        </div>
+
+                        <!-- CUSTOMER NAME -->
+                        <div class="rtf-checkout-v2__field full">
+                            <label for="{{ form.customer_name.id_for_label }}">
+                                Full Name
+                            </label>
+
+                            {{ form.customer_name }}
+
+                            {% for error in form.customer_name.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- PHONE -->
+                        <div class="rtf-checkout-v2__field full">
+                            <label for="{{ form.phone.id_for_label }}">
+                                Phone Number
+                            </label>
+
+                            {{ form.phone }}
+
+                            {% for error in form.phone.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- DELIVERY ADDRESS -->
+                        <div
+                            class="rtf-checkout-v2__field full"
+                            data-delivery-only
+                        >
+                            <label for="{{ form.address1.id_for_label }}">
+                                Delivery Address
+                            </label>
+
+                            {{ form.address1 }}
+
+                            <p class="rtf-checkout-v2__field-hint">
+                                Include your house or building, street or area,
+                                and a nearby landmark.
+                            </p>
+
+                            {% for error in form.address1.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- TOWN / CITY -->
+                        <div
+                            class="rtf-checkout-v2__field"
+                            data-delivery-only
+                        >
+                            <label for="{{ form.city.id_for_label }}">
+                                Town / City
+                            </label>
+
+                            {{ form.city }}
+
+                            {% for error in form.city.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- COUNTY -->
+                        <div
+                            class="rtf-checkout-v2__field"
+                            data-delivery-only
+                        >
+                            <label for="{{ form.county.id_for_label }}">
+                                County
+                            </label>
+
+                            {{ form.county }}
+
+                            {% for error in form.county.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- POSTCODE -->
+                        <div
+                            class="rtf-checkout-v2__field full"
+                            data-delivery-only
+                        >
+                            <label for="{{ form.postcode.id_for_label }}">
+                                Postcode (Optional)
+                            </label>
+
+                            {{ form.postcode }}
+
+                            {% for error in form.postcode.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                        <!-- DELIVERY INSTRUCTIONS -->
+                        <div
+                            class="rtf-checkout-v2__field full"
+                            data-delivery-only
+                        >
+                            <label for="{{ form.delivery_notes.id_for_label }}">
+                                Delivery Instructions (Optional)
+                            </label>
+
+                            {{ form.delivery_notes }}
+
+                            {% for error in form.delivery_notes.errors %}
+                                <small>{{ error }}</small>
+                            {% endfor %}
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- DELIVERY NOTICE -->
+                <div class="rtf-checkout-v2__notice">
+                    <i class="bi bi-info-circle"></i>
+
+                    <p>
+                        Select your delivery area to see the applicable delivery fee.
+                        Customer pickup has no delivery charge.
                     </p>
-                    <!-- TRUST FEATURES -->
-                    <div class="rtf-checkout-v2__trust">
-                        <div>
-                            <i class="bi bi-shield-check"></i>
-                            <span>Stock Checked</span>
+                </div>
+
+                <!-- SUBMIT ORDER -->
+                <button type="submit" class="rtf-checkout-v2__submit">
+                    Place Order
+                </button>
+
+                <p class="rtf-checkout-v2__form-footnote">
+                    Your order will be recorded as pending until confirmed.
+                </p>
+
+            </section>
+
+            <!-- RIGHT: ORDER SUMMARY -->
+            <aside class="rtf-checkout-v2__summary">
+
+                <div class="rtf-checkout-v2__summary-heading">
+                    <h2>Order Summary</h2>
+
+                    <span>
+                        {{ checkout_items|length }}
+                        Product{{ checkout_items|length|pluralize }}
+                    </span>
+                </div>
+
+                <!-- PRODUCTS -->
+                <div class="rtf-checkout-v2__products">
+
+                    {% for item in checkout_items %}
+
+                        <div class="rtf-checkout-v2__product">
+
+                            <div class="rtf-checkout-v2__product-image">
+                                {% if item.product.image %}
+                                    <img
+                                        src="{{ item.product.image.url }}"
+                                        alt="{{ item.product.name }}"
+                                    >
+                                {% else %}
+                                    <i class="bi bi-image"></i>
+                                {% endif %}
+                            </div>
+
+                            <div class="rtf-checkout-v2__product-details">
+                                <h3>{{ item.product.name }}</h3>
+
+                                <p>Quantity: {{ item.quantity }}</p>
+
+                                <span>
+                                    KSh {{ item.unit_price|floatformat:2 }} each
+                                </span>
+                            </div>
+
+                            <strong class="rtf-checkout-v2__product-total">
+                                KSh {{ item.line_total|floatformat:2 }}
+                            </strong>
+
                         </div>
-                        <div>
-                            <i class="bi bi-truck"></i>
-                            <span>Delivery Arranged</span>
-                        </div>
-                        <div>
-                            <i class="bi bi-clock-history"></i>
-                            <span>Order Tracked</span>
-                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+                <!-- PRICE BREAKDOWN -->
+                <div class="rtf-checkout-v2__price-breakdown">
+
+                    <div class="rtf-checkout-v2__price-row">
+                        <span>Subtotal</span>
+
+                        <strong>
+                            KSh {{ subtotal|floatformat:2 }}
+                        </strong>
                     </div>
-                </aside>
-            </form>
-        </div>
-    </main>
+
+                    <div class="rtf-checkout-v2__price-row">
+                        <span>Delivery</span>
+
+                        <strong id="checkout-delivery-fee">
+                            Select an area
+                        </strong>
+                    </div>
+
+                </div>
+
+                <!-- GRAND TOTAL -->
+                <div class="rtf-checkout-v2__grand-total">
+
+                    <div>
+                        <strong>Grand Total</strong>
+                        <small>Including delivery charges</small>
+                    </div>
+
+                    <strong
+                        id="checkout-grand-total"
+                        data-subtotal="{{ subtotal }}"
+                    >
+                        KSh {{ subtotal|floatformat:2 }}
+                    </strong>
+
+                </div>
+
+                <!-- SUMMARY NOTE -->
+                <p class="rtf-checkout-v2__summary-note">
+                    Delivery fees are calculated according to your selected area.
+                    Payment arrangements will be confirmed separately.
+                </p>
+
+                <!-- TRUST FEATURES -->
+                <div class="rtf-checkout-v2__trust">
+
+                    <div>
+                        <i class="bi bi-shield-check"></i>
+                        <span>Stock Checked</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-truck"></i>
+                        <span>Delivery Arranged</span>
+                    </div>
+
+                    <div>
+                        <i class="bi bi-clock-history"></i>
+                        <span>Order Tracked</span>
+                    </div>
+
+                </div>
+
+            </aside>
+
+        </form>
+    </div>
+</main>
+
+<!-- DELIVERY METHOD INTERACTION -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const methodRadios = document.querySelectorAll(
+        'input[name="delivery_method"]'
+    );
+
+    const zoneField = document.getElementById("delivery-zone-field");
+    const zoneSelect = document.getElementById("id_delivery_zone");
+
+    const addressFields = document.querySelectorAll(
+        "[data-delivery-only]"
+    );
+
+    const pickupNote = document.getElementById("pickup-note");
+
+    const feeDisplay = document.getElementById(
+        "checkout-delivery-fee"
+    );
+
+    const grandTotal = document.getElementById(
+        "checkout-grand-total"
+    );
+
+    if (
+        !zoneField ||
+        !zoneSelect ||
+        !pickupNote ||
+        !feeDisplay ||
+        !grandTotal
+    ) {
+        console.error("Checkout delivery elements are missing.");
+        return;
+    }
+
+    const subtotal = Number(
+        grandTotal.dataset.subtotal || 0
+    );
+
+    function formatKsh(amount) {
+        return "KSh " + amount.toLocaleString("en-KE", {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    function updateDeliveryDisplay() {
+
+        const selectedMethod = document.querySelector(
+            'input[name="delivery_method"]:checked'
+        )?.value;
+
+        const isPickup = selectedMethod === "PICKUP";
+
+        // Delivery zone visibility and validation.
+        zoneField.hidden = isPickup;
+        zoneSelect.required = !isPickup;
+
+        // Pickup notice.
+        pickupNote.hidden = !isPickup;
+
+        // Delivery-only address fields.
+        addressFields.forEach(field => {
+
+            field.hidden = isPickup;
+
+            const controls = field.querySelectorAll(
+                "input, select, textarea"
+            );
+
+            controls.forEach(control => {
+
+                if (
+                    ["address1", "city", "county"].includes(control.name)
+                ) {
+                    control.required = !isPickup;
+                }
+
+            });
+
+        });
+
+        // Calculate the display total.
+        let deliveryFee = 0;
+
+        if (isPickup) {
+
+            feeDisplay.textContent = formatKsh(0);
+
+        } else {
+
+            const selectedOption = zoneSelect.selectedOptions[0];
+
+            if (selectedOption && selectedOption.value) {
+
+                deliveryFee = Number(
+                    selectedOption.dataset.fee || 0
+                );
+
+                feeDisplay.textContent = formatKsh(deliveryFee);
+
+            } else {
+
+                feeDisplay.textContent = "Select an area";
+
+            }
+
+        }
+
+        grandTotal.textContent = formatKsh(
+            subtotal + deliveryFee
+        );
+
+    }
+
+    // Listen for delivery method changes.
+    methodRadios.forEach(radio => {
+        radio.addEventListener(
+            "change",
+            updateDeliveryDisplay
+        );
+    });
+
+    // Listen for delivery zone changes.
+    zoneSelect.addEventListener(
+        "change",
+        updateDeliveryDisplay
+    );
+
+    // Set the correct initial state.
+    updateDeliveryDisplay();
+
+});
+</script>
+
 {% endblock %}

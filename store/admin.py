@@ -1,18 +1,17 @@
-
 from django.contrib import admin
-from django.utils.html import format_html
 from django.contrib.auth.models import User
+from django.utils.html import format_html
 
 from .models import (
     Category,
     Customer,
-    Product,
+    DeliveryZone,
     Order,
     OrderItem,
+    Product,
     Profile,
     StockMovement,
 )
-
 
 # ADMIN DASHBOARD BRANDING
 admin.site.site_header = "Rollin Total Fitness | Administration"
@@ -28,10 +27,38 @@ class CategoryAdmin(admin.ModelAdmin):
     ordering = ("name",)
 
 
+# DELIVERY ZONE MANAGEMENT
+@admin.register(DeliveryZone)
+class DeliveryZoneAdmin(admin.ModelAdmin):
+    list_display = (
+        "name",
+        "fee",
+        "is_active",
+        "display_order",
+    )
+
+    list_filter = ("is_active",)
+
+    search_fields = (
+        "name",
+        "areas_covered",
+    )
+
+    list_editable = (
+        "fee",
+        "is_active",
+        "display_order",
+    )
+
+    ordering = (
+        "display_order",
+        "name",
+    )
+
+
 # PRODUCT MANAGEMENT
 @admin.register(Product)
 class ProductAdmin(admin.ModelAdmin):
-
     list_display = (
         "name",
         "category",
@@ -50,22 +77,19 @@ class ProductAdmin(admin.ModelAdmin):
     ordering = ("name",)
 
     fieldsets = (
-        ("Product Information", {
-            "fields": ("name", "category", "description")
-        }),
-        ("Pricing & Discounts", {
-            "fields": ("price", "is_sale", "sale_price")
-        }),
-        ("Inventory Management", {
-            "fields": (
-                "track_inventory",
-                "stock_quantity",
-                "low_stock_threshold",
-            )
-        }),
-        ("Product Photography", {
-            "fields": ("image", "image_preview")
-        }),
+        ("Product Information", {"fields": ("name", "category", "description")}),
+        ("Pricing & Discounts", {"fields": ("price", "is_sale", "sale_price")}),
+        (
+            "Inventory Management",
+            {
+                "fields": (
+                    "track_inventory",
+                    "stock_quantity",
+                    "low_stock_threshold",
+                )
+            },
+        ),
+        ("Product Photography", {"fields": ("image", "image_preview")}),
     )
 
     readonly_fields = ("image_preview",)
@@ -79,22 +103,16 @@ class ProductAdmin(admin.ModelAdmin):
 
         if obj.stock_quantity == 0:
             return format_html(
-                '<strong style="color:{};">{}</strong>',
-                "#B3262D",
-                "Out of stock"
+                '<strong style="color:{};">{}</strong>', "#B3262D", "Out of stock"
             )
 
         if obj.stock_quantity <= obj.low_stock_threshold:
             return format_html(
-                '<strong style="color:{};">{}</strong>',
-                "#B7791F",
-                "Low stock"
+                '<strong style="color:{};">{}</strong>', "#B7791F", "Low stock"
             )
 
         return format_html(
-            '<strong style="color:{};">{}</strong>',
-            "#15803D",
-            "In stock"
+            '<strong style="color:{};">{}</strong>', "#15803D", "In stock"
         )
 
     # AUTOMATIC STOCK MOVEMENT RECORDING
@@ -104,9 +122,7 @@ class ProductAdmin(admin.ModelAdmin):
             previous = Product.objects.get(pk=obj.pk)
             was_tracked = previous.track_inventory
 
-            stock_before = (
-                previous.stock_quantity if was_tracked else 0
-            )
+            stock_before = previous.stock_quantity if was_tracked else 0
         else:
             was_tracked = False
             stock_before = 0
@@ -140,7 +156,7 @@ class ProductAdmin(admin.ModelAdmin):
         if obj and obj.image:
             return format_html(
                 '<img src="{}" style="max-height:90px; max-width:120px; object-fit:contain;" />',
-                obj.image.url
+                obj.image.url,
             )
 
         return "No image uploaded"
@@ -149,7 +165,6 @@ class ProductAdmin(admin.ModelAdmin):
 # CUSTOMER MANAGEMENT
 @admin.register(Customer)
 class CustomerAdmin(admin.ModelAdmin):
-
     list_display = (
         "first_name",
         "last_name",
@@ -168,6 +183,7 @@ class CustomerAdmin(admin.ModelAdmin):
 
 
 # ORDER MANAGEMENT
+
 
 class OrderItemInline(admin.TabularInline):
     model = OrderItem
@@ -193,11 +209,12 @@ class OrderItemInline(admin.TabularInline):
 
 @admin.register(Order)
 class OrderAdmin(admin.ModelAdmin):
-
     list_display = (
         "order_number",
         "customer_name",
         "phone",
+        "fulfilment_method",
+        "delivery_zone_name",
         "total",
         "status",
         "payment_status",
@@ -207,16 +224,23 @@ class OrderAdmin(admin.ModelAdmin):
     list_filter = (
         "status",
         "payment_status",
+        "delivery_method",
+        "delivery_zone",
         "created_at",
     )
 
     search_fields = (
+        "order_number",
         "customer_name",
         "email",
         "phone",
+        "delivery_zone_name",
     )
 
     readonly_fields = (
+        "delivery_method",
+        "delivery_zone",
+        "delivery_zone_name",
         "subtotal",
         "delivery_fee",
         "total",
@@ -229,6 +253,11 @@ class OrderAdmin(admin.ModelAdmin):
     ordering = ("-created_at",)
 
     date_hierarchy = "created_at"
+
+    @admin.display(description="Fulfilment", ordering="delivery_method")
+    def fulfilment_method(self, obj):
+        return obj.get_delivery_method_display()
+
 
 # PROFILE MANAGEMENT
 admin.site.register(Profile)
@@ -278,7 +307,6 @@ admin.site.register(User, UserAdmin)
 # STOCK MOVEMENT HISTORY
 @admin.register(StockMovement)
 class StockMovementAdmin(admin.ModelAdmin):
-
     list_display = (
         "created_at",
         "product",

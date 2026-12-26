@@ -3,6 +3,24 @@ import re
 from django import forms
 from django.core.exceptions import ValidationError
 
+from store.models import DeliveryZone
+
+
+class DeliveryZoneSelect(forms.Select):
+    def create_option(
+        self, name, value, label, selected, index, subindex=None, attrs=None
+    ):
+        option = super().create_option(
+            name, value, label, selected, index, subindex=subindex, attrs=attrs
+        )
+
+        zone = getattr(value, "instance", None)
+
+        if zone:
+            option["attrs"]["data-fee"] = str(zone.fee)
+
+        return option
+
 
 class CheckoutForm(forms.Form):
     customer_name = forms.CharField(
@@ -38,6 +56,24 @@ class CheckoutForm(forms.Form):
                 "autocomplete": "tel",
             }
         ),
+    )
+
+    delivery_method = forms.ChoiceField(
+        label="Delivery Method",
+        choices=[
+            ("DELIVERY", "Home Delivery"),
+            ("PICKUP", "Customer Pickup"),
+        ],
+        initial="DELIVERY",
+        widget=forms.RadioSelect(),
+    )
+
+    delivery_zone = forms.ModelChoiceField(
+        label="Delivery Area",
+        queryset=DeliveryZone.objects.none(),
+        required=False,
+        empty_label="Select your delivery area",
+        widget=DeliveryZoneSelect(attrs={"class": "rtf-checkout-input"}),
     )
 
     address1 = forms.CharField(
@@ -101,14 +137,50 @@ class CheckoutForm(forms.Form):
         ),
     )
 
+    checkout_token = forms.UUIDField(widget=forms.HiddenInput())
 
-def clean_phone(self):
-    phone = self.cleaned_data["phone"].strip()
-    digits = re.sub(r"\D", "", phone)
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
 
-    if not 9 <= len(digits) <= 15:
-        raise ValidationError(
-            "Enter a valid phone number, including the country code if applicable."
+        self.fields["delivery_zone"].queryset = DeliveryZone.objects.filter(
+            is_active=True
         )
 
-    return phone
+        delivery_method = (
+            self.data.get("delivery_method")
+            if self.is_bound
+            else self.initial.get("delivery_method", "DELIVERY")
+        )
+
+        if delivery_method == "PICKUP":
+            self.fields["address1"].required = False
+            self.fields["city"].required = False
+            self.fields["county"].required = False
+
+    def clean(self):
+        cleaned_data = super().clean()
+
+        delivery_method = cleaned_data.get("delivery_method")
+        delivery_zone = cleaned_data.get("delivery_zone")
+
+        if delivery_method == "DELIVERY" and not delivery_zone:
+            self.add_error(
+                "delivery_zone",
+                "Please select your delivery area.",
+            )
+
+        if delivery_method == "PICKUP":
+            cleaned_data["delivery_zone"] = None
+
+        return cleaned_data
+
+    def clean_phone(self):
+        phone = self.cleaned_data["phone"].strip()
+        digits = re.sub(r"\D", "", phone)
+
+        if not 9 <= len(digits) <= 15:
+            raise ValidationError(
+                "Enter a valid phone number, including the country code if applicable."
+            )
+
+        return phone

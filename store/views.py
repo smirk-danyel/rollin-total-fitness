@@ -7,14 +7,16 @@ from django.contrib.auth.models import User
 from django.core.paginator import Paginator
 from django.db import models, transaction
 from django.db.models import Case, DecimalField, F, When
+from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
-from django.views.decorators.http import require_POST
+from django.views.decorators.http import require_http_methods, require_POST
 
 from .forms import (
     CategoryForm,
     ChangePasswordForm,
+    DeliveryZoneForm,
     ProductForm,
     SignUpForm,
     UpdateUserForm,
@@ -22,6 +24,7 @@ from .forms import (
 )
 from .models import (
     Category,
+    DeliveryZone,
     Order,
     OrderItem,
     Product,
@@ -67,36 +70,51 @@ def search(request):
     )
 
 
+@login_required(login_url="login")
+@require_http_methods(["GET", "POST"])
 def update_info(request, pk):
-    if request.user.is_authenticated:
-        current_user = Profile.objects.get(user__id=request.user.id)
-        form = UserInfoForm(request.POST or None, instance=current_user)
+    if pk != request.user.pk:
+        raise Http404
 
-        if form.is_valid():
-            form.save()
-            messages.success(request, ("Your Info Has Been Updated!"))
-            return redirect("home")
-        return render(request, "update_info.html", {"form": form})
-    else:
-        messages.success(request, ("You Must Be Logged In To Access This Page."))
+    current_profile, created = Profile.objects.get_or_create(user=request.user)
+
+    form = UserInfoForm(
+        request.POST if request.method == "POST" else None,
+        instance=current_profile,
+    )
+
+    if request.method == "POST" and form.is_valid():
+        form.save()
+        messages.success(request, "Your information has been updated!")
         return redirect("home")
 
+    return render(request, "update_info.html", {"form": form})
 
+
+@login_required(login_url="login")
+@require_http_methods(["GET", "POST"])
 def update_user(request, pk):
-    if request.user.is_authenticated:
-        current_user = User.objects.get(id=request.user.id)
-        user_form = UpdateUserForm(request.POST or None, instance=current_user)
+    if pk != request.user.pk:
+        raise Http404
 
-        if user_form.is_valid():
-            user_form.save()
+    current_user = request.user
 
-            login(request, current_user)
-            messages.success(request, ("You Have Updated Your Profile Successfully."))
-            return redirect("home")
-        return render(request, "update_user.html", {"user_form": user_form})
-    else:
-        messages.success(request, ("You Must Be Logged In To Update Your Profile."))
+    user_form = UpdateUserForm(
+        request.POST if request.method == "POST" else None,
+        instance=current_user,
+    )
+
+    if request.method == "POST" and user_form.is_valid():
+        user_form.save()
+
+        messages.success(request, "You have updated your profile successfully.")
         return redirect("home")
+
+    return render(
+        request,
+        "update_user.html",
+        {"user_form": user_form},
+    )
 
 
 def category_summary(request):
@@ -352,6 +370,7 @@ def login_user(request):
         return render(request, "login.html", {})
 
 
+@require_POST
 def logout_user(request):
     logout(request)
     messages.success(request, "You have been logged out!", extra_tags="danger")
@@ -515,11 +534,20 @@ def wishlist(request):
         "product", "product__category"
     )
 
+    saved_product_ids = wishlist_items.values_list("product_id", flat=True)
+
+    recommended_products = (
+        Product.objects.exclude(pk__in=saved_product_ids)
+        .select_related("category")
+        .order_by("-id")[:4]
+    )
+
     return render(
         request,
         "wishlist.html",
         {
             "wishlist_items": wishlist_items,
+            "recommended_products": recommended_products,
         },
     )
 
@@ -1668,3 +1696,111 @@ def management_category_form(request, category_id=None):
             "is_edit": category is not None,
         },
     )
+
+
+# ==========================================
+# DELIVERY ZONE MANAGEMENT
+# ==========================================
+
+
+@user_passes_test(
+    lambda user: user.is_authenticated and user.is_staff,
+    login_url="login",
+)
+def management_delivery_zones(request):
+
+    zones = DeliveryZone.objects.annotate(order_count=models.Count("orders")).order_by(
+        "name"
+    )
+
+    search_query = request.GET.get("q", "").strip()
+
+    if search_query:
+        zones = zones.filter(
+            models.Q(name__icontains=search_query)
+            | models.Q(areas_covered__icontains=search_query)
+        )
+
+    context = {
+        "zones": zones,
+        "search_query": search_query,
+        "total_zones": DeliveryZone.objects.count(),
+        "active_zones": DeliveryZone.objects.filter(is_active=True).count(),
+        "inactive_zones": DeliveryZone.objects.filter(is_active=False).count(),
+    }
+
+    return render(request, "management/delivery_zones.html", context)
+
+
+@user_passes_test(
+    lambda user: user.is_authenticated and user.is_staff,
+    login_url="login",
+)
+@require_http_methods(["GET", "POST"])
+def management_delivery_zone_form(request, zone_id=None):
+
+    zone = None
+
+    if zone_id is not None:
+        zone = get_object_or_404(DeliveryZone, pk=zone_id)
+
+    if request.method == "POST":
+        form = DeliveryZoneForm(request.POST, instance=zone)
+
+        if form.is_valid():
+            with transaction.atomic():
+                zone = form.save(commit=False)
+                zone.save()
+
+                # Keep all delivery zones alphabetically ordered.
+                ordered_zones = list(DeliveryZone.objects.order_by("name"))
+
+                for position, item in enumerate(ordered_zones, start=1):
+                    item.display_order = position
+
+                DeliveryZone.objects.bulk_update(
+                    ordered_zones,
+                    ["display_order"],
+                )
+
+            messages.success(
+                request,
+                f"Delivery zone '{zone.name}' saved successfully.",
+            )
+
+            return redirect("management_delivery_zones")
+
+    else:
+        form = DeliveryZoneForm(instance=zone)
+
+    return render(
+        request,
+        "management/delivery_zone_form.html",
+        {
+            "form": form,
+            "zone": zone,
+            "is_edit": zone is not None,
+        },
+    )
+
+
+@user_passes_test(
+    lambda user: user.is_authenticated and user.is_staff,
+    login_url="login",
+)
+@require_POST
+def management_delivery_zone_toggle(request, zone_id):
+
+    zone = get_object_or_404(DeliveryZone, pk=zone_id)
+
+    zone.is_active = not zone.is_active
+    zone.save(update_fields=["is_active"])
+
+    status = "activated" if zone.is_active else "deactivated"
+
+    messages.success(
+        request,
+        f"Delivery zone '{zone.name}' has been {status}.",
+    )
+
+    return redirect("management_delivery_zones")

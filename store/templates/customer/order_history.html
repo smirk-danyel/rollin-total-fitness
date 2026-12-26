@@ -136,7 +136,7 @@
         animation: none;
     }
 }
-    
+
 
     /* ORDER CONTENT */
 
@@ -653,7 +653,7 @@
     min-width: 15px;
 }
 
-      
+
 
         .rtf-order-products {
     padding: 10px 13px;
@@ -836,30 +836,36 @@
 
                             <span class="rtf-order-status status-{{ order.status|lower }}">
                                 {{ order.get_status_display }}
-                            </span>
-
+                            </span
                         </div>
+<!-- FULFILMENT INFORMATION -->
+<div class="rtf-order-route">
 
-                        <!-- DELIVERY INFORMATION -->
-                        <div class="rtf-order-route">
+    <div class="rtf-route-point">
+        <span class="rtf-route-label">Order placed</span>
+        <span class="rtf-route-value">
+            {{ order.created_at|date:"d M Y" }}
+        </span>
+    </div>
 
-                            <div class="rtf-route-point">
-                                <span class="rtf-route-label">Order placed</span>
-                                <span class="rtf-route-value">
-                                    {{ order.created_at|date:"d M Y" }}
-                                </span>
-                            </div>
+    <div class="rtf-route-connector"></div>
 
-                            <div class="rtf-route-connector"></div>
+    <div class="rtf-route-point">
+        {% if order.delivery_method == "DELIVERY" %}
+            <span class="rtf-route-label">Delivering to</span>
+            <span class="rtf-route-value">
+                {{ order.delivery_zone_name|default:"Delivery" }}
+                — {{ order.city }}, {{ order.county }}
+            </span>
+        {% else %}
+            <span class="rtf-route-label">Fulfilment method</span>
+            <span class="rtf-route-value">
+                Customer Pickup
+            </span>
+        {% endif %}
+    </div>
 
-                            <div class="rtf-route-point">
-                                <span class="rtf-route-label">Delivering to</span>
-                                <span class="rtf-route-value">
-                                    {{ order.city }}, {{ order.county }}
-                                </span>
-                            </div>
-
-                        </div>
+</div>
 
                         <!-- ORDER PRODUCTS -->
                         <div class="rtf-order-products">

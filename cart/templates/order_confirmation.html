@@ -172,108 +172,124 @@
 
 
             <!-- CUSTOMER AND FINANCIAL DETAILS -->
-            <div class="rtf-order-information-grid">
+<div class="rtf-order-information-grid">
 
-                <!-- DELIVERY INFORMATION -->
-                <section class="rtf-order-information">
-                    <div class="rtf-order-information-title">
-                        <i class="bi bi-geo-alt"></i>
-                        <h3>Delivery details</h3>
-                    </div>
+    <!-- FULFILMENT INFORMATION -->
+    <section class="rtf-order-information">
+        <div class="rtf-order-information-title">
+            <i class="bi bi-box-seam"></i>
+            <h3>Fulfilment details</h3>
+        </div>
 
-                    <strong>{{ order.customer_name }}</strong>
+        <strong>{{ order.customer_name }}</strong>
 
-                    <p>
-                        {{ order.address1 }}
-                        {% if order.address2 %}
-                            <br>{{ order.address2 }}
-                        {% endif %}
-                        <br>{{ order.city }}
-                        <br>{{ order.county }}
-                        {% if order.postcode %}
-                            <br>{{ order.postcode }}
-                        {% endif %}
-                    </p>
+        <div class="rtf-payment-method">
+            <span>Fulfilment method</span>
+            <strong>{{ order.get_delivery_method_display }}</strong>
+        </div>
 
-                    <div class="rtf-order-contact-details">
-                        <span><i class="bi bi-telephone"></i> {{ order.phone }}</span>
-                        <span><i class="bi bi-envelope"></i> {{ order.email }}</span>
-                    </div>
-
-                    {% if order.delivery_notes %}
-                        <div class="rtf-delivery-notes">
-                            <strong>Delivery instructions</strong>
-                            <p>{{ order.delivery_notes }}</p>
-                        </div>
-                    {% endif %}
-                </section>
-
-
-                <!-- PAYMENT AND ORDER SUMMARY -->
-                <section class="rtf-order-information">
-
-                    <div class="rtf-order-information-title">
-                        <i class="bi bi-receipt"></i>
-                        <h3>Payment & summary</h3>
-                    </div>
-
-                    <div class="rtf-payment-status">
-                        <span>Payment status</span>
-                        <strong>{{ order.get_payment_status_display }}</strong>
-                    </div>
-
-                    <div class="rtf-payment-method">
-                        <span>Payment method</span>
-                        <strong>
-                            {{ order.payment_method|default:"To be arranged" }}
-                        </strong>
-                    </div>
-
-                    {% if order.payment_reference %}
-                        <div class="rtf-payment-method">
-                            <span>Payment reference</span>
-                            <strong>{{ order.payment_reference }}</strong>
-                        </div>
-                    {% endif %}
-
-                    <div class="rtf-order-cost-breakdown">
-                        <div>
-                            <span>Subtotal</span>
-                            <strong>KSh {{ order.subtotal|floatformat:2 }}</strong>
-                        </div>
-
-                        <div>
-                            <span>Delivery</span>
-                            <strong>
-                                {% if order.delivery_fee %}
-                                    KSh {{ order.delivery_fee|floatformat:2 }}
-                                {% else %}
-                                    To be confirmed
-                                {% endif %}
-                            </strong>
-                        </div>
-                    </div>
-
-                    <div class="rtf-order-grand-total">
-                        <span>
-                            {% if order.delivery_fee %}
-                                Total
-                            {% else %}
-                                Total before delivery
-                            {% endif %}
-                        </span>
-                        <strong>KSh {{ order.total|floatformat:2 }}</strong>
-                    </div>
-
-                    {% if not order.delivery_fee %}
-                        <p class="rtf-order-summary-note">
-                            Delivery charges will be confirmed separately.
-                        </p>
-                    {% endif %}
-
-                </section>
-
+        {% if order.delivery_method == "DELIVERY" %}
+            <div class="rtf-payment-method">
+                <span>Delivery zone</span>
+                <strong>{{ order.delivery_zone_name|default:"Not specified" }}</strong>
             </div>
+
+            <p>
+                {{ order.address1 }}
+                {% if order.address2 %}
+                    <br>{{ order.address2 }}
+                {% endif %}
+                <br>{{ order.city }}
+                <br>{{ order.county }}
+                {% if order.postcode %}
+                    <br>{{ order.postcode }}
+                {% endif %}
+            </p>
+
+            {% if order.delivery_notes %}
+                <div class="rtf-delivery-notes">
+                    <strong>Delivery instructions</strong>
+                    <p>{{ order.delivery_notes }}</p>
+                </div>
+            {% endif %}
+
+        {% else %}
+            <div class="rtf-delivery-notes">
+                <strong>Customer pickup</strong>
+                <p>You have selected customer pickup. No delivery address is required.</p>
+            </div>
+        {% endif %}
+
+        <div class="rtf-order-contact-details">
+            <span><i class="bi bi-telephone"></i> {{ order.phone }}</span>
+            <span><i class="bi bi-envelope"></i> {{ order.email }}</span>
+        </div>
+    </section>
+
+
+    <!-- PAYMENT AND ORDER SUMMARY -->
+    <section class="rtf-order-information">
+
+        <div class="rtf-order-information-title">
+            <i class="bi bi-receipt"></i>
+            <h3>Payment & summary</h3>
+        </div>
+
+        <div class="rtf-payment-status">
+            <span>Payment status</span>
+            <strong>{{ order.get_payment_status_display }}</strong>
+        </div>
+
+        <div class="rtf-payment-method">
+            <span>Payment method</span>
+            <strong>
+                {{ order.payment_method|default:"To be arranged" }}
+            </strong>
+        </div>
+
+        {% if order.payment_reference %}
+            <div class="rtf-payment-method">
+                <span>Payment reference</span>
+                <strong>{{ order.payment_reference }}</strong>
+            </div>
+        {% endif %}
+
+        <div class="rtf-order-cost-breakdown">
+            <div>
+                <span>Subtotal</span>
+                <strong>KSh {{ order.subtotal|floatformat:2 }}</strong>
+            </div>
+
+            <div>
+                <span>Delivery fee</span>
+                <strong>
+                    {% if order.delivery_method == "DELIVERY" %}
+                        KSh {{ order.delivery_fee|floatformat:2 }}
+                    {% else %}
+                        No charge (pickup)
+                    {% endif %}
+                </strong>
+            </div>
+        </div>
+
+        <div class="rtf-order-grand-total">
+            <span>Total</span>
+            <strong>KSh {{ order.total|floatformat:2 }}</strong>
+        </div>
+
+        {% if order.delivery_method == "DELIVERY" %}
+            <p class="rtf-order-summary-note">
+                Your delivery fee for {{ order.delivery_zone_name }} is included in the total.
+            </p>
+        {% else %}
+            <p class="rtf-order-summary-note">
+                No delivery charge applies because you selected customer pickup.
+            </p>
+        {% endif %}
+
+    </section>
+
+</div>
 
 
             <!-- ORDER STATUS INFORMATION -->
@@ -297,7 +313,7 @@
 
         <span class="brand-copy">
             <strong>ROLLIN</strong>
-            <small>TOTAL FITNESS <span>• ELDORET</span></small>
+            <small>TOTAL FITNESS <span>&bull; ELDORET</span></small>
         </span>
     </a>
 

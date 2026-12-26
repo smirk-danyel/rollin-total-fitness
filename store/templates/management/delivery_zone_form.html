@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block title %}
+    {% if is_edit %}Edit Delivery Zone{% else %}Add Delivery Zone{% endif %} | Rollin Total Fitness
+{% endblock %}
+
+{% block content %}
+<main class="rtf-inv-v2">
+    <div class="rtf-inv-main rtf-product-form-page">
+
+        {% include "management/partials/navigation.html" %}
+
+        <a href="{% url 'management_delivery_zones' %}"
+           class="rtf-product-form-back">
+            Back to Delivery Zones
+        </a>
+
+        <!-- PAGE HEADING -->
+        <header class="rtf-inv-heading">
+            <div>
+                <span class="rtf-inv-eyebrow">DELIVERY MANAGEMENT</span>
+
+                <h1>
+                    {% if is_edit %}
+                        Edit Delivery Zone
+                    {% else %}
+                        Add Delivery Zone
+                    {% endif %}
+                </h1>
+
+                <p>
+                    Configure an estate, its coverage area and delivery charge.
+                </p>
+            </div>
+        </header>
+
+        <!-- DELIVERY ZONE FORM -->
+        <form method="post" class="rtf-product-form">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                <div class="rtf-product-form-errors">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            <section class="rtf-product-form-panel">
+
+                <div class="rtf-product-form-heading">
+                    <h2>Delivery Area Information</h2>
+                    <p>
+                        Enter the estate name and the locations covered.
+                    </p>
+                </div>
+
+                <div class="rtf-product-form-grid">
+
+                    <!-- ESTATE NAME -->
+                    <div class="rtf-product-field full-width">
+                        {{ form.name.label_tag }}
+                        {{ form.name }}
+                        {{ form.name.errors }}
+                    </div>
+
+                    <!-- COVERAGE -->
+                    <div class="rtf-product-field full-width">
+                        {{ form.areas_covered.label_tag }}
+                        {{ form.areas_covered }}
+                        {{ form.areas_covered.errors }}
+                    </div>
+
+                    <!-- DELIVERY FEE -->
+                    <div class="rtf-product-field">
+                        {{ form.fee.label_tag }}
+                        {{ form.fee }}
+                        {{ form.fee.errors }}
+                        <small>Enter the delivery charge in Kenyan Shillings.</small>
+                    </div>
+
+                    <!-- ACTIVE STATUS -->
+                    <div class="rtf-product-field">
+                        <label for="{{ form.is_active.id_for_label }}">
+                            Availability
+                        </label>
+
+                        <div class="form-check">
+                            {{ form.is_active }}
+                            <label class="form-check-label"
+                                   for="{{ form.is_active.id_for_label }}">
+                                Available for customer checkout
+                            </label>
+                        </div>
+
+                        {{ form.is_active.errors }}
+                    </div>
+
+                </div>
+
+            </section>
+
+            <div class="rtf-product-form-actions">
+
+                <a href="{% url 'management_delivery_zones' %}"
+                   class="rtf-product-cancel">
+                    Cancel
+                </a>
+
+                <button type="submit" class="rtf-product-save">
+                    {% if is_edit %}
+                        Save Changes
+                    {% else %}
+                        Create Delivery Zone
+                    {% endif %}
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</main>
+{% endblock %}

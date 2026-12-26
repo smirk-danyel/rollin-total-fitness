@@ -107,8 +107,13 @@
                   <a href="{% url 'update_user' user.pk %}">Update Profile</a>
                 </li>
                 <li>
-                  <a href="{% url 'logout' %}">Logout</a>
-                </li>
+    <form method="post" action="{% url 'logout' %}" class="m-0">
+        {% csrf_token %}
+        <button type="submit" class="footer-logout-button">
+            Logout
+        </button>
+    </form>
+</li>
               {% else %}
                 <li>
                   <a href="{% url 'login' %}">Login</a>

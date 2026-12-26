@@ -6,7 +6,7 @@ from django.contrib.auth.forms import (
 )
 from django.contrib.auth.models import User
 
-from .models import Category, Product, Profile
+from .models import Category, DeliveryZone, Product, Profile
 
 
 class UserInfoForm(forms.ModelForm):
@@ -291,5 +291,76 @@ class CategoryForm(forms.ModelForm):
 
         if existing.exists():
             raise forms.ValidationError("A category with this name already exists.")
+
+        return name
+
+
+# ==========================================
+# DELIVERY ZONE MANAGEMENT FORM
+# ==========================================
+
+
+class DeliveryZoneForm(forms.ModelForm):
+    class Meta:
+        model = DeliveryZone
+
+        fields = [
+            "name",
+            "areas_covered",
+            "fee",
+            "is_active",
+        ]
+
+        widgets = {
+            "name": forms.TextInput(
+                attrs={
+                    "class": "form-control",
+                    "placeholder": "Enter estate or delivery area",
+                }
+            ),
+            "areas_covered": forms.Textarea(
+                attrs={
+                    "class": "form-control",
+                    "rows": 3,
+                    "placeholder": "List estates, streets or locations covered",
+                }
+            ),
+            "fee": forms.NumberInput(
+                attrs={
+                    "class": "form-control",
+                    "step": "0.01",
+                    "min": "0",
+                    "placeholder": "Delivery fee in KSh",
+                }
+            ),
+            "is_active": forms.CheckboxInput(attrs={"class": "form-check-input"}),
+            "display_order": forms.NumberInput(
+                attrs={
+                    "class": "form-control",
+                    "min": "0",
+                }
+            ),
+        }
+
+        labels = {
+            "name": "Estate / Delivery Area",
+            "areas_covered": "Areas Covered",
+            "fee": "Delivery Fee (KSh)",
+            "is_active": "Available for customers",
+            "display_order": "Display Order",
+        }
+
+    def clean_name(self):
+        name = self.cleaned_data["name"].strip()
+
+        existing = DeliveryZone.objects.filter(name__iexact=name)
+
+        if self.instance.pk:
+            existing = existing.exclude(pk=self.instance.pk)
+
+        if existing.exists():
+            raise forms.ValidationError(
+                "A delivery zone with this name already exists."
+            )
 
         return name

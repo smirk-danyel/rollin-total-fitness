@@ -1,16 +1,16 @@
-
 <nav class="rtf-management-nav" aria-label="Management navigation">
 
-  <a href="{% url 'management_dashboard' %}"
-   class="{% if request.resolver_match.url_name == 'management_dashboard' %}active{% endif %}">
-    Dashboard
-</a>
+    <a href="{% url 'management_dashboard' %}"
+       class="{% if request.resolver_match.url_name == 'management_dashboard' %}active{% endif %}">
+        <i class="bi bi-speedometer2"></i>
+        Dashboard
+    </a>
 
-<a href="{% url 'inventory_dashboard' %}"
-   class="{% if request.resolver_match.url_name == 'inventory_dashboard' %}active{% endif %}">
-    <i class="bi bi-box-seam"></i>
-    Inventory
-</a>
+    <a href="{% url 'inventory_dashboard' %}"
+       class="{% if request.resolver_match.url_name == 'inventory_dashboard' %}active{% endif %}">
+        <i class="bi bi-box-seam"></i>
+        Inventory
+    </a>
 
     <a href="{% url 'management_products' %}"
        class="{% if request.resolver_match.url_name == 'management_products' or request.resolver_match.url_name == 'management_product_add' or request.resolver_match.url_name == 'management_product_edit' %}active{% endif %}">
@@ -22,6 +22,12 @@
        class="{% if request.resolver_match.url_name == 'management_categories' or request.resolver_match.url_name == 'management_category_add' or request.resolver_match.url_name == 'management_category_edit' %}active{% endif %}">
         <i class="bi bi-tags"></i>
         Categories
+    </a>
+
+    <a href="{% url 'management_delivery_zones' %}"
+       class="{% if request.resolver_match.url_name == 'management_delivery_zones' or request.resolver_match.url_name == 'management_delivery_zone_add' or request.resolver_match.url_name == 'management_delivery_zone_edit' %}active{% endif %}">
+        <i class="bi bi-geo-alt"></i>
+        Delivery Zones
     </a>
 
     <a href="{% url 'management_orders' %}"

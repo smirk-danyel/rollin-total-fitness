@@ -57,6 +57,27 @@ urlpatterns = [
         views.management_category_form,
         name="management_category_edit",
     ),
+    # Delivery Zone Management
+    path(
+        "management/delivery-zones/",
+        views.management_delivery_zones,
+        name="management_delivery_zones",
+    ),
+    path(
+        "management/delivery-zones/add/",
+        views.management_delivery_zone_form,
+        name="management_delivery_zone_add",
+    ),
+    path(
+        "management/delivery-zones/<int:zone_id>/edit/",
+        views.management_delivery_zone_form,
+        name="management_delivery_zone_edit",
+    ),
+    path(
+        "management/delivery-zones/<int:zone_id>/toggle/",
+        views.management_delivery_zone_toggle,
+        name="management_delivery_zone_toggle",
+    ),
     # Custom Stock Movement History
     path(
         "management/stock-history/",

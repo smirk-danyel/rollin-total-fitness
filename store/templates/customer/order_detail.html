@@ -701,29 +701,53 @@
                 </div>
             </section>
 
-            <section class="rtf-customer-card">
-                <h2><i class="bi bi-geo-alt me-2"></i>Delivery Address</h2>
+                <section class="rtf-customer-card">
+    <h2><i class="bi bi-box-seam me-2"></i>Fulfilment Information</h2>
 
-                <div class="rtf-detail-info">
-                    <p>{{ order.address1 }}</p>
+    <div class="rtf-detail-info">
 
-                    {% if order.address2 %}
-                        <p>{{ order.address2 }}</p>
-                    {% endif %}
+        <p>
+            <strong>Method:</strong>
+            {{ order.get_delivery_method_display }}
+        </p>
 
-                    <p>{{ order.city }}, {{ order.county }}</p>
+        {% if order.delivery_method == "DELIVERY" %}
 
-                    {% if order.postcode %}
-                        <p>{{ order.postcode }}</p>
-                    {% endif %}
+            <p>
+                <strong>Delivery Zone:</strong>
+                {{ order.delivery_zone_name|default:"Not specified" }}
+            </p>
 
-                    <p>
-                        <strong>Delivery instructions:</strong>
-                        {{ order.delivery_notes|default:"No additional instructions" }}
-                    </p>
-                </div>
-            </section>
+            <p>{{ order.address1 }}</p>
 
+            {% if order.address2 %}
+                <p>{{ order.address2 }}</p>
+            {% endif %}
+
+            <p>{{ order.city }}, {{ order.county }}</p>
+
+            {% if order.postcode %}
+                <p>{{ order.postcode }}</p>
+            {% endif %}
+
+            <p>
+                <strong>Delivery instructions:</strong>
+                {{ order.delivery_notes|default:"No additional instructions" }}
+            </p>
+
+        {% else %}
+
+            <p>
+                <strong>Collection:</strong>
+                Customer pickup
+            </p>
+
+            <p>No delivery address is required for this order.</p>
+
+        {% endif %}
+
+    </div>
+</section>
         </div>
 
         <!-- ORDERED PRODUCTS -->
@@ -773,9 +797,15 @@
                 </div>
 
                 <div class="rtf-detail-total-row">
-                    <span>Delivery Fee</span>
-                    <strong>KSh {{ order.delivery_fee|floatformat:2 }}</strong>
-                </div>
+    <span>Delivery Fee</span>
+    <strong>
+        {% if order.delivery_method == "DELIVERY" %}
+            KSh {{ order.delivery_fee|floatformat:2 }}
+        {% else %}
+            No charge (pickup)
+        {% endif %}
+    </strong>
+</div>
 
                 <div class="rtf-detail-grand-total">
                     <span>Total</span>
